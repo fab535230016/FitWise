@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from fastapi import FastAPI, Query
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, Query, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -282,6 +282,40 @@ def ulasan(batas: int = Query(6, ge=1, le=50), lewati: int = Query(0, ge=0)):
         return JSONResponse(status_code=503, content={"error": "Sistem belum siap."})
     store = state["feedback"]
     return {"ringkasan": store.summary(), **store.public_reviews(batas, lewati)}
+
+
+class SuaraRequest(BaseModel):
+    teks: str = Field(min_length=1, max_length=2000)
+
+
+@app.post("/api/suara")
+def suara(request: SuaraRequest):
+    from web.suara import SuaraTidakTersedia, sintesis
+
+    try:
+        audio = sintesis(request.teks)
+    except SuaraTidakTersedia as e:
+        return JSONResponse(status_code=503, content={"error": str(e)})
+    return Response(content=audio, media_type="audio/wav")
+
+
+@app.post("/api/transkripsi")
+async def transkripsi(request: Request):
+    from starlette.concurrency import run_in_threadpool
+
+    from web.suara import BATAS_AUDIO_BYTE, SuaraTidakTersedia
+    from web.suara import transkripsi as ubah_ke_teks
+
+    audio = await request.body()
+    if not audio:
+        return JSONResponse(status_code=422, content={"error": "Rekaman kosong."})
+    if len(audio) > BATAS_AUDIO_BYTE:
+        return JSONResponse(status_code=413, content={"error": "Rekaman terlalu panjang."})
+    try:
+        teks = await run_in_threadpool(ubah_ke_teks, audio, "audio/wav")
+    except SuaraTidakTersedia as e:
+        return JSONResponse(status_code=503, content={"error": str(e)})
+    return {"teks": teks}
 
 
 @app.get("/")
