@@ -14,6 +14,10 @@ Satu permintaan diproses oleh lima modul secara berurutan.
 4. Compliance Checker memeriksa rencana terhadap riwayat cedera. Rencana yang melanggar disusun ulang, paling banyak dua kali.
 5. Penyajian Hasil memetakan penanda ke berkas sumber, menghitung proporsi kalimat bersumber, dan melampirkan ilustrasi gerakan dari katalog.
 
+Setiap kalimat yang diberi penanda juga diverifikasi oleh `src/verifikasi.py`. Kalimat diubah menjadi vektor oleh BGE-M3, lalu dibandingkan dengan vektor semua chunk dokumen yang diambil memakai cosine similarity. Antarmuka menampilkan chunk paling mirip pada dokumen yang dirujuk beserta skor tertinggi dari dokumen lain sebagai pembanding. Isi percakapan dapat dicetak atau disimpan sebagai PDF lewat tombol Cetak PDF.
+
+Letak setiap function dan bagian CSS beserta nomor barisnya ada di `PETA_KODE.md`.
+
 Pengguna yang berusia di bawah 18 tahun tidak dilayani.
 
 ## Struktur folder
@@ -21,7 +25,7 @@ Pengguna yang berusia di bawah 18 tahun tidak dilayani.
 | Lokasi | Isi |
 |---|---|
 | `src/` | Modul inti: konfigurasi, pemecahan dokumen, ingest, retrieval, pemanggilan Gemini, pengelolaan slot, penanda sumber, katalog gerakan, dan pipeline |
-| `web/` | Peladen FastAPI (`app.py`), pengelolaan sesi, perekaman umpan balik, sintesis suara (`suara.py`), dan halaman web di `web/static/` |
+| `web/` | Peladen FastAPI (`app.py`), pengelolaan sesi, perekaman umpan balik, dan halaman web di `web/static/` |
 | `evaluation/` | Skrip evaluasi RAGAs dan evaluasi percakapan, data skenario, serta hasilnya di `evaluation/results/` |
 | `scripts/` | Penyusun katalog gerakan, jejak perhitungan Lampiran 1, analisis jarak dokumen, daftar model Gemini, dan pembuat borang penilaian |
 | `tests/` | Pengujian unit (pytest) dan pengujian halaman web (Node.js dengan jsdom) |
@@ -53,6 +57,8 @@ Salin `.env.example` menjadi `.env`, lalu isi kunci API:
 
 ```
 GEMINI_API_KEY=isi_dengan_kunci_api
+# opsional: key cadangan, dipisah koma; dipakai otomatis saat key utama kena limit (429)
+GEMINI_API_KEYS=key_teman_1,key_teman_2
 ```
 
 ## Menyiapkan data
@@ -76,11 +82,6 @@ uvicorn web.app:app
 
 Setelah itu buka `http://127.0.0.1:8000`. Peladen memuat BGE-M3 satu kali saat dinyalakan, jadi tunggu sampai status pada halaman menunjukkan siap.
 
-Halaman web juga menyediakan dua fitur suara.
-
-- Masukan suara. Tombol mikrofon di samping kotak pesan merekam ucapan sampai tombol ditekan lagi, paling lama 30 detik. Rekaman diubah menjadi WAV 16 kHz di peramban, lalu ditranskripsikan oleh model Gemini yang sama dengan model utama beserta cadangannya. Teks hasilnya masuk ke kotak pesan dan tetap bisa diperiksa sebelum dikirim.
-- Pembacaan jadwal. Rencana yang memuat jadwal harian diberi tombol Hari 1, Hari 2, dan seterusnya. Jadwal satu hari dibacakan memakai Gemini TTS, yaitu `gemini-3.8-flash-tts` dengan `gemini-3.8-flash-lite-tts` sebagai cadangan. Bila keduanya gagal, misalnya karena kuota habis, jadwal dibacakan dengan suara bawaan peramban.
-
 Antarmuka baris perintah:
 
 ```
@@ -97,7 +98,6 @@ npm install
 node tests/uji_layar_pemuatan.js
 node tests/uji_penanda_sumber.js
 node tests/uji_peraga_gerakan.js
-node tests/uji_suara.js
 ```
 
 Pengujian berjalan tanpa kunci API karena pemanggilan model bahasa diganti fungsi tiruan. Pada versi ini pytest menjalankan 136 kasus uji, dan keempat skrip jsdom memeriksa 64 pernyataan.
@@ -107,7 +107,10 @@ Pengujian berjalan tanpa kunci API karena pemanggilan model bahasa diganti fungs
 ```
 python -m evaluation.run_eval
 python -m evaluation.run_dialogue_eval
+python -m evaluation.analisis_statistik
 ```
+
+`run_eval.py` juga menyimpan bukti penilaian: setiap klaim yang diuraikan judge beserta putusan dan alasannya untuk Faithfulness, dua rating judge untuk Groundedness, serta hasil verifikasi penanda untuk lengan rag. `analisis_statistik.py` menghitung rata-rata, uji Wilcoxon berpasangan, koreksi Holm, korelasi rank-biserial, dan selang kepercayaan bootstrap dari hasil tersebut.
 
 `run_eval.py` menjalankan dua belas skenario pada tiga lengan, yaitu rag, context_only, dan baseline, lalu menilai Faithfulness dan ResponseGroundedness dengan RAGAs 0.3.9. Satu putaran penuh membutuhkan sekitar dua ratus pemanggilan model, dengan jeda 30 detik antarpemanggilan. Hasil disimpan setiap kali satu skenario selesai, dan skenario yang sudah tuntas tidak diulang selama kodenya belum berubah. Bila kuota harian habis di tengah jalan, jalankan perintah yang sama setelah kuota pulih.
 
@@ -125,7 +128,7 @@ Model penilai sama dengan model penyusun, yaitu Gemini 3.1 Flash Lite, sehingga 
 
 ## Konfigurasi
 
-Seluruh parameter ada di `src/config.py`, antara lain model bahasa, ukuran potongan, jumlah dokumen tambahan, temperature dan seed tiap modul, serta lengan evaluasi. Model cadangan `gemini-3.6-flash` hanya dipakai aplikasi web, sedangkan skrip evaluasi mematikannya. Daftar model yang tersedia untuk kunci API yang dipakai dapat dilihat dengan `python -m scripts.daftar_model`. Model dan suara pembacaan jadwal dapat diganti lewat variabel lingkungan `FITWISE_TTS_MODELS` (beberapa nama dipisah koma) dan `FITWISE_TTS_VOICE` (bawaan `Kore`) pada berkas `.env`. Model transkripsi masukan suara dapat diganti lewat `FITWISE_STT_MODELS`.
+Seluruh parameter ada di `src/config.py`, antara lain model bahasa, ukuran potongan, jumlah dokumen tambahan, temperature dan seed tiap modul, serta lengan evaluasi. Model cadangan `gemini-3.6-flash` hanya dipakai aplikasi web, sedangkan skrip evaluasi mematikannya. Daftar model yang tersedia untuk kunci API yang dipakai dapat dilihat dengan `python -m scripts.daftar_model`.
 
 ## API
 
@@ -140,8 +143,6 @@ Seluruh parameter ada di `src/config.py`, antara lain model bahasa, ukuran poton
 | GET | `/api/health` | Status kesiapan peladen |
 | GET | `/api/knowledge-base` | Ringkasan isi basis pengetahuan |
 | GET | `/api/katalog-gerakan` | Ringkasan katalog gerakan |
-| POST | `/api/suara` | Audio WAV jadwal latihan satu hari |
-| POST | `/api/transkripsi` | Teks dari rekaman suara pengguna (badan permintaan berupa WAV) |
 
 ## Sumber data
 
@@ -167,7 +168,6 @@ Gambar dan data kelompok otot pada katalog gerakan diambil dari [free-exercise-d
 - Basis pengetahuan belum memuat dokumen tentang cedera pergelangan tangan dan leher.
 - Ilustrasi gerakan juga dapat muncul untuk gerakan yang disebut perlu dihindari.
 - Balasan singkat yang berisi pembenaran sekaligus koreksi, misalnya "oke tapi 4 hari", masih dianggap sebagai konfirmasi.
-- Masukan suara membutuhkan izin mikrofon dan memakai kuota Gemini yang sama dengan percakapan. Ketepatan transkripsi bergantung pada kejelasan rekaman.
 
 ## Penulis
 
