@@ -90,7 +90,10 @@ def catat_konfigurasi() -> None:
         "RETRY_MAX_ATTEMPTS", "RETRY_BASE_DELAY_SECONDS", "RETRY_MAX_DELAY_SECONDS",
         "RETRY_ATTEMPTS_INTERAKTIF", "RETRY_DELAY_INTERAKTIF_SECONDS",
         "API_PACING_DELAY_SECONDS", "MAX_EXERCISE_MEDIA", "GEMINI_MODEL",
-        "GEMINI_FALLBACK_MODEL", "EVAL_CONTEXT_MODE",
+        "GEMINI_FALLBACK_MODEL", "EVAL_CONTEXT_MODE", "RETRIEVAL_MODE",
+        "PRINCIPLE_DOCUMENT_KEYWORDS", "SEX_DOCUMENT_KEYWORDS", "MOVEMENT_DOCUMENT_KEYWORDS",
+        "INJURY_DOCUMENTS_PER_INJURY", "SITASI_PERIKSA_AKTIF", "SITASI_MAKS_REVISI",
+        "SITASI_UKURAN_BATCH", "SITASI_CHUNK_KOSINUS", "SITASI_CHUNK_LEKSIKAL", "SITASI_TEMPERATURE",
     ]
     catatan["konfigurasi"] = {n: getattr(config, n) for n in nama}
     try:
@@ -106,7 +109,8 @@ def catat_konfigurasi() -> None:
         pass
 
 
-log_gemini: dict = {"analyze": [], "generate": [], "compliance": [], "revise": []}
+log_gemini: dict = {"analyze": [], "generate": [], "compliance": [], "revise": [],
+                    "nilai_sitasi": [], "perbaiki_sitasi": []}
 
 
 def analyze_tercatat(pesan, current_riwayat_cedera=None):
@@ -134,6 +138,18 @@ def revise_tercatat(profil, konteks, rencana, pelanggaran):
     return baru
 
 
+def nilai_sitasi_tercatat(daftar, kutipan):
+    hasil = G.nilai_sitasi(daftar, kutipan)
+    log_gemini["nilai_sitasi"].append({"daftar": daftar, "panjang_kutipan": len(kutipan), "hasil": hasil})
+    return hasil
+
+
+def perbaiki_sitasi_tercatat(profil, konteks, rencana, masalah):
+    baru = G.perbaiki_sitasi_rencana(profil, konteks, rencana, masalah)
+    log_gemini["perbaiki_sitasi"].append({"masalah": masalah, "rencana_sebelum": rencana, "rencana_baru": baru})
+    return baru
+
+
 @bagian("basis_pengetahuan")
 def catat_basis(retriever: Retriever) -> None:
     dokumen = retriever.describe_documents()
@@ -147,10 +163,18 @@ def catat_basis(retriever: Retriever) -> None:
 
 
 @bagian("retrieval")
-def catat_retrieval(retriever: Retriever, kueri: str) -> None:
+def catat_retrieval(retriever: Retriever, kueri: str, profil: dict) -> None:
+    from src.retriever import _cocok
+    semua = retriever.list_all_sources()
+    kata_prinsip = config.CORE_DOCUMENT_KEYWORDS + config.PRINCIPLE_DOCUMENT_KEYWORDS
+    prinsip = [s for s in semua if _cocok(s, kata_prinsip)]
+    kelamin = [s for s in semua if _cocok(s, config.SEX_DOCUMENT_KEYWORDS) and s not in prinsip]
+    gerakan = [s for s in semua if _cocok(s, config.MOVEMENT_DOCUMENT_KEYWORDS) and s not in prinsip]
+    sumber_tetap = prinsip + (kelamin if profil.get("jenis_kelamin") else []) + gerakan
     q = retriever._embed_query(kueri)
     hasil = retriever._collection.query(
         query_embeddings=[q], n_results=config.TOP_K_CHUNKS_FOR_RANKING,
+        where={"source": {"$in": sumber_tetap}},
         include=["documents", "metadatas", "distances", "embeddings"],
     )
     hits = []
@@ -166,6 +190,7 @@ def catat_retrieval(retriever: Retriever, kueri: str) -> None:
         vektor.append(emb)
     catatan["retrieval"] = {
         "kueri": kueri,
+        "sumber_tetap": sumber_tetap,
         "norma_kuadrat_q": sum(x * x for x in q),
         "q_empat_pertama": q[:4], "q_dua_terakhir": q[-2:],
         "sepuluh_potongan": hits,
@@ -183,7 +208,8 @@ def catat_dokumen(retriever: Retriever, dokumen) -> None:
     for i, d in enumerate(dokumen, 1):
         potongan = retriever._document_chunks(d.source)
         rows.append({
-            "penanda": f"S{i}", "source": d.source, "inti": d.is_core, "jarak_terkecil": d.best_distance,
+            "penanda": f"S{i}", "source": d.source, "jalur": d.jalur, "inti": d.is_core,
+            "jarak_terkecil": d.best_distance,
             "jumlah_potongan": d.num_chunks, "potongan_masuk_10_teratas": d.num_hit_chunks,
             "jumlah_panjang_potongan": sum(len(p) for p in potongan),
             "panjang_teks_utuh": len(d.full_text),
@@ -304,6 +330,7 @@ def main() -> None:
     pipeline = TrainingPlanPipeline(
         retriever=retriever, analyze_fn=analyze_tercatat, generate_fn=generate_tercatat,
         compliance_fn=compliance_tercatat, revise_fn=revise_tercatat,
+        citation_judge_fn=nilai_sitasi_tercatat, citation_revise_fn=perbaiki_sitasi_tercatat,
     )
 
     giliran = []
@@ -336,8 +363,10 @@ def main() -> None:
         "warnings": hasil.warnings, "citations": hasil.citations,
         "marked_sentences": hasil.marked_sentences, "total_sentences": hasil.total_sentences,
         "jumlah_gerakan": len(hasil.exercises),
+        "koreksi_penanda": hasil.koreksi_penanda,
+        "pemeriksaan_sitasi": hasil.pemeriksaan_sitasi,
     }
-    catat_retrieval(retriever, kueri)
+    catat_retrieval(retriever, kueri, pipeline.profile)
     catat_dokumen(retriever, hasil.retrieved_documents)
     catat_prompt(pipeline.profile, hasil.retrieved_documents)
     catat_rencana(hasil.plan, hasil.retrieved_sources)

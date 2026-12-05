@@ -28,8 +28,13 @@ from pathlib import Path
 from src.citations import strip_source_markers
 from src.config import config
 
+
 _PEMISAH = re.compile(r"[-\u2010\u2011\u2012\u2013\u2014_/]+")
+
+
 _SPASI = re.compile(r"\s+")
+
+
 _VARIAN_RAPAT = {"pushup": "push up", "pullup": "pull up", "chinup": "chin up"}
 
 
@@ -65,77 +70,6 @@ class ExerciseMedia:
             "sumber_media": self.sumber_media,
             "disebut_sebagai": self.disebut_sebagai,
         }
-
-
-def normalisasi(teks: str) -> str:
-    """Samakan bentuk penulisan sebelum pencocokan alias."""
-    if not teks:
-        return ""
-    hasil = strip_source_markers(teks).lower()
-    hasil = _PEMISAH.sub(" ", hasil)
-    hasil = _SPASI.sub(" ", hasil)
-    for rapat, renggang in _VARIAN_RAPAT.items():
-        hasil = re.sub(rf"(?<![a-z0-9]){rapat}(?![a-z0-9])", renggang, hasil)
-    return hasil
-
-
-@lru_cache(maxsize=1)
-def muat_katalog(path: str | None = None) -> dict:
-    """Baca katalog gerakan sekali, lalu simpan di memori."""
-    berkas = Path(path or config.EXERCISE_CATALOG_PATH)
-    if not berkas.exists():
-        return {"versi": 0, "gerakan": []}
-    with open(berkas, encoding="utf-8") as f:
-        return json.load(f)
-
-
-@lru_cache(maxsize=1)
-def _pola_alias(path: str | None = None) -> tuple[re.Pattern | None, dict]:
-    """Susun satu ekspresi reguler gabungan dari seluruh alias katalog.
-
-    Alias diurutkan dari yang terpanjang agar "romanian deadlift" menang
-    atas "deadlift" ketika keduanya cocok pada posisi yang sama.
-    """
-    katalog = muat_katalog(path)
-    pemilik: dict[str, str] = {}
-    for entri in katalog.get("gerakan", []):
-        for alias in entri.get("alias", []):
-            pemilik.setdefault(normalisasi(alias), entri["id"])
-
-    if not pemilik:
-        return None, {}
-
-    alternatif = sorted(pemilik, key=len, reverse=True)
-    pola = re.compile(
-        r"(?<![a-z0-9])(?:" + "|".join(re.escape(a) for a in alternatif) + r")(?![a-z0-9])"
-    )
-    return pola, pemilik
-
-
-def deteksi_gerakan(teks: str, path: str | None = None) -> list[tuple[str, str]]:
-    """Kembalikan pasangan (id gerakan, alias yang tertulis) sesuai urutan muncul."""
-    pola, pemilik = _pola_alias(path)
-    if pola is None or not teks:
-        return []
-
-    ditemukan: list[tuple[str, str]] = []
-    sudah: set[str] = set()
-    for cocok in pola.finditer(normalisasi(teks)):
-        alias = cocok.group(0)
-        gerakan_id = pemilik[alias]
-        if gerakan_id in sudah:
-            continue
-        sudah.add(gerakan_id)
-        ditemukan.append((gerakan_id, alias))
-    return ditemukan
-
-
-def _url_gambar(berkas: str, asal: str) -> str:
-    """Pakai berkas lokal bila tersedia, jatuh ke sumber daring bila belum diunduh."""
-    lokal = Path(config.EXERCISE_MEDIA_DIR) / berkas
-    if lokal.exists():
-        return f"{config.EXERCISE_MEDIA_URL_PREFIX}/{berkas}"
-    return asal
 
 
 def kumpulkan_media(
@@ -181,10 +115,75 @@ def kumpulkan_media(
     return hasil
 
 
-def bersihkan_cache() -> None:
-    """Kosongkan cache katalog, dipakai pengujian dan pemuatan ulang katalog."""
-    muat_katalog.cache_clear()
-    _pola_alias.cache_clear()
+def deteksi_gerakan(teks: str, path: str | None = None) -> list[tuple[str, str]]:
+    """Kembalikan pasangan (id gerakan, alias yang tertulis) sesuai urutan muncul."""
+    pola, pemilik = _pola_alias(path)
+    if pola is None or not teks:
+        return []
+
+    ditemukan: list[tuple[str, str]] = []
+    sudah: set[str] = set()
+    for cocok in pola.finditer(normalisasi(teks)):
+        alias = cocok.group(0)
+        gerakan_id = pemilik[alias]
+        if gerakan_id in sudah:
+            continue
+        sudah.add(gerakan_id)
+        ditemukan.append((gerakan_id, alias))
+    return ditemukan
+
+
+@lru_cache(maxsize=1)
+def _pola_alias(path: str | None = None) -> tuple[re.Pattern | None, dict]:
+    """Susun satu ekspresi reguler gabungan dari seluruh alias katalog.
+
+    Alias diurutkan dari yang terpanjang agar "romanian deadlift" menang
+    atas "deadlift" ketika keduanya cocok pada posisi yang sama.
+    """
+    katalog = muat_katalog(path)
+    pemilik: dict[str, str] = {}
+    for entri in katalog.get("gerakan", []):
+        for alias in entri.get("alias", []):
+            pemilik.setdefault(normalisasi(alias), entri["id"])
+
+    if not pemilik:
+        return None, {}
+
+    alternatif = sorted(pemilik, key=len, reverse=True)
+    pola = re.compile(
+        r"(?<![a-z0-9])(?:" + "|".join(re.escape(a) for a in alternatif) + r")(?![a-z0-9])"
+    )
+    return pola, pemilik
+
+
+def normalisasi(teks: str) -> str:
+    """Samakan bentuk penulisan sebelum pencocokan alias."""
+    if not teks:
+        return ""
+    hasil = strip_source_markers(teks).lower()
+    hasil = _PEMISAH.sub(" ", hasil)
+    hasil = _SPASI.sub(" ", hasil)
+    for rapat, renggang in _VARIAN_RAPAT.items():
+        hasil = re.sub(rf"(?<![a-z0-9]){rapat}(?![a-z0-9])", renggang, hasil)
+    return hasil
+
+
+@lru_cache(maxsize=1)
+def muat_katalog(path: str | None = None) -> dict:
+    """Baca katalog gerakan sekali, lalu simpan di memori."""
+    berkas = Path(path or config.EXERCISE_CATALOG_PATH)
+    if not berkas.exists():
+        return {"versi": 0, "gerakan": []}
+    with open(berkas, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _url_gambar(berkas: str, asal: str) -> str:
+    """Pakai berkas lokal bila tersedia, jatuh ke sumber daring bila belum diunduh."""
+    lokal = Path(config.EXERCISE_MEDIA_DIR) / berkas
+    if lokal.exists():
+        return f"{config.EXERCISE_MEDIA_URL_PREFIX}/{berkas}"
+    return asal
 
 
 def ringkasan_katalog(path: str | None = None) -> dict:
@@ -202,3 +201,9 @@ def ringkasan_katalog(path: str | None = None) -> dict:
         "lisensi_media": katalog.get("lisensi_media", ""),
         "sumber_media": katalog.get("sumber_media", ""),
     }
+
+
+def bersihkan_cache() -> None:
+    """Kosongkan cache katalog, dipakai pengujian dan pemuatan ulang katalog."""
+    muat_katalog.cache_clear()
+    _pola_alias.cache_clear()

@@ -1,0 +1,119 @@
+{
+  "dijalankan_pada": "2026-11-05T20:40:52",
+  "konfigurasi": {
+    "model": "gemini-3.1-flash-lite",
+    "model_penilai": "gemini-3.1-flash-lite",
+    "lengan": [
+      "rag",
+      "baseline",
+      "context_only"
+    ],
+    "mode_konteks": "full_document",
+    "chunk_per_dokumen": 8,
+    "seed": 42,
+    "temperature_generasi": 0.2,
+    "sidik_kode": {
+      "sha256": "148d60bae1835bbf",
+      "git_head": "2b84044",
+      "ada_perubahan_belum_commit": true
+    }
+  },
+  "skenario_dari_run_sebelumnya": [
+    "S01_hipertrofi_tanpa_cedera"
+  ],
+  "skenario_gagal": [],
+  "jumlah_skenario_total": 12,
+  "hasil": [
+    {
+      "scenario_id": "S01_hipertrofi_tanpa_cedera",
+      "message": "Aku mau program buat nambah otot (hipertrofi), levelku menengah, bisa latihan 4 hari seminggu, gak ada riwayat cedera, umur aku 26 tahun.",
+      "extracted_profile": {
+        "tujuan_latihan": "hipertrofi",
+        "frekuensi_tersedia": 4,
+        "level_pengalaman": "menengah",
+        "riwayat_cedera": [],
+        "usia": 26,
+        "jenis_kelamin": null,
+        "berat_badan": null,
+        "catatan_tambahan": ""
+      },
+      "retrieved_sources": [
+        "american_college_of_sports_medicine_position.21.pdf",
+        "s10926-023-10124-4.pdf",
+        "s11332-026-01650-8.pdf"
+      ],
+      "context_mode": "full_document",
+      "n_context_items": 3,
+      "context_chars": 206515,
+      "arms": {
+        "rag": {
+          "arm": "rag",
+          "plan": "Kamu bisa memulai program latihan hipertrofi dengan frekuensi empat sesi per minggu untuk memastikan setiap kelompok otot utama terlatih minimal dua kali seminggu [S1]. Karena kamu berada di level menengah, kamu perlu melakukan latihan dengan usaha tinggi, yang bisa dicapai dengan target 2 sampai 3 repetisi sebelum gagal atau mendekati kelelahan otot [S1]. Untuk hipertrofi, kamu disarankan melakukan volume minimal 10 set per kelompok otot setiap minggunya [S1].\n\nHari 1, tubuh bagian atas:\n- Pola mendorong, misalnya bench press, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola menarik, misalnya barbell row, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola mendorong vertikal, misalnya overhead press, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola menarik vertikal, misalnya lat pulldown, 3 set dengan 8 sampai 12 repetisi [S1].\n\nHari 2, tubuh bagian bawah:\n- Pola menekuk lutut, misalnya squat, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola engsel pinggul, misalnya deadlift, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola isolasi kaki, misalnya leg extension, 3 set dengan 10 sampai 15 repetisi [S1].\n- Pola isolasi kaki, misalnya leg curl, 3 set dengan 10 sampai 15 repetisi [S1].\n\nHari 3, istirahat.\n\nHari 4, tubuh bagian atas:\n- Pola mendorong, misalnya incline dumbbell press, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola menarik, misalnya seated cable row, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola mendorong, misalnya dumbbell lateral raise, 3 set dengan 10 sampai 15 repetisi [S1].\n- Pola menarik, misalnya face pull, 3 set dengan 10 sampai 15 repetisi [S1].\n\nHari 5, tubuh bagian bawah:\n- Pola menekuk lutut, misalnya leg press, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola engsel pinggul, misalnya romanian deadlift, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola isolasi kaki, misalnya calf raise, 3 set dengan 10 sampai 15 repetisi [S1].\n- Pola isolasi kaki, misalnya leg curl, 3 set dengan 10 sampai 15 repetisi [S1].\n\nHari 6 dan 7, istirahat.\n\nKamu bisa melakukan latihan dengan rentang repetisi yang bervariasi karena beban yang digunakan tidak harus selalu berat, namun pastikan untuk tetap melakukan gerakan dengan rentang gerak penuh [S1]. Untuk istirahat antar-set, kamu bisa mengambil waktu 2 sampai 3 menit, meskipun durasi istirahat yang lebih pendek atau panjang tidak secara konsisten mengubah hasil hipertrofi [S1]. Karena kamu tidak memiliki riwayat cedera, kamu bisa melakukan latihan ini dengan aman, namun tetap perhatikan teknik yang benar untuk menghindari risiko cedera yang tidak perlu [S1]. Mengingat kamu berusia 26 tahun, kamu berada dalam rentang usia yang sangat baik untuk merespons latihan beban dengan efektif [S1]. Jika kamu ingin terus berkembang, terapkan prinsip beban progresif dengan meningkatkan beban atau volume secara bertahap seiring dengan adaptasi tubuhmu [S1].",
+          "faithfulness": 0.2903225806451613,
+          "groundedness": 0.75,
+          "claims": "9/31"
+        },
+        "baseline": {
+          "arm": "baseline",
+          "plan": "Untuk mencapai tujuan hipertrofi dengan frekuensi empat kali seminggu, kita akan menggunakan metode upper lower split. Pola ini sangat efektif untuk level menengah karena memungkinkan kamu melatih setiap kelompok otot dua kali dalam seminggu dengan volume yang cukup untuk memicu pertumbuhan otot.\n\nPada hari pertama, kita fokus pada upper body kekuatan. Kamu bisa melakukan gerakan berikut:\n- Bench press 3 set dengan 8 sampai 10 repetisi\n- Bent over row 3 set dengan 8 sampai 10 repetisi\n- Overhead press 3 set dengan 10 sampai 12 repetisi\n- Lat pulldown 3 set dengan 10 sampai 12 repetisi\n- Bicep curl dan tricep extension masing-masing 3 set dengan 12 sampai 15 repetisi\n\nHari kedua adalah lower body kekuatan. Fokus kita di sini adalah membangun fondasi kaki yang solid:\n- Barbell squat 3 set dengan 6 sampai 8 repetisi\n- Romanian deadlift 3 set dengan 8 sampai 10 repetisi\n- Leg press 3 set dengan 10 sampai 12 repetisi\n- Leg curl 3 set dengan 12 sampai 15 repetisi\n- Calf raise 4 set dengan 15 sampai 20 repetisi\n\nSetelah istirahat satu hari, kita masuk ke hari ketiga yaitu upper body hipertrofi dengan repetisi yang sedikit lebih tinggi untuk memaksimalkan pump:\n- Incline dumbbell press 3 set dengan 10 sampai 12 repetisi\n- Seated cable row 3 set dengan 10 sampai 12 repetisi\n- Dumbbell lateral raise 4 set dengan 12 sampai 15 repetisi\n- Face pull 3 set dengan 15 repetisi\n- Hammer curl dan skull crusher masing-masing 3 set dengan 12 sampai 15 repetisi\n\nHari keempat adalah lower body hipertrofi untuk menyempurnakan bentuk otot kaki:\n- Goblet squat 3 set dengan 10 sampai 12 repetisi\n- Walking lunge 3 set dengan 12 langkah per kaki\n- Leg extension 3 set dengan 12 sampai 15 repetisi\n- Seated leg curl 3 set dengan 12 sampai 15 repetisi\n- Standing calf raise 4 set dengan 15 sampai 20 repetisi\n\nKarena kamu tidak memiliki riwayat cedera, kamu bisa melakukan semua gerakan ini dengan intensitas penuh, namun pastikan untuk selalu menjaga teknik yang benar sebelum menambah beban. Fokuslah pada progressive overload dengan menambah beban atau repetisi secara bertahap setiap minggunya agar otot terus terstimulasi untuk berkembang. Pastikan kamu juga memperhatikan asupan protein harian dan durasi istirahat yang cukup di antara sesi latihan agar proses pemulihan otot berjalan optimal.",
+          "faithfulness": 0.027777777777777776,
+          "groundedness": 0.5,
+          "claims": "1/36"
+        },
+        "context_only": {
+          "arm": "context_only",
+          "plan": "Untuk mencapai tujuan hipertrofi dengan frekuensi empat kali seminggu, kita akan menggunakan pola latihan tubuh bagian atas dan bawah yang dibagi menjadi dua sesi berbeda. Kamu akan melakukan setiap sesi dua kali dalam seminggu, misalnya Senin dan Kamis untuk tubuh bagian atas, serta Selasa dan Jumat untuk tubuh bagian bawah, dengan hari Rabu dan akhir pekan sebagai waktu istirahat. Berdasarkan bukti ilmiah terbaru, kita akan fokus pada volume minimal sepuluh set per kelompok otot setiap minggunya untuk merangsang pertumbuhan otot secara optimal.\n\nSesi tubuh bagian atas akan difokuskan pada gerakan dorong dan tarik untuk memastikan seluruh otot dada, punggung, bahu, dan lengan terlatih dengan seimbang. Berikut adalah susunan latihannya:\n\n- Bench press 3 set\n- Barbell row 3 set\n- Overhead press 3 set\n- Lat pulldown 3 set\n- Bicep curl 2 set\n- Tricep extension 2 set\n\nSesi tubuh bagian bawah akan difokuskan pada kekuatan kaki secara keseluruhan dengan melibatkan otot paha depan, paha belakang, dan bokong. Berikut adalah susunan latihannya:\n\n- Back squat 3 set\n- Romanian deadlift 3 set\n- Leg press 3 set\n- Leg curl 3 set\n- Calf raise 3 set\n\nUntuk setiap gerakan, gunakan beban yang menantang namun tetap memungkinkan kamu menjaga teknik yang benar dengan rentang gerak penuh. Kamu tidak perlu memaksakan diri sampai gagal otot total di setiap set, karena target dua sampai tiga repetisi di dalam cadangan sudah cukup efektif untuk memicu hipertrofi. Pastikan kamu menerapkan prinsip beban progresif dengan meningkatkan beban atau jumlah repetisi secara bertahap seiring berjalannya waktu. Karena kamu tidak memiliki riwayat cedera, kamu bisa melakukan semua gerakan ini dengan intensitas tinggi, namun tetap perhatikan respon tubuhmu dan pastikan pemulihan yang cukup di antara sesi latihan. Mengingat kamu berada di level menengah, fokuslah pada konsistensi dan kualitas setiap repetisi daripada sekadar menambah beban secara drastis.",
+          "faithfulness": 0.25,
+          "groundedness": 1.0,
+          "claims": "1/4"
+        }
+      }
+    },
+    {
+      "scenario_id": "S02_kekuatan_pemula_tanpa_cedera",
+      "message": "Aku pemula banget baru mulai angkat beban, tujuannya nambah kekuatan, bisa latihan 3 hari seminggu, sehat gak ada cedera apa-apa, umur aku 21 tahun.",
+      "extracted_profile": {
+        "tujuan_latihan": "kekuatan",
+        "frekuensi_tersedia": 3,
+        "level_pengalaman": "pemula",
+        "riwayat_cedera": [],
+        "usia": 21,
+        "jenis_kelamin": null,
+        "berat_badan": null,
+        "catatan_tambahan": "baru mulai angkat beban"
+      },
+      "retrieved_sources": [
+        "american_college_of_sports_medicine_position.21.pdf",
+        "s11332-026-01650-8.pdf",
+        "ijerph-19-12710.pdf",
+        "fresc-6-1641054.pdf"
+      ],
+      "context_mode": "full_document",
+      "n_context_items": 4,
+      "context_chars": 288518,
+      "arms": {
+        "rag": {
+          "arm": "rag",
+          "plan": "Kamu bisa memulai perjalanan angkat beban dengan frekuensi tiga sesi per minggu untuk meningkatkan kekuatan otot [S1]. Karena kamu masih pemula, fokuslah pada gerakan dasar yang melibatkan banyak sendi untuk melatih seluruh kelompok otot utama [S1].\n\nHari 1, tubuh bagian bawah dan atas:\n- Pola menekuk lutut, misalnya squat, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola mendorong untuk tubuh bagian atas, misalnya bench press, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola menarik untuk tubuh bagian atas, misalnya lat pulldown, 3 set dengan 8 sampai 12 repetisi [S1].\n- Istirahat antar-set bisa dilakukan selama 1 sampai 3 menit [S1].\n\nHari 2 dipakai untuk istirahat.\n\nHari 3, tubuh bagian bawah dan atas:\n- Pola mendorong pinggul, misalnya deadlift, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola mendorong vertikal, misalnya overhead press, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola menarik horizontal, misalnya seated row, 3 set dengan 8 sampai 12 repetisi [S1].\n- Istirahat antar-set bisa dilakukan selama 1 sampai 3 menit [S1].\n\nHari 4 dipakai untuk istirahat.\n\nHari 5, tubuh bagian bawah dan atas:\n- Pola menekuk lutut, misalnya leg press, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola mendorong untuk tubuh bagian atas, misalnya push-up, 3 set dengan 8 sampai 12 repetisi [S1].\n- Pola menarik untuk tubuh bagian atas, misalnya pull-up atau lat pulldown, 3 set dengan 8 sampai 12 repetisi [S1].\n- Istirahat antar-set bisa dilakukan selama 1 sampai 3 menit [S1].\n\nHari 6 dan 7 dipakai untuk istirahat.\n\nSusunan ini memastikan setiap kelompok otot utama terlatih minimal dua kali seminggu [S1]. Kamu tidak perlu berlatih sampai gagal total untuk mendapatkan manfaat kekuatan, cukup lakukan latihan dengan intensitas tinggi yang membuat kamu merasa hanya mampu melakukan 2 sampai 3 repetisi lagi sebelum benar-benar tidak sanggup [S1]. Karena kamu baru mulai, pastikan untuk melakukan setiap gerakan dengan rentang gerak yang penuh agar adaptasi kekuatan lebih optimal [S1]. Kamu tidak perlu melakukan variasi program yang rumit seperti periodisasi di tahap awal ini, karena konsistensi dengan beban yang progresif lebih penting untuk kemajuan jangka panjang [S1]. Mengingat kamu tidak memiliki riwayat cedera, pastikan untuk selalu menjaga teknik yang benar untuk menghindari risiko cedera bahu, lutut, atau tulang belakang yang sering terjadi di pusat kebugaran akibat teknik yang buruk atau beban yang terlalu berat [S3]. Jika kamu merasa nyeri pada sendi, segera ganti gerakan dengan variasi lain yang tidak memicu rasa sakit tersebut [S3]. Meskipun pria dan wanita memiliki perbedaan fisiologis, kamu bisa mengikuti pendekatan latihan yang serupa karena peningkatan kekuatan relatif dan respons hipertrofi otot cenderung sebanding antara kedua jenis kelamin [S2].",
+          "faithfulness": 0.38461538461538464,
+          "groundedness": 1.0,
+          "claims": "5/13"
+        },
+        "baseline": {
+          "arm": "baseline",
+          "plan": "Untuk membangun kekuatan sebagai pemula dengan frekuensi tiga kali seminggu, kita akan menggunakan metode full body workout. Metode ini sangat efektif karena melatih seluruh otot utama dalam satu sesi, sehingga kamu bisa mendapatkan stimulasi yang cukup untuk pertumbuhan otot dan peningkatan kekuatan tanpa membuat tubuh terlalu lelah. Kamu bisa menjadwalkan latihan ini pada hari Senin, Rabu, dan Jumat, atau hari lain dengan jeda satu hari istirahat di antara setiap sesi agar ototmu punya waktu untuk pulih.\n\nPada setiap sesi, fokuslah pada gerakan dasar yang melibatkan banyak sendi. Lakukan pemanasan selama 5 sampai 10 menit dengan jalan cepat atau gerakan dinamis sebelum memulai beban utama. Berikut adalah daftar latihan yang harus kamu lakukan di setiap sesi:\n\n- Goblet squat 3 set dengan 8 sampai 10 repetisi\n- Push up atau chest press 3 set dengan 8 sampai 10 repetisi\n- Dumbbell row atau lat pulldown 3 set dengan 8 sampai 10 repetisi\n- Overhead press 3 set dengan 8 sampai 10 repetisi\n- Plank 3 set dengan durasi 30 sampai 45 detik\n\nKarena kamu baru mulai angkat beban, prioritas utama kamu adalah mempelajari teknik yang benar sebelum menambah beban yang berat. Jangan terburu-buru meningkatkan beban jika bentuk gerakanmu masih belum stabil. Gunakan beban yang membuatmu merasa cukup menantang di dua repetisi terakhir, namun kamu tetap bisa menyelesaikannya dengan postur yang sempurna. Jika kamu merasa nyeri di sendi, segera turunkan beban atau hentikan gerakan tersebut karena rasa sakit yang tajam bukanlah bagian dari proses latihan yang sehat. Pastikan kamu mencatat beban yang kamu gunakan setiap sesi agar kamu bisa memantau progres kekuatanmu secara bertahap dari minggu ke minggu.",
+          "faithfulness": 0.23809523809523808,
+          "groundedness": 0.25,
+          "claims": "5/21"
+        },
+        "context_only": {
+          "arm": "context_only",
+          "plan": "Karena kamu baru mulai angkat beban dan punya target meningkatkan kekuatan dengan frekuensi tiga kali seminggu, kita akan fokus pada gerakan dasar yang melibatkan banyak sendi untuk membangun fondasi yang kuat. Kamu bisa melakukan latihan ini dengan jadwal selang-seling, misalnya Senin, Rabu, dan Jumat, agar ototmu punya waktu untuk pulih.\n\nSetiap sesi latihan akan dimulai dengan pemanasan ringan selama lima sampai sepuluh menit, seperti jalan cepat atau gerakan mobilitas sendi. Untuk membangun kekuatan, kamu perlu melakukan setiap gerakan dengan kontrol penuh dan fokus pada teknik yang benar daripada sekadar mengangkat beban berat.\n\nBerikut adalah susunan latihan untuk setiap sesinya:\n\n- Squat dengan berat badan atau beban ringan, 3 set dengan 8 sampai 12 repetisi\n- Push up atau bench press, 3 set dengan 8 sampai 12 repetisi\n- Barbell row atau dumbbell row, 3 set dengan 8 sampai 12 repetisi\n- Overhead press, 3 set dengan 8 sampai 12 repetisi\n- Deadlift, 3 set dengan 5 sampai 8 repetisi\n- Plank, 3 set dengan durasi 30 sampai 60 detik\n\nKarena kamu tidak memiliki riwayat cedera, kamu bisa melakukan semua gerakan tersebut dengan aman. Namun, pastikan kamu selalu menjaga posisi punggung tetap netral, terutama saat melakukan deadlift dan squat. Jika kamu merasa nyeri di sendi tertentu, segera kurangi beban atau hentikan gerakan tersebut.\n\nUntuk mencapai hasil yang optimal, kamu disarankan untuk melakukan progresif overload, yaitu meningkatkan beban secara bertahap setiap satu atau dua minggu sekali saat kamu merasa gerakan tersebut sudah mulai terasa ringan. Pastikan juga kamu beristirahat sekitar dua sampai tiga menit di antara setiap set agar ototmu punya energi yang cukup untuk melakukan repetisi berikutnya dengan kualitas yang baik. Kamu tidak perlu melakukan latihan sampai benar-benar gagal otot di setiap set, cukup sisakan dua sampai tiga repetisi di dalam cadangan agar kamu tetap bisa menjaga teknik yang sempurna.",
+          "faithfulness": 0.13043478260869565,
+          "groundedness": 0.75,
+          "claims": "3/23"
+        }
+      }
+    }
+  ]
+}

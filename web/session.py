@@ -7,7 +7,10 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable
 
-SESSION_TTL_SECONDS = 60 * 60
+
+SESSION_TTL_SECONDS = 30 * 60
+
+
 MAX_SESSIONS = 200
 
 
@@ -35,22 +38,6 @@ class SessionStore:
         self._sessions: dict[str, Session] = {}
         self._guard = threading.Lock()
 
-    def _purge_expired(self, now: float) -> None:
-        expired = [
-            sid for sid, s in self._sessions.items()
-            if now - s.last_seen_at > self._ttl
-        ]
-        for sid in expired:
-            del self._sessions[sid]
-
-    def _enforce_capacity(self) -> None:
-        excess = len(self._sessions) - self._max
-        if excess <= 0:
-            return
-        by_age = sorted(self._sessions.items(), key=lambda kv: kv[1].last_seen_at)
-        for sid, _ in by_age[:excess]:
-            del self._sessions[sid]
-
     def get_or_create(self, session_id: str | None) -> Session:
         now = time.time()
         with self._guard:
@@ -71,6 +58,22 @@ class SessionStore:
             self._sessions[new_id] = session
             self._enforce_capacity()
             return session
+
+    def _purge_expired(self, now: float) -> None:
+        expired = [
+            sid for sid, s in self._sessions.items()
+            if now - s.last_seen_at > self._ttl
+        ]
+        for sid in expired:
+            del self._sessions[sid]
+
+    def _enforce_capacity(self) -> None:
+        excess = len(self._sessions) - self._max
+        if excess <= 0:
+            return
+        by_age = sorted(self._sessions.items(), key=lambda kv: kv[1].last_seen_at)
+        for sid, _ in by_age[:excess]:
+            del self._sessions[sid]
 
     def reset(self, session_id: str | None) -> Session:
         session = self.get_or_create(session_id)

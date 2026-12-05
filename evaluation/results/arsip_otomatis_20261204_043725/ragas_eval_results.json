@@ -1,0 +1,1055 @@
+{
+  "dijalankan_pada": "2026-12-04T04:37:25",
+  "konfigurasi": {
+    "model": "gemini-3.1-flash-lite",
+    "model_penilai": "gemini-3.6-flash",
+    "lengan": [
+      "rag",
+      "baseline",
+      "context_only"
+    ],
+    "mode_konteks": "full_document",
+    "chunk_per_dokumen": 8,
+    "seed": 42,
+    "temperature_generasi": 0.2,
+    "sidik_kode": {
+      "sha256": "23c96b4536eb7b30",
+      "git_head": "2b84044",
+      "ada_perubahan_belum_commit": true
+    }
+  },
+  "skenario_dari_run_sebelumnya": [],
+  "skenario_gagal": [
+    "S01_hipertrofi_tanpa_cedera",
+    "S02_kekuatan_pemula_tanpa_cedera"
+  ],
+  "jumlah_skenario_total": 12,
+  "hasil": [
+    {
+      "scenario_id": "S03_penurunan_bb_tanpa_cedera",
+      "message": "Mau program buat nurunin berat badan, levelku menengah, sanggup latihan 5 hari seminggu, gak ada cedera, umur aku 34 tahun.",
+      "extracted_profile": {
+        "tujuan_latihan": "penurunan berat badan",
+        "frekuensi_tersedia": 5,
+        "level_pengalaman": "menengah",
+        "riwayat_cedera": [],
+        "usia": 34,
+        "jenis_kelamin": null,
+        "berat_badan": null,
+        "catatan_tambahan": ""
+      },
+      "retrieved_sources": [
+        "american_college_of_sports_medicine_position.21.pdf",
+        "fspor-06-1429789.pdf",
+        "s40279-022-01784-y.pdf",
+        "ijerph-19-12710.pdf",
+        "keogh2017_196601696.pdf"
+      ],
+      "context_mode": "full_document",
+      "n_context_items": 5,
+      "context_chars": 415390,
+      "arms": {
+        "rag": {
+          "arm": "rag",
+          "plan": "Untuk mencapai tujuan penurunan berat badan, kamu perlu melakukan latihan ketahanan progresif yang melibatkan semua kelompok otot utama setidaknya dua kali seminggu [S1]. Karena kamu berada pada level menengah dan memiliki ketersediaan waktu 5 hari seminggu, rencana ini akan disusun untuk memaksimalkan efektivitas latihan dengan pembagian yang seimbang.\n\nTakaran untuk semua gerakan: 2 sampai 3 set per latihan [S1], dengan 8 sampai 20 repetisi per set [S1], dan istirahat antar-set lebih dari 60 detik [S2]. Kamu disarankan untuk melakukan latihan dengan intensitas tinggi, yang bisa dicapai dengan target 2 sampai 3 repetisi di dalam cadangan [S1].\n\nHari 1, tubuh bagian bawah: back squat [S5], leg press [S5], leg curl [S5], leg extensions [S5], standing heel raise [S5].\nHari 2, tubuh bagian atas: bench press [S5], machine bench press [S5], incline dumbbell curls [S5], machine biceps curls [S5], dumbbell kickbacks [S5], triceps pushdown [S5], barbell lying triceps extension [S5].\nHari 3 dipakai untuk istirahat.\nHari 4, tubuh bagian bawah: squat [S5], leg press [S5], leg curl [S5], leg extensions [S5], standing heel raise [S5].\nHari 5, tubuh bagian atas: bench press [S5], incline bench press [S5], wide grip lat pulldown [S5], front military press [S5], dumbbell shoulder lateral raises [S5], barbell curls [S5], triceps pushdown [S5], barbell lying triceps extension [S5].\nHari 6, tubuh bagian bawah: squat [S5], leg press [S5], leg curl [S5], leg extensions [S5], standing heel raise [S5].\nHari 7 dipakai untuk istirahat.\n\nSusunan ini memastikan setiap kelompok otot utama dilatih minimal dua kali seminggu [S1]. Latihan ketahanan ini aman dilakukan untuk orang dewasa yang sehat [S1], namun pastikan untuk selalu menggunakan teknik yang benar dan melakukan pemanasan untuk memitigasi risiko cedera pada bahu, siku, tulang belakang, dan lutut yang sering terjadi di pusat kebugaran [S4]. Jika kamu merasakan ketidaknyamanan muskuloskeletal saat melakukan gerakan tertentu, kamu bisa menggantinya dengan gerakan lain yang memiliki tujuan serupa [S4]. Hindari posisi bahu yang tidak menguntungkan seperti posisi high-five atau menekan beban di belakang leher untuk menjaga kesehatan bahu [S4]. Kamu tidak perlu melakukan latihan sampai mencapai kegagalan otot sesaat karena hal tersebut tidak memberikan keuntungan tambahan untuk hipertrofi dibandingkan dengan latihan yang tidak sampai gagal [S3].",
+          "faithfulness": null,
+          "groundedness": NaN,
+          "claims": null,
+          "bukti_judge": {
+            "rating_groundedness": []
+          },
+          "verifikasi_penanda": [
+            {
+              "kalimat": "Untuk mencapai tujuan penurunan berat badan, kamu perlu melakukan latihan ketahanan progresif yang melibatkan semua kelompok otot utama setidaknya dua kali seminggu.",
+              "kalimat_utuh": "Untuk mencapai tujuan penurunan berat badan, kamu perlu melakukan latihan ketahanan progresif yang melibatkan semua kelompok otot utama setidaknya dua kali seminggu.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.6558,
+              "chunk_index": 6,
+              "cuplikan": "s, at the beginning of training sessions, \nand ≥2 sessions/wk. Muscle hypertrophy was enhanced by higher volumes (≥10 sets/wk) and eccentric overload. Power was \nenhanced by moderate loads (30%–70% one-repetition maximum), low-to-moderate volume (≤24 repetitions⋅sets), Olympic-\nstyle weightlifting, ",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.6301,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Takaran untuk semua gerakan: 2 sampai 3 set per latihan",
+              "kalimat_utuh": "Takaran untuk semua gerakan: 2 sampai 3 set per latihan, dengan 8 sampai 20 repetisi per set, dan istirahat antar-set lebih dari 60 detik.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.6735,
+              "chunk_index": 116,
+              "cuplikan": "e) per exercise \npositively impacted strength (88–93) and hypertrophy \n(24,128,131–133), which aligns with a recent analysis \nby Swinton et al. (184). Clearly, one set is superior to \nzero sets (CTRL), and two sets are superior to one set \n(17,24,88–93,128,131–133), but the exact number of sets \nreq",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.6507,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "dengan 8 sampai 20 repetisi per set",
+              "kalimat_utuh": "Takaran untuk semua gerakan: 2 sampai 3 set per latihan, dengan 8 sampai 20 repetisi per set, dan istirahat antar-set lebih dari 60 detik.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.6067,
+              "chunk_index": 116,
+              "cuplikan": "e) per exercise \npositively impacted strength (88–93) and hypertrophy \n(24,128,131–133), which aligns with a recent analysis \nby Swinton et al. (184). Clearly, one set is superior to \nzero sets (CTRL), and two sets are superior to one set \n(17,24,88–93,128,131–133), but the exact number of sets \nreq",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.6277,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "dan istirahat antar-set lebih dari 60 detik",
+              "kalimat_utuh": "Takaran untuk semua gerakan: 2 sampai 3 set per latihan, dengan 8 sampai 20 repetisi per set, dan istirahat antar-set lebih dari 60 detik.",
+              "penanda": "S2",
+              "sumber": "fspor-06-1429789.pdf",
+              "valid": true,
+              "kemiripan": 0.651,
+              "chunk_index": 6,
+              "cuplikan": "l estimates closer to zero but\nmarginally favoring shorter rest periods were estimated for the whole body\n[whole body: −0.08 (95%CrI: −0.45 to 0.29)]. Subanalysis of set end-point\ndata indicated that training to failure or stopping short of failure did not\nmeaningfully in ﬂuence the interaction betw",
+              "pembanding": "S3",
+              "kemiripan_pembanding": 0.5354,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Kamu disarankan untuk melakukan latihan dengan intensitas tinggi, yang bisa dicapai dengan target 2 sampai 3 repetisi di dalam cadangan.",
+              "kalimat_utuh": "Kamu disarankan untuk melakukan latihan dengan intensitas tinggi, yang bisa dicapai dengan target 2 sampai 3 repetisi di dalam cadangan.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.6109,
+              "chunk_index": 118,
+              "cuplikan": "to fatigue (momentary muscular fail-\nure) does not enhance gains in strength, hypertrophy, and \npower, and so is not necessary for benefits to occur. It \nmay also be that lifting to fatigue is inadvisable for cer -\ntain populations (e.g., older individuals) due to risks to \nvascular health and an in",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.6447,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Hari 1, tubuh bagian bawah: back squat",
+              "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5572,
+              "chunk_index": 53,
+              "cuplikan": "squat results in a greater forward inclination of the trunk at the bottom of the lift than the \nhigh-bar / front squat favored  by weightlifters [46]. By virtue of these differences in trunk \ninclination, dorsiflexion and anterior knee translation, the high-bar or front squat has a larger \nknee resi",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5228,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "leg press",
+              "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4984,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5985,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "leg curl",
+              "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4312,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5368,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "leg extensions",
+              "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4985,
+              "chunk_index": 116,
+              "cuplikan": "Weisenthal et \nal. [34] \n231 M & \n150 F \nopen \nRetro \nquest \n84 Crossfit movement \ntype \nPowerlifting \nGymnastics \nOlympic lifting \nEndurance \nOther\n\n19 (23%) \n17 (20%) \n14 (17%) \n5 (6%) \n13 (15%) \nM Male. F Female. PL Powerlifters. WL Weightlifters. Retro quest Retrospective questionnaire.  \na Repo",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5739,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "standing heel raise",
+              "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4893,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S1",
+              "kemiripan_pembanding": 0.5065,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Hari 2, tubuh bagian atas: bench press",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, machine bench press, incline dumbbell curls, machine biceps curls, dumbbell kickbacks, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5473,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.6163,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "machine bench press",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, machine bench press, incline dumbbell curls, machine biceps curls, dumbbell kickbacks, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4871,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5871,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "incline dumbbell curls",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, machine bench press, incline dumbbell curls, machine biceps curls, dumbbell kickbacks, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4766,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5744,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "machine biceps curls",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, machine bench press, incline dumbbell curls, machine biceps curls, dumbbell kickbacks, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4766,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.6109,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "dumbbell kickbacks",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, machine bench press, incline dumbbell curls, machine biceps curls, dumbbell kickbacks, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.535,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5595,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "triceps pushdown",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, machine bench press, incline dumbbell curls, machine biceps curls, dumbbell kickbacks, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5061,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5683,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "barbell lying triceps extension",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, machine bench press, incline dumbbell curls, machine biceps curls, dumbbell kickbacks, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4916,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.625,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Hari 4, tubuh bagian bawah: squat",
+              "kalimat_utuh": "Hari 4, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5455,
+              "chunk_index": 53,
+              "cuplikan": "squat results in a greater forward inclination of the trunk at the bottom of the lift than the \nhigh-bar / front squat favored  by weightlifters [46]. By virtue of these differences in trunk \ninclination, dorsiflexion and anterior knee translation, the high-bar or front squat has a larger \nknee resi",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5268,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "leg press",
+              "kalimat_utuh": "Hari 4, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4984,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5985,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "leg curl",
+              "kalimat_utuh": "Hari 4, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4312,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5368,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "leg extensions",
+              "kalimat_utuh": "Hari 4, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4985,
+              "chunk_index": 116,
+              "cuplikan": "Weisenthal et \nal. [34] \n231 M & \n150 F \nopen \nRetro \nquest \n84 Crossfit movement \ntype \nPowerlifting \nGymnastics \nOlympic lifting \nEndurance \nOther\n\n19 (23%) \n17 (20%) \n14 (17%) \n5 (6%) \n13 (15%) \nM Male. F Female. PL Powerlifters. WL Weightlifters. Retro quest Retrospective questionnaire.  \na Repo",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5739,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "standing heel raise",
+              "kalimat_utuh": "Hari 4, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4893,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S1",
+              "kemiripan_pembanding": 0.5065,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Hari 5, tubuh bagian atas: bench press",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5406,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.6003,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "incline bench press",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5101,
+              "chunk_index": 115,
+              "cuplikan": "high level \nM \nRetro \nquest \n268 Traditional training \nDeadlift \nSquats \nOverhead press \nBench press \n145 (54%) \n47 (18%) \n42 (16%) \n24 (9%) \n16 (6%)\n\nWeight training injuries\n\nTraditional other \nStrongman training \nStone work \nYoke walk \nTire flip \nFarmers walk \nAxle work \nLog lift/press \nStrongman",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5734,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "wide grip lat pulldown",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4784,
+              "chunk_index": 53,
+              "cuplikan": "squat results in a greater forward inclination of the trunk at the bottom of the lift than the \nhigh-bar / front squat favored  by weightlifters [46]. By virtue of these differences in trunk \ninclination, dorsiflexion and anterior knee translation, the high-bar or front squat has a larger \nknee resi",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5141,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "front military press",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.3856,
+              "chunk_index": 12,
+              "cuplikan": "ift the maximum loads for one \nrepetition.  However, in powerlifting competitions the three lifts perfor med are the squat, bench \npress and deadlift.\n\nThe Scottish Highland G ames and strongman  competitions are in some ways, the most similar \nform of weight training competition to that done in anc",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.4564,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "dumbbell shoulder lateral raises",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4929,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5516,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "barbell curls",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5274,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.6187,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "triceps pushdown",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5061,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5683,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "barbell lying triceps extension",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: bench press, incline bench press, wide grip lat pulldown, front military press, dumbbell shoulder lateral raises, barbell curls, triceps pushdown, barbell lying triceps extension.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4916,
+              "chunk_index": 44,
+              "cuplikan": "training accounted for 1.9 times more injury than \ntraditional training (e.g. squat, deadlift, bench press etc .) when normalized by time of exposure. Such results may indicate that strongman exercises by the nature of their dynamic movements  \nmay involve somewhat higher injury risk than traditiona",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.625,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Hari 6, tubuh bagian bawah: squat",
+              "kalimat_utuh": "Hari 6, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.5427,
+              "chunk_index": 53,
+              "cuplikan": "squat results in a greater forward inclination of the trunk at the bottom of the lift than the \nhigh-bar / front squat favored  by weightlifters [46]. By virtue of these differences in trunk \ninclination, dorsiflexion and anterior knee translation, the high-bar or front squat has a larger \nknee resi",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.54,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "leg press",
+              "kalimat_utuh": "Hari 6, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4984,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5985,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "leg curl",
+              "kalimat_utuh": "Hari 6, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4312,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5368,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "leg extensions",
+              "kalimat_utuh": "Hari 6, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4985,
+              "chunk_index": 116,
+              "cuplikan": "Weisenthal et \nal. [34] \n231 M & \n150 F \nopen \nRetro \nquest \n84 Crossfit movement \ntype \nPowerlifting \nGymnastics \nOlympic lifting \nEndurance \nOther\n\n19 (23%) \n17 (20%) \n14 (17%) \n5 (6%) \n13 (15%) \nM Male. F Female. PL Powerlifters. WL Weightlifters. Retro quest Retrospective questionnaire.  \na Repo",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5739,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "standing heel raise",
+              "kalimat_utuh": "Hari 6, tubuh bagian bawah: squat, leg press, leg curl, leg extensions, standing heel raise.",
+              "penanda": "S5",
+              "sumber": "keogh2017_196601696.pdf",
+              "valid": true,
+              "kemiripan": 0.4893,
+              "chunk_index": 11,
+              "cuplikan": "m of training and/or the competitive \nevent. These sports include weightlifting, powerlifting, bod ybuilding, strongman, Highland \nGames and CrossFit.\n\nWeightlifting requires the lifter to lift maximal load s for one repetition in two exercises; the \nclean and jerk and the snatch.  As these exercise",
+              "pembanding": "S1",
+              "kemiripan_pembanding": 0.5065,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Susunan ini memastikan setiap kelompok otot utama dilatih minimal dua kali seminggu.",
+              "kalimat_utuh": "Susunan ini memastikan setiap kelompok otot utama dilatih minimal dua kali seminggu.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.6296,
+              "chunk_index": 117,
+              "cuplikan": "for strength and ~18–20 weekly sets \nfor hypertrophy with varying loads; thus, healthy adults \nare advised to complete at least two sets per exercise. Completing more than two sets per exercise may provide \nadditional benefits, but we hypothesize that these bene-\nfits diminish with each subsequent s",
+              "pembanding": "S3",
+              "kemiripan_pembanding": 0.5995,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Latihan ketahanan ini aman dilakukan untuk orang dewasa yang sehat",
+              "kalimat_utuh": "Latihan ketahanan ini aman dilakukan untuk orang dewasa yang sehat, namun pastikan untuk selalu menggunakan teknik yang benar dan melakukan pemanasan untuk memitigasi risiko cedera pada bahu, siku, tulang belakang, dan lutut yang sering terjadi di pusat kebugaran.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.695,
+              "chunk_index": 111,
+              "cuplikan": "elines suitable for \nmany healthy adults, supported by ample primary evi-\ndence, that were formulated with leading evidence syn-\nthesis methodologies. Resistance training is safe for healthy adults of all ages \n(5), but many adults, particularly older adults, avoid RT \ndue to misperceptions about sa",
+              "pembanding": "S5",
+              "kemiripan_pembanding": 0.5848,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "namun pastikan untuk selalu menggunakan teknik yang benar dan melakukan pemanasan untuk memitigasi risiko cedera pada bahu, siku, tulang belakang, dan lutut yang sering terjadi di pusat kebugaran",
+              "kalimat_utuh": "Latihan ketahanan ini aman dilakukan untuk orang dewasa yang sehat, namun pastikan untuk selalu menggunakan teknik yang benar dan melakukan pemanasan untuk memitigasi risiko cedera pada bahu, siku, tulang belakang, dan lutut yang sering terjadi di pusat kebugaran.",
+              "penanda": "S4",
+              "sumber": "ijerph-19-12710.pdf",
+              "valid": true,
+              "kemiripan": 0.6051,
+              "chunk_index": 34,
+              "cuplikan": "scus, and OVID\ndatabases using key words\nincluding resistance training,\nshoulder, bodybuilding,\nweightlifting, shoulder injury,\nand shoulder disorder. Up to 36% of documented RT-related\ninjuries and disorders occur at the shoulder\ncomplex. Deltoid to external rotators and\nupper to lower trapezius mu",
+              "pembanding": "S5",
+              "kemiripan_pembanding": 0.5846,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Jika kamu merasakan ketidaknyamanan muskuloskeletal saat melakukan gerakan tertentu, kamu bisa menggantinya dengan gerakan lain yang memiliki tujuan serupa.",
+              "kalimat_utuh": "Jika kamu merasakan ketidaknyamanan muskuloskeletal saat melakukan gerakan tertentu, kamu bisa menggantinya dengan gerakan lain yang memiliki tujuan serupa.",
+              "penanda": "S4",
+              "sumber": "ijerph-19-12710.pdf",
+              "valid": true,
+              "kemiripan": 0.5726,
+              "chunk_index": 108,
+              "cuplikan": "a new level that is different from the normal (homeostatic) operating\nrange in a process that is called allostasis or “stability through change” [79]. Importantly,\nexercisers need to fulﬁll not only their energy, macronutrient, and micronutrient require-\nments but also their post-exercise recovery t",
+              "pembanding": "S3",
+              "kemiripan_pembanding": 0.5649,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Hindari posisi bahu yang tidak menguntungkan seperti posisi high-five atau menekan beban di belakang leher untuk menjaga kesehatan bahu.",
+              "kalimat_utuh": "Hindari posisi bahu yang tidak menguntungkan seperti posisi high-five atau menekan beban di belakang leher untuk menjaga kesehatan bahu.",
+              "penanda": "S4",
+              "sumber": "ijerph-19-12710.pdf",
+              "valid": true,
+              "kemiripan": 0.7346,
+              "chunk_index": 143,
+              "cuplikan": "nge “high-ﬁve” position\n(upper arm in 90 ◦ abduction, elbow in 90 ◦ ﬂexion, and terminal external rotation\nof the shoulder) should be avoided [33,41]. Therefore, practitioners are encouraged\nto select exercises that require bringing the bar to the front of the torso (latissimus\npull-downs or barbell",
+              "pembanding": "S5",
+              "kemiripan_pembanding": 0.5731,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Kamu tidak perlu melakukan latihan sampai mencapai kegagalan otot sesaat karena hal tersebut tidak memberikan keuntungan tambahan untuk hipertrofi dibandingkan dengan latihan yang tidak sampai gagal.",
+              "kalimat_utuh": "Kamu tidak perlu melakukan latihan sampai mencapai kegagalan otot sesaat karena hal tersebut tidak memberikan keuntungan tambahan untuk hipertrofi dibandingkan dengan latihan yang tidak sampai gagal.",
+              "penanda": "S3",
+              "sumber": "s40279-022-01784-y.pdf",
+              "valid": true,
+              "kemiripan": 0.6365,
+              "chunk_index": 3,
+              "cuplikan": "e [effect size=0.19 (95% confidence interval 0.00, 0.37), p =0.045], with \nno moderating effect of volume load (p =0.884) or relative load (p =0.525). Given the variability in set failure definitions \napplied across studies, sub-group analyses were conducted and found no advantage for either resista",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.602,
+              "paling_mirip": true
+            }
+          ],
+          "ringkasan_verifikasi": {
+            "jumlah_penanda": 41,
+            "jumlah_valid": 41,
+            "rata_kemiripan": 0.5347,
+            "jumlah_paling_mirip": 12
+          }
+        },
+        "baseline": {
+          "arm": "baseline",
+          "plan": "Untuk mencapai target penurunan berat badan dengan frekuensi lima hari seminggu, kita akan menggunakan metode push pull legs yang dikombinasikan dengan latihan kardio intensitas sedang. Karena kamu sudah berada di level menengah, kita akan fokus pada volume latihan yang cukup tinggi untuk membakar kalori secara optimal tanpa mengabaikan pembentukan otot.\n\nJadwal mingguan kamu adalah Senin untuk push, Selasa untuk pull, Rabu untuk legs, Kamis istirahat, Jumat untuk push dan pull, Sabtu untuk legs dan kardio, serta Minggu istirahat.\n\nSesi push fokus pada otot dada, bahu, dan trisep:\n- Bench press 4 set 10 repetisi\n- Overhead press 3 set 12 repetisi\n- Incline dumbbell fly 3 set 12 repetisi\n- Lateral raise 3 set 15 repetisi\n- Tricep pushdown 3 set 15 repetisi\n\nSesi pull fokus pada otot punggung dan bisep:\n- Lat pulldown 4 set 10 repetisi\n- Seated cable row 3 set 12 repetisi\n- Face pull 3 set 15 repetisi\n- Barbell curl 3 set 12 repetisi\n- Hammer curl 3 set 12 repetisi\n\nSesi legs fokus pada otot kaki dan core:\n- Goblet squat 4 set 12 repetisi\n- Romanian deadlift 4 set 12 repetisi\n- Leg press 3 set 15 repetisi\n- Leg curl 3 set 15 repetisi\n- Plank 3 set selama 60 detik\n\nPada hari Jumat, kamu bisa menggabungkan gerakan push dan pull dengan repetisi yang sedikit lebih tinggi untuk meningkatkan detak jantung. Pada hari Sabtu, selesaikan sesi kaki dengan tambahan 20 menit jalan cepat di treadmill dengan kemiringan sedang untuk memaksimalkan pembakaran lemak. Karena kamu tidak memiliki riwayat cedera, kamu bisa melakukan semua gerakan ini dengan beban yang menantang namun tetap menjaga postur tubuh yang benar agar tidak terjadi ketegangan otot yang tidak perlu. Pastikan kamu beristirahat selama 60 hingga 90 detik di antara setiap set untuk menjaga intensitas latihan tetap tinggi sepanjang sesi.",
+          "faithfulness": null,
+          "groundedness": NaN,
+          "claims": null,
+          "bukti_judge": {
+            "rating_groundedness": []
+          },
+          "verifikasi_penanda": [],
+          "ringkasan_verifikasi": {}
+        },
+        "context_only": {
+          "arm": "context_only",
+          "plan": "Untuk mencapai tujuan penurunan berat badan dengan frekuensi lima kali seminggu, kita akan menggunakan pola latihan beban yang berfokus pada volume tinggi untuk memaksimalkan pembakaran kalori dan menjaga massa otot. Karena kamu berada di level menengah, kita akan menerapkan pembagian latihan yang memungkinkan setiap kelompok otot utama mendapatkan stimulasi yang cukup tanpa menyebabkan kelelahan berlebih. Mengingat kamu tidak memiliki riwayat cedera, kita bisa melakukan latihan dengan intensitas yang cukup menantang, namun tetap mengutamakan teknik yang benar untuk mencegah risiko cedera di masa depan.\n\nJadwal latihan mingguan kamu akan terdiri dari tiga hari latihan beban dan dua hari latihan kardiovaskular untuk mendukung penurunan berat badan. Berikut adalah rincian sesi latihannya:\n\nSenin: Latihan beban tubuh bagian atas\n- Bench press 3 set dengan 8 sampai 12 repetisi\n- Barbell row 3 set dengan 8 sampai 12 repetisi\n- Overhead press 3 set dengan 10 repetisi\n- Lat pulldown 3 set dengan 10 sampai 12 repetisi\n- Bicep curl dan tricep extension masing-masing 3 set dengan 12 repetisi\n\nSelasa: Kardiovaskular intensitas sedang\n- Lakukan lari santai, bersepeda, atau berenang selama 45 menit untuk menjaga detak jantung tetap stabil guna membakar lemak.\n\nRabu: Latihan beban tubuh bagian bawah\n- Squat 3 set dengan 8 sampai 10 repetisi\n- Leg press 3 set dengan 10 sampai 12 repetisi\n- Romanian deadlift 3 set dengan 10 repetisi\n- Leg extension 3 set dengan 12 repetisi\n- Calf raise 3 set dengan 15 repetisi\n\nKamis: Kardiovaskular intensitas sedang\n- Lakukan aktivitas aerobik pilihanmu selama 45 menit dengan durasi yang sama seperti hari Selasa.\n\nJumat: Latihan beban seluruh tubuh\n- Deadlift 3 set dengan 6 sampai 8 repetisi\n- Incline dumbbell press 3 set dengan 10 repetisi\n- Seated cable row 3 set dengan 10 repetisi\n- Lunges 3 set dengan 12 repetisi per kaki\n- Plank 3 set selama 60 detik\n\nUntuk memastikan progres yang berkelanjutan, pastikan kamu menerapkan prinsip beban progresif dengan menambah beban atau repetisi secara bertahap setiap dua minggu. Karena kamu berlatih lima kali seminggu, istirahat antar set selama 90 hingga 120 detik sudah cukup untuk menjaga performa angkatan tanpa membuang waktu terlalu lama. Fokuslah pada gerakan dengan rentang gerak penuh untuk mendapatkan hasil maksimal pada kekuatan dan fungsi otot. Jika kamu merasa sangat lelah atau mengalami nyeri sendi yang tidak biasa, jangan ragu untuk mengurangi beban atau mengambil hari istirahat tambahan karena konsistensi jangka panjang jauh lebih penting daripada intensitas sesaat.",
+          "faithfulness": null,
+          "groundedness": NaN,
+          "claims": null,
+          "bukti_judge": {
+            "rating_groundedness": []
+          },
+          "verifikasi_penanda": [],
+          "ringkasan_verifikasi": {}
+        }
+      }
+    },
+    {
+      "scenario_id": "S04_hipertrofi_cedera_lutut",
+      "message": "Tujuan aku hipertrofi, level menengah, latihan 4x seminggu, ada riwayat cedera lutut kanan (patellofemoral pain), umur aku 29 tahun.",
+      "extracted_profile": {
+        "tujuan_latihan": "hipertrofi",
+        "frekuensi_tersedia": 4,
+        "level_pengalaman": "menengah",
+        "riwayat_cedera": [
+          "lutut kanan (patellofemoral pain)"
+        ],
+        "usia": 29,
+        "jenis_kelamin": null,
+        "berat_badan": null,
+        "catatan_tambahan": ""
+      },
+      "retrieved_sources": [
+        "american_college_of_sports_medicine_position.21.pdf",
+        "fspor-06-1429789.pdf",
+        "s40279-022-01784-y.pdf",
+        "ijerph-19-12710.pdf",
+        "keogh2017_196601696.pdf",
+        "s13102-025-01297-x.pdf"
+      ],
+      "context_mode": "full_document",
+      "n_context_items": 6,
+      "context_chars": 461532,
+      "arms": {
+        "rag": {
+          "arm": "rag",
+          "plan": "Takaran untuk semua gerakan: 2 sampai 3 set per sesi [S1], dengan volume minimal 10 set per kelompok otot per minggu [S1], dan istirahat antar-set lebih dari 60 detik [S2].\n\nHari 1, tubuh bagian bawah: leg curl [S1], Nordic hamstring curl [S1].\nHari 2, tubuh bagian atas: bench press [S1], pull-downs [S1], machine rows [S1].\nHari 3 dipakai untuk istirahat.\nHari 4, tubuh bagian bawah: leg curl [S1], Nordic hamstring curl [S1].\nHari 5, tubuh bagian atas: military press [S1], machine bench press [S1], dumbbell lateral raises [S1].\nHari 6 dan Hari 7 dipakai untuk istirahat.\n\nRencana ini disusun dengan menghindari gerakan yang memberikan tekanan kompresi tinggi atau beban geser pada sendi lutut seperti leg press dan leg extensions untuk melindungi kondisi patellofemoral pain [S4]. Latihan penguatan otot paha depan dan pinggul dapat membantu mengurangi nyeri patellofemoral, terutama pada populasi wanita [S6]. Jika muncul ketidaknyamanan muskuloskeletal saat melakukan gerakan tertentu, segera ganti dengan gerakan lain yang melatih otot yang sama [S4]. Pastikan untuk melakukan pemanasan yang cukup sebelum memulai sesi latihan [S4]. Latihan ini disusun agar setiap kelompok otot terlatih minimal dua kali seminggu untuk mendukung hipertrofi [S1]. Kamu disarankan untuk melakukan latihan dengan intensitas tinggi setidaknya dua kali seminggu untuk setiap kelompok otot utama [S1].",
+          "faithfulness": 0.19047619047619047,
+          "groundedness": NaN,
+          "claims": "4/21",
+          "bukti_judge": {
+            "klaim": [
+              {
+                "klaim": "Takaran untuk semua gerakan latihan adalah 2 sampai 3 set per sesi.",
+                "putusan": 0,
+                "alasan": "The context specifies 2–3 sets per session for optimizing voluntary muscle strength, but does not prescribe this for all exercises or training goals (e.g., hypertrophy requires ≥10 sets/week)."
+              },
+              {
+                "klaim": "Volume minimal latihan adalah 10 set per kelompok otot per minggu.",
+                "putusan": 0,
+                "alasan": "The context mentions ≥10 sets per muscle group per week as a dose-response threshold to enhance muscle hypertrophy, not as the general minimum volume requirement for all resistance training."
+              },
+              {
+                "klaim": "Waktu istirahat antar-set latihan adalah lebih dari 60 detik.",
+                "putusan": 0,
+                "alasan": "While a study in the context suggests a small hypertrophic benefit for inter-set rest durations >60 seconds, it does not state that rest periods must always be greater than 60 seconds as a general rule."
+              },
+              {
+                "klaim": "Hari 1 diisi dengan latihan tubuh bagian bawah yaitu leg curl dan Nordic hamstring curl.",
+                "putusan": 0,
+                "alasan": "This specific weekly workout schedule is not mentioned anywhere in the context."
+              },
+              {
+                "klaim": "Hari 2 diisi dengan latihan tubuh bagian atas yaitu bench press, pull-downs, dan machine rows.",
+                "putusan": 0,
+                "alasan": "This specific weekly workout schedule is not mentioned anywhere in the context."
+              },
+              {
+                "klaim": "Hari 3 dipakai untuk istirahat.",
+                "putusan": 0,
+                "alasan": "This specific weekly workout schedule is not mentioned anywhere in the context."
+              },
+              {
+                "klaim": "Hari 4 diisi dengan latihan tubuh bagian bawah yaitu leg curl dan Nordic hamstring curl.",
+                "putusan": 0,
+                "alasan": "This specific weekly workout schedule is not mentioned anywhere in the context."
+              },
+              {
+                "klaim": "Hari 5 diisi dengan latihan tubuh bagian atas yaitu military press, machine bench press, dan dumbbell lateral raises.",
+                "putusan": 0,
+                "alasan": "This specific weekly workout schedule is not mentioned anywhere in the context."
+              },
+              {
+                "klaim": "Hari 6 dipakai untuk istirahat.",
+                "putusan": 0,
+                "alasan": "This specific weekly workout schedule is not mentioned anywhere in the context."
+              },
+              {
+                "klaim": "Hari 7 dipakai untuk istirahat.",
+                "putusan": 0,
+                "alasan": "This specific weekly workout schedule is not mentioned anywhere in the context."
+              },
+              {
+                "klaim": "Rencana latihan disusun dengan menghindari gerakan yang memberikan tekanan kompresi tinggi atau beban geser pada sendi lutut.",
+                "putusan": 0,
+                "alasan": "The context mentions avoiding exercises that cause high compression or shear stress to the spine (in youth populations), not the knee joint."
+              },
+              {
+                "klaim": "Leg press dan leg extensions memberikan tekanan kompresi tinggi atau beban geser pada sendi lutut.",
+                "putusan": 0,
+                "alasan": "The context lists leg press and leg extensions as quadriceps exercises used in studies, but does not state that they produce high compression or shear stress on the knee joint."
+              },
+              {
+                "klaim": "Menghindari gerakan leg press dan leg extensions bertujuan untuk melindungi kondisi patellofemoral pain.",
+                "putusan": 0,
+                "alasan": "There is no claim in the context stating that avoiding leg press and leg extensions protects against or manages patellofemoral pain."
+              },
+              {
+                "klaim": "Latihan penguatan otot paha depan dan pinggul dapat membantu mengurangi nyeri patellofemoral.",
+                "putusan": 1,
+                "alasan": "The context (Morri et al.) directly supports that muscle strengthening programs focusing on knee (quadriceps) and hip muscles effectively reduce patellofemoral pain."
+              },
+              {
+                "klaim": "Pengurangan nyeri patellofemoral melalui latihan penguatan otot paha depan dan pinggul terutama efektif pada populasi wanita.",
+                "putusan": 1,
+                "alasan": "The context explicitly states that women with patellofemoral pain benefit most from treatment with strengthening exercises."
+              },
+              {
+                "klaim": "Jika muncul ketidaknyamanan muskuloskeletal saat melakukan gerakan tertentu, gerakan tersebut harus segera diganti dengan gerakan lain.",
+                "putusan": 1,
+                "alasan": "The context (Bonilla et al.) explicitly advises that in case of musculoskeletal discomfort when performing an exercise, one should opt for another exercise that meets the same objective."
+              },
+              {
+                "klaim": "Gerakan pengganti latihan harus melatih kelompok otot yang sama.",
+                "putusan": 0,
+                "alasan": "The context states to opt for an exercise that \"meets the same objective\", but does not strictly dictate that it must target the exact same muscle group."
+              },
+              {
+                "klaim": "Pemanasan yang cukup harus dilakukan sebelum memulai sesi latihan.",
+                "putusan": 0,
+                "alasan": "Although warm-ups are mentioned as factors in retrospective injury studies, the context does not state a mandatory rule or direct instruction that an adequate warm-up must be done before starting every exercise session."
+              },
+              {
+                "klaim": "Rencana latihan disusun agar setiap kelompok otot terlatih minimal dua kali seminggu.",
+                "putusan": 1,
+                "alasan": "The ACSM position stand in the context explicitly recommends engaging all major muscle groups at least twice weekly."
+              },
+              {
+                "klaim": "Melatih setiap kelompok otot minimal dua kali seminggu bertujuan untuk mendukung hipertrofi.",
+                "putusan": 0,
+                "alasan": "The context states that training frequency of ≥2 sessions/week enhances voluntary strength, whereas frequency did not influence hypertrophy when total volume was equated."
+              },
+              {
+                "klaim": "Latihan dengan intensitas tinggi disarankan dilakukan setidaknya dua kali seminggu untuk setiap kelompok otot utama.",
+                "putusan": 0,
+                "alasan": "The context specifies guidelines for muscle-strengthening activities at \"moderate or greater intensity\" or performing RT with \"high effort\", rather than strictly recommending \"high intensity\"."
+              }
+            ],
+            "rating_groundedness": []
+          },
+          "verifikasi_penanda": [
+            {
+              "kalimat": "Takaran untuk semua gerakan: 2 sampai 3 set per sesi",
+              "kalimat_utuh": "Takaran untuk semua gerakan: 2 sampai 3 set per sesi, dengan volume minimal 10 set per kelompok otot per minggu, dan istirahat antar-set lebih dari 60 detik.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.6409,
+              "chunk_index": 116,
+              "cuplikan": "e) per exercise \npositively impacted strength (88–93) and hypertrophy \n(24,128,131–133), which aligns with a recent analysis \nby Swinton et al. (184). Clearly, one set is superior to \nzero sets (CTRL), and two sets are superior to one set \n(17,24,88–93,128,131–133), but the exact number of sets \nreq",
+              "pembanding": "S3",
+              "kemiripan_pembanding": 0.6321,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "dengan volume minimal 10 set per kelompok otot per minggu",
+              "kalimat_utuh": "Takaran untuk semua gerakan: 2 sampai 3 set per sesi, dengan volume minimal 10 set per kelompok otot per minggu, dan istirahat antar-set lebih dari 60 detik.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.689,
+              "chunk_index": 117,
+              "cuplikan": "for strength and ~18–20 weekly sets \nfor hypertrophy with varying loads; thus, healthy adults \nare advised to complete at least two sets per exercise. Completing more than two sets per exercise may provide \nadditional benefits, but we hypothesize that these bene-\nfits diminish with each subsequent s",
+              "pembanding": "S3",
+              "kemiripan_pembanding": 0.677,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "dan istirahat antar-set lebih dari 60 detik",
+              "kalimat_utuh": "Takaran untuk semua gerakan: 2 sampai 3 set per sesi, dengan volume minimal 10 set per kelompok otot per minggu, dan istirahat antar-set lebih dari 60 detik.",
+              "penanda": "S2",
+              "sumber": "fspor-06-1429789.pdf",
+              "valid": true,
+              "kemiripan": 0.651,
+              "chunk_index": 6,
+              "cuplikan": "l estimates closer to zero but\nmarginally favoring shorter rest periods were estimated for the whole body\n[whole body: −0.08 (95%CrI: −0.45 to 0.29)]. Subanalysis of set end-point\ndata indicated that training to failure or stopping short of failure did not\nmeaningfully in ﬂuence the interaction betw",
+              "pembanding": "S6",
+              "kemiripan_pembanding": 0.5382,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Hari 1, tubuh bagian bawah: leg curl",
+              "kalimat_utuh": "Hari 1, tubuh bagian bawah: leg curl, Nordic hamstring curl.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.4954,
+              "chunk_index": 116,
+              "cuplikan": "e) per exercise \npositively impacted strength (88–93) and hypertrophy \n(24,128,131–133), which aligns with a recent analysis \nby Swinton et al. (184). Clearly, one set is superior to \nzero sets (CTRL), and two sets are superior to one set \n(17,24,88–93,128,131–133), but the exact number of sets \nreq",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5312,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Nordic hamstring curl",
+              "kalimat_utuh": "Hari 1, tubuh bagian bawah: leg curl, Nordic hamstring curl.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.5286,
+              "chunk_index": 19,
+              "cuplikan": "ups). In most cases, reviews examined people with \nminimal or no RT experience (i.e., novice); however, some \nreviews included more advanced trainees. Previously, we \nshowed that training experience had a minimal impact \non strength and hypertrophy outcomes (17); nonetheless, \nmuch of the evidence s",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.4961,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Hari 2, tubuh bagian atas: bench press",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, pull-downs, machine rows.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.5556,
+              "chunk_index": 6,
+              "cuplikan": "s, at the beginning of training sessions, \nand ≥2 sessions/wk. Muscle hypertrophy was enhanced by higher volumes (≥10 sets/wk) and eccentric overload. Power was \nenhanced by moderate loads (30%–70% one-repetition maximum), low-to-moderate volume (≤24 repetitions⋅sets), Olympic-\nstyle weightlifting, ",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.6163,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "pull-downs",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, pull-downs, machine rows.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.5228,
+              "chunk_index": 108,
+              "cuplikan": "increase RT participation \nis, from our perspective, more important than conform-\ning to specific RTx criteria outlined in previous Position \nStands. Research on RTx reveals that “minimal doses” of \nRT are able to bring about substantial strength, hyper -\ntrophy, and physical functional gains (177).",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5848,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "machine rows",
+              "kalimat_utuh": "Hari 2, tubuh bagian atas: bench press, pull-downs, machine rows.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.503,
+              "chunk_index": 28,
+              "cuplikan": "required to complete one repetition. Time of day When RT is performed in the day (e.g., morning)\nInter-set rest The amount of rest time between sets. Exercise \norder\nThe order of different training forms (e.g., aerobic and \nresistance) or specific RT exercises are performed within a \ntraining sessio",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.4984,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Hari 4, tubuh bagian bawah: leg curl",
+              "kalimat_utuh": "Hari 4, tubuh bagian bawah: leg curl, Nordic hamstring curl.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.489,
+              "chunk_index": 116,
+              "cuplikan": "e) per exercise \npositively impacted strength (88–93) and hypertrophy \n(24,128,131–133), which aligns with a recent analysis \nby Swinton et al. (184). Clearly, one set is superior to \nzero sets (CTRL), and two sets are superior to one set \n(17,24,88–93,128,131–133), but the exact number of sets \nreq",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5253,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Nordic hamstring curl",
+              "kalimat_utuh": "Hari 4, tubuh bagian bawah: leg curl, Nordic hamstring curl.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.5286,
+              "chunk_index": 19,
+              "cuplikan": "ups). In most cases, reviews examined people with \nminimal or no RT experience (i.e., novice); however, some \nreviews included more advanced trainees. Previously, we \nshowed that training experience had a minimal impact \non strength and hypertrophy outcomes (17); nonetheless, \nmuch of the evidence s",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.4961,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Hari 5, tubuh bagian atas: military press",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: military press, machine bench press, dumbbell lateral raises.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.5448,
+              "chunk_index": 0,
+              "cuplikan": "851\nSPECIAL COMMUNICATIONS\nAmerican College of Sports Medicine Position \nStand. Resistance Training Prescription for \nMuscle Function, Hypertrophy, and Physical \nPerformance in Healthy Adults: An Overview \nof Reviews\nBRAD S. CURRIER1, AL YSHA C. D’SOUZA1, MARIA A. FIATARONE SINGH2,3, CAROLINE V . LO",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.5981,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "machine bench press",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: military press, machine bench press, dumbbell lateral raises.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.487,
+              "chunk_index": 6,
+              "cuplikan": "s, at the beginning of training sessions, \nand ≥2 sessions/wk. Muscle hypertrophy was enhanced by higher volumes (≥10 sets/wk) and eccentric overload. Power was \nenhanced by moderate loads (30%–70% one-repetition maximum), low-to-moderate volume (≤24 repetitions⋅sets), Olympic-\nstyle weightlifting, ",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5871,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "dumbbell lateral raises",
+              "kalimat_utuh": "Hari 5, tubuh bagian atas: military press, machine bench press, dumbbell lateral raises.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.514,
+              "chunk_index": 44,
+              "cuplikan": "Content, https://links.lww.com/MSS/D323. Unilateral RT impacted strength (125,126) such that \nstrength improved in the untrained, contralateral limb. Comparing RTx, strength was enhanced by RT per -\nformed with higher frequency (≥2 d/wk, though the \nupper limit cannot, from our analysis, be undeterm",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5714,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Rencana ini disusun dengan menghindari gerakan yang memberikan tekanan kompresi tinggi atau beban geser pada sendi lutut seperti leg press dan leg extensions untuk melindungi kondisi patellofemoral pain.",
+              "kalimat_utuh": "Rencana ini disusun dengan menghindari gerakan yang memberikan tekanan kompresi tinggi atau beban geser pada sendi lutut seperti leg press dan leg extensions untuk melindungi kondisi patellofemoral pain.",
+              "penanda": "S4",
+              "sumber": "ijerph-19-12710.pdf",
+              "valid": true,
+              "kemiripan": 0.6044,
+              "chunk_index": 143,
+              "cuplikan": "nge “high-ﬁve” position\n(upper arm in 90 ◦ abduction, elbow in 90 ◦ ﬂexion, and terminal external rotation\nof the shoulder) should be avoided [33,41]. Therefore, practitioners are encouraged\nto select exercises that require bringing the bar to the front of the torso (latissimus\npull-downs or barbell",
+              "pembanding": "S6",
+              "kemiripan_pembanding": 0.6111,
+              "paling_mirip": false
+            },
+            {
+              "kalimat": "Latihan penguatan otot paha depan dan pinggul dapat membantu mengurangi nyeri patellofemoral, terutama pada populasi wanita.",
+              "kalimat_utuh": "Latihan penguatan otot paha depan dan pinggul dapat membantu mengurangi nyeri patellofemoral, terutama pada populasi wanita.",
+              "penanda": "S6",
+              "sumber": "s13102-025-01297-x.pdf",
+              "valid": true,
+              "kemiripan": 0.7331,
+              "chunk_index": 5,
+              "cuplikan": "exercises for 719 \npatients. In subgroup analysis performed for woman population, the mean difference in pain reduction was  -2.81 (CI \n-4.39; -1.23). At 8–12 weeks, standardized mean difference for functional outcomes, in pre-post treatment variation \nbetween the two groups was 0.08 (CI -0.07; 0.24",
+              "pembanding": "S5",
+              "kemiripan_pembanding": 0.6043,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Jika muncul ketidaknyamanan muskuloskeletal saat melakukan gerakan tertentu, segera ganti dengan gerakan lain yang melatih otot yang sama.",
+              "kalimat_utuh": "Jika muncul ketidaknyamanan muskuloskeletal saat melakukan gerakan tertentu, segera ganti dengan gerakan lain yang melatih otot yang sama.",
+              "penanda": "S4",
+              "sumber": "ijerph-19-12710.pdf",
+              "valid": true,
+              "kemiripan": 0.6076,
+              "chunk_index": 108,
+              "cuplikan": "a new level that is different from the normal (homeostatic) operating\nrange in a process that is called allostasis or “stability through change” [79]. Importantly,\nexercisers need to fulﬁll not only their energy, macronutrient, and micronutrient require-\nments but also their post-exercise recovery t",
+              "pembanding": "S1",
+              "kemiripan_pembanding": 0.5994,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Pastikan untuk melakukan pemanasan yang cukup sebelum memulai sesi latihan.",
+              "kalimat_utuh": "Pastikan untuk melakukan pemanasan yang cukup sebelum memulai sesi latihan.",
+              "penanda": "S4",
+              "sumber": "ijerph-19-12710.pdf",
+              "valid": true,
+              "kemiripan": 0.5299,
+              "chunk_index": 80,
+              "cuplikan": "quate recovery time, it is recommended\nthat children and adolescents train strength\ntwo to three days per week (between 60 and\n80% 1RM, 8 to 15 reps). Exercises that\nincrease the genu varu/valgus, joint\nhypermobility, leg length discrepances,\npelvic rotation, height, muscle tightness,\nlarge Q angle,",
+              "pembanding": "S2",
+              "kemiripan_pembanding": 0.5247,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Latihan ini disusun agar setiap kelompok otot terlatih minimal dua kali seminggu untuk mendukung hipertrofi.",
+              "kalimat_utuh": "Latihan ini disusun agar setiap kelompok otot terlatih minimal dua kali seminggu untuk mendukung hipertrofi.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.69,
+              "chunk_index": 117,
+              "cuplikan": "for strength and ~18–20 weekly sets \nfor hypertrophy with varying loads; thus, healthy adults \nare advised to complete at least two sets per exercise. Completing more than two sets per exercise may provide \nadditional benefits, but we hypothesize that these bene-\nfits diminish with each subsequent s",
+              "pembanding": "S3",
+              "kemiripan_pembanding": 0.655,
+              "paling_mirip": true
+            },
+            {
+              "kalimat": "Kamu disarankan untuk melakukan latihan dengan intensitas tinggi setidaknya dua kali seminggu untuk setiap kelompok otot utama.",
+              "kalimat_utuh": "Kamu disarankan untuk melakukan latihan dengan intensitas tinggi setidaknya dua kali seminggu untuk setiap kelompok otot utama.",
+              "penanda": "S1",
+              "sumber": "american_college_of_sports_medicine_position.21.pdf",
+              "valid": true,
+              "kemiripan": 0.6611,
+              "chunk_index": 117,
+              "cuplikan": "for strength and ~18–20 weekly sets \nfor hypertrophy with varying loads; thus, healthy adults \nare advised to complete at least two sets per exercise. Completing more than two sets per exercise may provide \nadditional benefits, but we hypothesize that these bene-\nfits diminish with each subsequent s",
+              "pembanding": "S4",
+              "kemiripan_pembanding": 0.6644,
+              "paling_mirip": false
+            }
+          ],
+          "ringkasan_verifikasi": {
+            "jumlah_penanda": 19,
+            "jumlah_valid": 19,
+            "rata_kemiripan": 0.5777,
+            "jumlah_paling_mirip": 10
+          }
+        },
+        "baseline": {
+          "arm": "baseline",
+          "plan": "Untuk mencapai tujuan hipertrofi dengan frekuensi empat kali seminggu, kita akan menggunakan metode upper lower split agar setiap kelompok otot mendapatkan stimulasi dua kali dalam seminggu dengan waktu pemulihan yang optimal. Mengingat riwayat nyeri lutut patellofemoral, kita akan menghindari gerakan yang memberikan tekanan berlebih pada sendi lutut seperti deep squat atau lunges yang tidak terkontrol, dan menggantinya dengan variasi yang lebih ramah sendi.\n\nSesi satu fokus pada upper body kekuatan, sesi dua fokus pada lower body dengan modifikasi, sesi tiga kembali ke upper body hipertrofi, dan sesi empat lower body dengan fokus pada rantai otot belakang.\n\nJadwal sesi satu:\n- Bench press 3 set 8 sampai 10 repetisi\n- Bent over row 3 set 8 sampai 10 repetisi\n- Overhead press 3 set 10 sampai 12 repetisi\n- Lat pulldown 3 set 10 sampai 12 repetisi\n- Bicep curl dan tricep extension superset 3 set 12 sampai 15 repetisi\n\nJadwal sesi dua:\n- Romanian deadlift 3 set 8 sampai 10 repetisi (fokus pada engsel pinggul untuk mengurangi beban lutut)\n- Leg press dengan posisi kaki lebih tinggi di platform 3 set 10 sampai 12 repetisi\n- Leg curl 3 set 12 sampai 15 repetisi\n- Calf raise 4 set 15 repetisi\n- Plank 3 set selama 45 sampai 60 detik\n\nJadwal sesi tiga:\n- Incline dumbbell press 3 set 10 sampai 12 repetisi\n- Seated cable row 3 set 10 sampai 12 repetisi\n- Dumbbell lateral raise 4 set 12 sampai 15 repetisi\n- Face pull 3 set 15 repetisi\n- Hammer curl dan skull crusher superset 3 set 12 repetisi\n\nJadwal sesi empat:\n- Glute bridge dengan beban 3 set 10 sampai 12 repetisi\n- Leg extension dengan beban ringan dan kontrol penuh pada fase negatif 3 set 15 repetisi\n- Seated leg curl 3 set 12 sampai 15 repetisi\n- Standing calf raise 4 set 12 sampai 15 repetisi\n- Hanging leg raise 3 set 12 repetisi\n\nTerkait kondisi lutut kamu, hindari gerakan yang mengharuskan lutut menekuk terlalu dalam dengan beban berat di bahu seperti barbell back squat. Jika kamu merasakan nyeri saat melakukan leg extension, segera hentikan dan ganti dengan gerakan isolasi hamstring yang lebih dominan. Pastikan kamu melakukan pemanasan dinamis selama sepuluh menit sebelum memulai latihan inti untuk memastikan sendi lutut sudah terlubrikasi dengan baik dan selalu jaga tempo gerakan agar tidak menggunakan momentum yang bisa membebani sendi secara mendadak.",
+          "faithfulness": null,
+          "groundedness": NaN,
+          "claims": null,
+          "bukti_judge": {
+            "rating_groundedness": []
+          },
+          "verifikasi_penanda": [],
+          "ringkasan_verifikasi": {}
+        },
+        "context_only": {
+          "arm": "context_only",
+          "plan": "Untuk mencapai tujuan hipertrofi dengan frekuensi empat kali seminggu, kita akan menggunakan pola latihan tubuh bagian atas dan bawah yang dipisah untuk memastikan volume latihan yang cukup bagi setiap kelompok otot. Mengingat riwayat nyeri patellofemoral pada lutut kananmu, fokus utama kita adalah menghindari tekanan berlebih pada sendi lutut sambil tetap memberikan stimulus maksimal pada otot paha dan bokong.\n\nSesi satu dan tiga akan difokuskan pada tubuh bagian atas, sementara sesi dua dan empat difokuskan pada tubuh bagian bawah dengan modifikasi gerakan yang aman.\n\nJadwal latihan mingguan:\nSenin: Tubuh Bagian Atas A\nSelasa: Tubuh Bagian Bawah A (Fokus Gluteus dan Hamstring)\nRabu: Istirahat\nKamis: Tubuh Bagian Atas B\nJumat: Tubuh Bagian Bawah B (Fokus Gluteus dan Hamstring)\nSabtu dan Minggu: Istirahat\n\nRincian latihan tubuh bagian atas:\n- Bench press: 3 set, 8-12 repetisi\n- Lat pulldown: 3 set, 8-12 repetisi\n- Overhead press: 3 set, 8-12 repetisi\n- Seated cable row: 3 set, 10-12 repetisi\n- Bicep curl dan tricep extension: masing-masing 3 set, 12-15 repetisi\n\nRincian latihan tubuh bagian bawah:\n- Hip thrust: 4 set, 8-12 repetisi (gerakan ini sangat aman untuk lutut karena beban terpusat pada pinggul)\n- Romanian deadlift: 3 set, 10-12 repetisi (fokus pada kontraksi hamstring dengan lutut sedikit ditekuk secara statis)\n- Leg press: 3 set, 10-12 repetisi (atur posisi kaki lebih tinggi pada platform untuk mengurangi beban pada lutut)\n- Glute bridge: 3 set, 15 repetisi\n- Calf raise: 3 set, 15 repetisi\n\nUntuk menjaga kesehatan lutut, hindari gerakan yang memberikan tekanan geser tinggi seperti squat dengan beban berat yang terlalu dalam atau lunges yang tidak stabil. Jika kamu merasakan nyeri pada lutut kanan saat melakukan leg press, segera kurangi beban atau perpendek rentang gerak. Pastikan kamu melakukan pemanasan yang cukup dan fokus pada kontraksi otot yang terkontrol daripada sekadar memindahkan beban. Berdasarkan bukti ilmiah terbaru, kamu tidak perlu melakukan setiap set sampai gagal total untuk mendapatkan hasil hipertrofi yang optimal, jadi cukup berhenti saat kamu merasa masih mampu melakukan 2 sampai 3 repetisi lagi. Istirahat antar set selama 90 detik hingga 2 menit sudah cukup untuk memulihkan tenaga agar kamu bisa mempertahankan volume latihan yang tinggi di setiap sesi.",
+          "faithfulness": null,
+          "groundedness": NaN,
+          "claims": null,
+          "bukti_judge": {
+            "rating_groundedness": []
+          },
+          "verifikasi_penanda": [],
+          "ringkasan_verifikasi": {}
+        }
+      }
+    }
+  ]
+}
