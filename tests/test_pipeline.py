@@ -273,7 +273,7 @@ def test_profil_lengkap_minta_konfirmasi_dulu():
     hasil = p.run("hipertrofi, 3x seminggu, pemula, bahu kanan nyeri")
     assert hasil.status == "butuh_konfirmasi", hasil.status
     assert calls["generate"] == 0, "rencana tidak boleh disusun sebelum dikonfirmasi"
-    for potongan in ["hipertrofi", "3 hari per minggu", "pemula", "nyeri bahu"]:
+    for potongan in ["hipertrofi", "3 kali per minggu", "pemula", "nyeri bahu"]:
         assert potongan in hasil.message, f"{potongan!r} tidak muncul di ringkasan"
     print("  ok  profil lengkap -> minta konfirmasi, generator belum dipanggil")
 
@@ -315,7 +315,7 @@ def test_koreksi_saat_konfirmasi_menampilkan_ringkasan_baru():
     p.run("hipertrofi, 3x seminggu, pemula, bahu nyeri")
     hasil = p.run("eh salah, 5 hari seminggu")
     assert hasil.status == "butuh_konfirmasi", hasil.status
-    assert "5 hari per minggu" in hasil.message
+    assert "5 kali per minggu" in hasil.message
     assert calls["generate"] == 0, "koreksi tidak boleh langsung menyusun rencana"
     print("  ok  koreksi saat konfirmasi menampilkan ringkasan yang sudah diperbarui")
 
@@ -358,7 +358,19 @@ def test_deteksi_jawaban_ya_dan_tidak():
         assert not is_affirmative(kalimat), kalimat
     for kalimat in ["frekuensinya 4 hari", "levelku menengah", "cedera lutut kiri"]:
         assert not is_affirmative(kalimat), kalimat
+    for kalimat in ["oke tapi 4 hari", "ya 4 hari", "sip tapi menengah"]:
+        assert not is_affirmative(kalimat), kalimat
     print("  ok  deteksi jawaban ya dan tidak membedakan koreksi dari pembenaran")
+
+
+def test_setuju_sambil_koreksi_meminta_konfirmasi_ulang():
+    p, _ = build_pipeline([COMPLETE_PROFILE, {**COMPLETE_PROFILE, "frekuensi_tersedia": 4}])
+    p.run("hipertrofi, 3x seminggu, pemula, bahu nyeri")
+    hasil = p.run("oke tapi 4 hari")
+    assert hasil.status == "butuh_konfirmasi"
+    assert p.profile["frekuensi_tersedia"] == 4
+    assert p.awaiting_confirmation is True
+    print("  ok  balasan setuju yang memuat koreksi meminta konfirmasi ulang")
 
 
 def test_ringkasan_menampilkan_seluruh_field():
@@ -517,3 +529,27 @@ def test_knowledge_base_kosong_dibalas_pesan_bukan_galat():
     assert any("ingest" in w for w in hasil.warnings)
     assert calls["generate"] == 0, "generator tidak boleh dipanggil tanpa konteks"
     print("  ok  knowledge base kosong dibalas pesan jelas, bukan galat mentah")
+
+
+def test_prompt_revisi_memuat_aturan_penanda_sumber(monkeypatch):
+    from src import generator
+
+    tertangkap = {}
+
+    def palsu(prompt, **kwargs):
+        tertangkap["prompt"] = prompt
+        return "Rencana baru [S1]."
+
+    monkeypatch.setattr(generator, "_generate_text", palsu)
+    hasil = generator.regenerate_plan_with_feedback(
+        {"riwayat_cedera": ["lutut"]},
+        "Sumber 1: dokumen.pdf\nIsi dokumen.",
+        "Rencana lama dengan step down.",
+        ["Step down memicu nyeri lutut."],
+    )
+    prompt = tertangkap["prompt"]
+    assert hasil == "Rencana baru [S1]."
+    assert generator.ATURAN_GROUNDED in prompt
+    assert "[S1]" in prompt
+    assert "Step down memicu nyeri lutut." in prompt
+    assert generator.TASK_GROUNDED.endswith(generator.ATURAN_GROUNDED)

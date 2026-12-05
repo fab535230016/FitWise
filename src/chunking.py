@@ -13,30 +13,16 @@ class Chunk:
     metadata: dict
 
 
-def _split_into_paragraphs(text: str) -> list[str]:
-    paragraphs = re.split(r"\n\s*\n", text.strip())
-    return [p.strip() for p in paragraphs if p.strip()]
-
-
-def _split_into_sentences(text: str) -> list[str]:
-    sentence_endings = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
-    sentences = sentence_endings.split(text)
-    return [s.strip() for s in sentences if s.strip()]
-
-
-def _hard_split(text: str, limit: int) -> list[str]:
-    """Pecah paksa teks yang masih melebihi limit setelah dipecah per kalimat."""
-    pieces: list[str] = []
-    rest = text.strip()
-    while len(rest) > limit:
-        cut = rest.rfind(" ", 0, limit)
-        if cut <= 0:
-            cut = limit
-        pieces.append(rest[:cut].strip())
-        rest = rest[cut:].strip()
-    if rest:
-        pieces.append(rest)
-    return pieces
+def chunk_file(
+    filepath: str,
+    chunk_size: int = 800,
+    chunk_overlap: int = 150,
+    extra_metadata: dict | None = None,
+) -> list[Chunk]:
+    with open(filepath, "r", encoding="utf-8") as f:
+        text = f.read()
+    source = filepath.split("/")[-1]
+    return chunk_text(text, source, chunk_size, chunk_overlap, extra_metadata)
 
 
 def chunk_text(
@@ -98,13 +84,27 @@ def chunk_text(
     return chunks
 
 
-def chunk_file(
-    filepath: str,
-    chunk_size: int = 800,
-    chunk_overlap: int = 150,
-    extra_metadata: dict | None = None,
-) -> list[Chunk]:
-    with open(filepath, "r", encoding="utf-8") as f:
-        text = f.read()
-    source = filepath.split("/")[-1]
-    return chunk_text(text, source, chunk_size, chunk_overlap, extra_metadata)
+def _split_into_paragraphs(text: str) -> list[str]:
+    paragraphs = re.split(r"\n\s*\n", text.strip())
+    return [p.strip() for p in paragraphs if p.strip()]
+
+
+def _split_into_sentences(text: str) -> list[str]:
+    sentence_endings = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
+    sentences = sentence_endings.split(text)
+    return [s.strip() for s in sentences if s.strip()]
+
+
+def _hard_split(text: str, limit: int) -> list[str]:
+    """Pecah paksa teks yang masih melebihi limit setelah dipecah per kalimat."""
+    pieces: list[str] = []
+    rest = text.strip()
+    while len(rest) > limit:
+        cut = rest.rfind(" ", 0, limit)
+        if cut <= 0:
+            cut = limit
+        pieces.append(rest[:cut].strip())
+        rest = rest[cut:].strip()
+    if rest:
+        pieces.append(rest)
+    return pieces

@@ -6,9 +6,16 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
+
 VALID_RATINGS = ("berguna", "tidak_berguna")
+
+
 MAX_REASON_LENGTH = 500
+
+
 PUBLIC_PROFILE_FIELDS = ("Tujuan latihan", "Level pengalaman")
+
+
 MAX_PUBLIC_CONTEXT_LENGTH = 60
 
 
@@ -52,17 +59,6 @@ class FeedbackStore:
 
         return entry
 
-    def read_all(self) -> list[dict]:
-        if not self.path.exists():
-            return []
-        entries = []
-        with open(self.path, encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    entries.append(json.loads(line))
-        return entries
-
     def summary(self) -> dict:
         entries = self.read_all()
         berguna = sum(1 for e in entries if e["rating"] == "berguna")
@@ -105,3 +101,14 @@ class FeedbackStore:
             "alasan": entry["alasan"],
             "konteks": konteks,
         }
+
+    def read_all(self) -> list[dict]:
+        if not self.path.exists():
+            return []
+        entries = []
+        with open(self.path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    entries.append(json.loads(line))
+        return entries

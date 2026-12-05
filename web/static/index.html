@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FitWise — Penyusun Rencana Latihan Beban Berbasis Literatur Ilmiah</title>
+<title>FITWISE.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
   }
 })();
 </script>
-<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -97,9 +97,9 @@
   </div>
 </section>
 <section class="statistik">
-  <div class="stat"><div class="stat-angka" id="statDokumen">9</div><div class="stat-ket">Dokumen Ilmiah</div></div>
-  <div class="stat"><div class="stat-angka biru" id="statPotongan">774</div><div class="stat-ket">Potongan Terindeks</div></div>
-  <div class="stat"><div class="stat-angka" id="statKarakter">532rb</div><div class="stat-ket">Karakter Literatur</div></div>
+  <div class="stat"><div class="stat-angka" id="statDokumen">14</div><div class="stat-ket">Dokumen Ilmiah</div></div>
+  <div class="stat"><div class="stat-angka biru" id="statPotongan">1462</div><div class="stat-ket">Potongan Terindeks</div></div>
+  <div class="stat"><div class="stat-angka" id="statKarakter">998rb</div><div class="stat-ket">Karakter Literatur</div></div>
   <div class="stat"><div class="stat-angka biru">1024</div><div class="stat-ket">Dimensi Vektor</div></div>
 </section>
 
@@ -123,17 +123,8 @@
       <form id="form">
         <textarea id="input" rows="1" placeholder="Tulis pesanmu di sini..."
                   autocomplete="off"></textarea>
-        <button type="button" class="mic" id="mic" aria-pressed="false"
-                title="Bicara untuk mengetik" aria-label="Bicara untuk mengetik">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <rect x="9" y="2.5" width="6" height="11.5" rx="3"/>
-            <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/>
-          </svg>
-        </button>
         <button type="submit" class="send" id="send">Kirim</button>
       </form>
-      <div class="mic-status" id="micStatus" role="status" aria-live="polite" hidden></div>
     </div>
 
     <aside>
@@ -144,6 +135,7 @@
         <div id="profile"></div>
         <div class="actions">
           <button class="ghost" id="reset" type="button">Mulai percakapan baru</button>
+          <button class="ghost" id="cetak" type="button">Cetak PDF</button>
         </div>
         <div class="hint">
           <span class="dot" id="dot"></span> <span id="statusText">menghubungkan...</span>
@@ -170,16 +162,18 @@
     <div class="kartu">
       <div class="nomor">02</div>
       <h3>Mencari Dokumen</h3>
-      <p>Dokumen prinsip dasar selalu disertakan, sedangkan dokumen cedera
-         dipilih berdasarkan kedekatan semantik terhadap keluhanmu.</p>
-      <span class="metrik">Retrieval dua jalur</span>
+      <p>Dokumen prinsip latihan dan dokumen pemilihan gerakan selalu
+         disertakan, sedangkan dokumen cedera dipilih sesuai area tubuh
+         yang kamu keluhkan.</p>
+      <span class="metrik">Retrieval tiga jalur</span>
     </div>
     <div class="kartu">
       <div class="nomor">03</div>
       <h3>Menyusun Rencana</h3>
-      <p>Rencana disusun hanya dari dokumen yang diambil, dan setiap kalimat
-         rekomendasi diberi penanda sumber yang dapat ditelusuri.</p>
-      <span class="metrik">Kalimat bersumber</span>
+      <p>Rencana disusun hanya dari dokumen yang diambil. Setiap penanda
+         sumber diperiksa terhadap isi dokumennya, dipindahkan bila salah
+         dokumen, dan dilepas bila tidak didukung.</p>
+      <span class="metrik">Sitasi diperiksa</span>
     </div>
     <div class="kartu">
       <div class="nomor">04</div>
@@ -294,6 +288,5 @@
 </footer>
 
 <script src="/static/app.js"></script>
-<script src="/static/suara.js"></script>
 </body>
 </html>

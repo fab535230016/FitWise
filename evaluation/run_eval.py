@@ -43,6 +43,7 @@ from src.config import config, validate_config, ARM_DESIGN
 from src.pipeline import TrainingPlanPipeline
 from src.generator import generate_plan_for_arm
 from src.citations import strip_source_markers
+from src.verifikasi import ringkas_verifikasi
 from src.retriever import (
     format_full_documents_for_prompt,
     collect_evaluation_contexts,
@@ -52,7 +53,6 @@ from evaluation.scenarios import SCENARIOS
 from ragas.llms import LangchainLLMWrapper
 from ragas.dataset_schema import SingleTurnSample
 from ragas.metrics import Faithfulness, ResponseGroundedness
-from langchain_google_genai import ChatGoogleGenerativeAI
 
 
 def is_valid_score(value) -> bool:
@@ -79,6 +79,40 @@ class ArmResult:
     faithfulness: float | None
     groundedness: float | None
     claims: str | None = None
+    bukti_judge: dict = field(default_factory=dict)
+    verifikasi_penanda: list = field(default_factory=list)
+    ringkasan_verifikasi: dict = field(default_factory=dict)
+    pemeriksaan_sitasi: dict = field(default_factory=dict)
+
+
+@dataclass
+class FaithfulnessTercatat(Faithfulness):
+    """Faithfulness RAGAs yang menyimpan setiap klaim beserta putusan dan alasan judge."""
+
+    catatan: list = field(default_factory=list)
+
+    async def _ascore(self, row, callbacks):
+        statements = (await self._create_statements(row, callbacks)).statements
+        if statements == []:
+            return float("nan")
+        verdicts = await self._create_verdicts(row, statements, callbacks)
+        self.catatan = [
+            {"klaim": v.statement, "putusan": int(v.verdict), "alasan": v.reason}
+            for v in verdicts.statements
+        ]
+        return self._compute_score(verdicts)
+
+
+@dataclass
+class GroundednessTercatat(ResponseGroundedness):
+    """ResponseGroundedness RAGAs yang menyimpan jawaban mentah dan rating dari kedua template judge."""
+
+    catatan: list = field(default_factory=list)
+
+    def process_score(self, response):
+        skor = super().process_score(response)
+        self.catatan.append({"jawaban_judge": str(response)[:300], "rating": skor})
+        return skor
 
 
 @dataclass
@@ -189,20 +223,19 @@ def build_evaluator_llm():
     else:
         print(f"Model penilai: {judge_model} (penyusun: {config.GEMINI_MODEL})")
 
-    llm = ChatGoogleGenerativeAI(
-        model=judge_model,
-        google_api_key=config.GEMINI_API_KEY,
-        temperature=0.0,
-    )
+    from src.llm_penilai import buat_llm_penilai
+
+    llm = buat_llm_penilai(judge_model, temperature=0.0)
     return LangchainLLMWrapper(llm)
 
 
 async def score_one(
     evaluator_llm, question: str, response: str, contexts: list[str],
     hitung_faithfulness: bool = True, hitung_groundedness: bool = True,
-) -> tuple[float | None, float | None]:
+) -> tuple[float | None, float | None, dict]:
+    bukti: dict = {}
     if not response or not response.strip() or not contexts:
-        return None, None
+        return None, None, bukti
 
     sample = SingleTurnSample(
         user_input=question,
@@ -215,7 +248,9 @@ async def score_one(
 
     if hitung_faithfulness:
         try:
-            faithfulness_score = await Faithfulness(llm=evaluator_llm).single_turn_ascore(sample)
+            metrik_faith = FaithfulnessTercatat(llm=evaluator_llm)
+            faithfulness_score = await metrik_faith.single_turn_ascore(sample)
+            bukti["klaim"] = metrik_faith.catatan
         except Exception as e:
             cek_kuota_harian(e)
             print(f"    [warn] gagal hitung faithfulness: {e}")
@@ -225,12 +260,22 @@ async def score_one(
 
     if hitung_groundedness:
         try:
-            groundedness_score = await ResponseGroundedness(llm=evaluator_llm).single_turn_ascore(sample)
+            metrik_ground = GroundednessTercatat(llm=evaluator_llm)
+            groundedness_score = await metrik_ground.single_turn_ascore(sample)
+            bukti["rating_groundedness"] = metrik_ground.catatan
         except Exception as e:
             cek_kuota_harian(e)
             print(f"    [warn] gagal hitung groundedness: {e}")
 
-    return faithfulness_score, groundedness_score
+    return faithfulness_score, groundedness_score, bukti
+
+
+def rasio_klaim(bukti: dict, faith) -> str | None:
+    """Rasio klaim didukung dari log judge; kalau log tidak ada, direkonstruksi dari skor."""
+    klaim = bukti.get("klaim")
+    if klaim:
+        return f"{sum(k['putusan'] for k in klaim)}/{len(klaim)}"
+    return reconstruct_claim_ratio(faith)
 
 
 def pertanyaan_penilai(profile: dict) -> str:
@@ -264,7 +309,7 @@ async def perbaiki_skor_kosong(pipeline, evaluator_llm, results: list) -> None:
                 continue
             print(f"\n[{r.scenario_id}] menilai ulang lengan {arm}: {', '.join(metrik)}")
             await asyncio.sleep(config.API_PACING_DELAY_SECONDS)
-            faith, ground = await score_one(
+            faith, ground, bukti = await score_one(
                 evaluator_llm, pertanyaan_penilai(r.extracted_profile),
                 strip_source_markers(a["plan"]), contexts,
                 hitung_faithfulness="faithfulness" in metrik,
@@ -273,10 +318,12 @@ async def perbaiki_skor_kosong(pipeline, evaluator_llm, results: list) -> None:
             berhasil = []
             if "faithfulness" in metrik and is_valid_score(faith):
                 a["faithfulness"] = faith
-                a["claims"] = reconstruct_claim_ratio(faith)
+                a["claims"] = rasio_klaim(bukti, faith)
+                a.setdefault("bukti_judge", {})["klaim"] = bukti.get("klaim", [])
                 berhasil.append("faithfulness")
             if "groundedness" in metrik and is_valid_score(ground):
                 a["groundedness"] = ground
+                a.setdefault("bukti_judge", {})["rating_groundedness"] = bukti.get("rating_groundedness", [])
                 berhasil.append("groundedness")
             if berhasil:
                 a["dinilai_ulang"] = sorted(set(a.get("dinilai_ulang", [])) | set(berhasil))
@@ -362,7 +409,7 @@ async def run_scenario(pipeline, evaluator_llm, scenario: dict) -> ScenarioResul
             )
 
         scored_plan = strip_source_markers(plan)
-        faith, ground = await score_one(
+        faith, ground, bukti = await score_one(
             evaluator_llm, question, scored_plan, eval_contexts
         )
         print(f"    {arm:<16} faithfulness={faith}  groundedness={ground}")
@@ -372,7 +419,11 @@ async def run_scenario(pipeline, evaluator_llm, scenario: dict) -> ScenarioResul
             plan=plan,
             faithfulness=faith,
             groundedness=ground,
-            claims=reconstruct_claim_ratio(faith),
+            claims=rasio_klaim(bukti, faith),
+            bukti_judge=bukti,
+            verifikasi_penanda=result.verifikasi if arm == "rag" else [],
+            ringkasan_verifikasi=ringkas_verifikasi(result.verifikasi) if arm == "rag" else {},
+            pemeriksaan_sitasi=getattr(result, "pemeriksaan_sitasi", {}) if arm == "rag" else {},
         ))
 
     return ScenarioResult(

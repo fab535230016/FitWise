@@ -1,6 +1,8 @@
 """Orkestrasi alur lengkap sistem: dialogue analyzer, retrieval, plan generator, compliance checker."""
 
 from __future__ import annotations
+
+import re
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -9,15 +11,19 @@ from src.retriever import (
     RetrievedDocument,
     format_full_documents_for_prompt,
 )
-from src.citations import build_citation_map, count_sentences_with_marker
+from src.citations import build_citation_map, count_sentences_with_marker, koreksi_penanda_gerakan
+from src import verifikasi_sitasi
 from src.config import config
 from src.exercise_media import ExerciseMedia, kumpulkan_media
+from src.verifikasi import verifikasi_penanda
 from src.generator import (
     analyze_dialogue,
     generate_plan,
     check_compliance,
     regenerate_plan_with_feedback,
     answer_followup,
+    nilai_sitasi,
+    perbaiki_sitasi_rencana,
 )
 from src.dialogue_state import (
     INITIAL_PROFILE,
@@ -29,6 +35,7 @@ from src.dialogue_state import (
     is_affirmative,
     is_negative,
 )
+
 
 @dataclass
 class PipelineResult:
@@ -46,6 +53,20 @@ class PipelineResult:
     total_sentences: int = 0
     revision_attempts: int = 0
     exercises: list[ExerciseMedia] = field(default_factory=list)
+    verifikasi: list[dict] = field(default_factory=list)
+    koreksi_penanda: list[dict] = field(default_factory=list)
+    pemeriksaan_sitasi: dict = field(default_factory=dict)
+
+
+def hitung_hari_latihan(teks: str) -> int:
+    """Jumlah hari latihan pada jadwal mingguan, dihitung dari baris "Hari N, ...: gerakan"."""
+    jumlah = 0
+    for baris in (teks or "").split("\n"):
+        m = re.match(r"\s*Hari\s+(\d+(?:\s*(?:,|dan)\s*(?:Hari\s+)?\d+)*)\s*(?:,[^:]*)?:\s*\S", baris, re.I)
+        if m:
+            jumlah += len(re.findall(r"\d+", m.group(1)))
+    return jumlah
+
 
 class TrainingPlanPipeline:
     """Alur utama sistem, dengan seluruh ketergantungan Gemini disuntikkan lewat konstruktor agar dapat diuji secara luring."""
@@ -58,16 +79,22 @@ class TrainingPlanPipeline:
         generate_fn: Callable[[dict, str], str] = generate_plan,
         compliance_fn: Callable[[str, dict], dict] = check_compliance,
         revise_fn: Callable[[dict, str, str, list], str] = regenerate_plan_with_feedback,
+        citation_judge_fn: Callable[[str, str], dict] | None = nilai_sitasi,
+        citation_revise_fn: Callable[[dict, str, str, list], str] = perbaiki_sitasi_rencana,
         followup_fn: Callable[[dict, str, str, str], str] = answer_followup,
         media_fn: Callable[[str], list[ExerciseMedia]] = kumpulkan_media,
+        verify_fn: Callable[..., list[dict]] | None = verifikasi_penanda,
     ):
         self.retriever = retriever or Retriever()
         self._analyze = analyze_fn
         self._generate = generate_fn
         self._check_compliance = compliance_fn
         self._revise = revise_fn
+        self._judge_sitasi = citation_judge_fn
+        self._revise_sitasi = citation_revise_fn
         self._followup = followup_fn
         self._media = media_fn
+        self._verify = verify_fn
         self.profile: dict = dict(INITIAL_PROFILE)
         self.plan_ready: bool = False
         self.awaiting_confirmation: bool = False
@@ -82,25 +109,6 @@ class TrainingPlanPipeline:
         self.last_context = ""
         self.last_plan = ""
         self.last_documents = []
-
-    def _tolak_bila_di_luar_cakupan(self, user_message: str):
-        usia = self.profile.get("usia")
-        if not isinstance(usia, int) or usia >= config.USIA_MINIMUM:
-            return None
-        self.awaiting_confirmation = False
-        return PipelineResult(
-            user_message=user_message,
-            status="di_luar_cakupan",
-            extracted_profile=self.profile,
-            message=(
-                f"Maaf, FitWise dibatasi untuk pengguna berusia "
-                f"{config.USIA_MINIMUM} tahun ke atas. Latihan beban untuk "
-                "usia di bawah itu punya pedoman tersendiri yang belum "
-                "tercakup di basis literatur sistem ini, dan sebaiknya "
-                "disusun serta diawasi langsung oleh pelatih atau tenaga "
-                "kesehatan yang kompeten."
-            ),
-        )
 
     def run(self, user_message: str) -> PipelineResult:
         if self.awaiting_confirmation and is_affirmative(user_message):
@@ -180,8 +188,16 @@ class TrainingPlanPipeline:
             answer = self._followup(
                 self.profile, self.last_context, self.last_plan, user_message
             )
+            answer, koreksi = koreksi_penanda_gerakan(
+                answer, self.last_documents, config.MOVEMENT_DOCUMENT_KEYWORDS
+            )
+            peringatan: list[str] = []
+            answer, _ = self._periksa_sitasi(
+                answer, self.last_context, self.last_documents, {}, peringatan, boleh_revisi=False
+            )
             sources = [d.source for d in self.last_documents]
             marked, total = count_sentences_with_marker(answer, sources)
+            verifikasi = self._verifikasi_penanda(answer, self.last_documents, peringatan)
             return PipelineResult(
                 user_message=user_message,
                 status="jawaban_lanjutan",
@@ -193,6 +209,9 @@ class TrainingPlanPipeline:
                 marked_sentences=marked,
                 total_sentences=total,
                 exercises=self._media(answer),
+                warnings=peringatan,
+                verifikasi=verifikasi,
+                koreksi_penanda=koreksi,
             )
 
         self.awaiting_confirmation = True
@@ -208,10 +227,33 @@ class TrainingPlanPipeline:
             ),
         )
 
+    def _tolak_bila_di_luar_cakupan(self, user_message: str):
+        usia = self.profile.get("usia")
+        if not isinstance(usia, int) or usia >= config.USIA_MINIMUM:
+            return None
+        self.awaiting_confirmation = False
+        return PipelineResult(
+            user_message=user_message,
+            status="di_luar_cakupan",
+            extracted_profile=self.profile,
+            message=(
+                f"Maaf, FitWise dibatasi untuk pengguna berusia "
+                f"{config.USIA_MINIMUM} tahun ke atas. Latihan beban untuk "
+                "usia di bawah itu punya pedoman tersendiri yang belum "
+                "tercakup di basis literatur sistem ini, dan sebaiknya "
+                "disusun serta diawasi langsung oleh pelatih atau tenaga "
+                "kesehatan yang kompeten."
+            ),
+        )
+
     def _build_plan(self, user_message: str) -> PipelineResult:
         warnings: list[str] = []
         query = self._build_retrieval_query(self.profile)
-        retrieved_docs = self.retriever.retrieve_full_documents(query)
+        info_jalur = None
+        if config.RETRIEVAL_MODE == "tiga_jalur" and hasattr(self.retriever, "retrieve_three_lanes"):
+            retrieved_docs, info_jalur = self.retriever.retrieve_three_lanes(self.profile, query)
+        else:
+            retrieved_docs = self.retriever.retrieve_full_documents(query)
 
         if not retrieved_docs:
             return PipelineResult(
@@ -231,6 +273,27 @@ class TrainingPlanPipeline:
             )
 
         context = format_full_documents_for_prompt(retrieved_docs)
+
+        if info_jalur is not None:
+            if info_jalur.dokumen_tanpa_jalur:
+                warnings.append(
+                    "Dokumen berikut belum dipetakan ke jalur retrieval mana pun "
+                    "sehingga tidak dipakai: " + ", ".join(info_jalur.dokumen_tanpa_jalur)
+                    + ". Tambahkan kata kunci nama filenya di config.py."
+                )
+            if info_jalur.cedera_tanpa_dokumen:
+                daftar = ", ".join(info_jalur.cedera_tanpa_dokumen)
+                warnings.append(
+                    f"Belum ada literatur khusus di basis pengetahuan untuk cedera: {daftar}."
+                )
+                context += (
+                    "\n\n---\n\n[Catatan sistem, bukan sumber]\n"
+                    f"Basis pengetahuan belum memuat literatur khusus untuk cedera berikut: {daftar}. "
+                    "Untuk cedera tersebut, jangan menyusun modifikasi spesifik di luar prinsip "
+                    "keamanan umum yang ada pada sumber di atas. Sampaikan bahwa literatur "
+                    "khususnya belum tersedia dan sarankan pengguna berkonsultasi dengan tenaga "
+                    "kesehatan."
+                )
 
         plan = self._generate(self.profile, context)
 
@@ -258,10 +321,15 @@ class TrainingPlanPipeline:
                 f"riwayat cedera."
             )
 
+        plan, koreksi = koreksi_penanda_gerakan(
+            plan, retrieved_docs, config.MOVEMENT_DOCUMENT_KEYWORDS
+        )
+        plan, pemeriksaan = self._periksa_sitasi(plan, context, retrieved_docs, constraints, warnings)
         sources = [d.source for d in retrieved_docs]
         marked, total = count_sentences_with_marker(plan, sources)
 
         exercises = self._media(plan)
+        verifikasi = self._verifikasi_penanda(plan, retrieved_docs, warnings)
 
         self.plan_ready = True
         self.last_context = context
@@ -275,6 +343,8 @@ class TrainingPlanPipeline:
             retrieved_sources=[d.source for d in retrieved_docs],
             retrieved_documents=retrieved_docs,
             plan=plan,
+            koreksi_penanda=koreksi,
+            pemeriksaan_sitasi=pemeriksaan,
             compliance=compliance,
             warnings=warnings,
             citations=build_citation_map(plan, sources),
@@ -282,6 +352,7 @@ class TrainingPlanPipeline:
             total_sentences=total,
             revision_attempts=revisions,
             exercises=exercises,
+            verifikasi=verifikasi,
         )
 
     @staticmethod
@@ -297,3 +368,56 @@ class TrainingPlanPipeline:
         if isinstance(usia, int) and usia >= 60:
             parts.append("lansia usia lanjut")
         return " ".join(p for p in parts if p)
+
+    def _periksa_sitasi(self, plan: str, context: str, documents, constraints: dict,
+                        warnings: list[str], boleh_revisi: bool = True) -> tuple[str, dict]:
+        """Periksa sitasi sebelum rencana ditampilkan, lalu perbaiki yang tidak didukung dokumen."""
+        if (not config.SITASI_PERIKSA_AKTIF or self._judge_sitasi is None
+                or not isinstance(self.retriever, Retriever)):
+            return plan, {}
+        try:
+            segmen = verifikasi_sitasi.periksa_sitasi(plan, documents, self.retriever, self._judge_sitasi)
+            awal = verifikasi_sitasi.ringkas(segmen)
+            revisi = 0
+            batas = config.SITASI_MAKS_REVISI if boleh_revisi else 0
+            while verifikasi_sitasi.masalah(segmen) and revisi < batas:
+                calon = self._revise_sitasi(self.profile, context, plan, verifikasi_sitasi.masalah(segmen))
+                revisi += 1
+                if hitung_hari_latihan(calon) < hitung_hari_latihan(plan):
+                    warnings.append("Perbaikan sitasi dibatalkan karena mengurangi jumlah hari latihan.")
+                    break
+                if not self._check_compliance(calon, constraints).get("patuh", True):
+                    warnings.append("Perbaikan sitasi dibatalkan karena melanggar batasan riwayat cedera.")
+                    break
+                calon, _ = koreksi_penanda_gerakan(calon, documents, config.MOVEMENT_DOCUMENT_KEYWORDS)
+                plan = calon
+                segmen = verifikasi_sitasi.periksa_sitasi(plan, documents, self.retriever, self._judge_sitasi)
+            akhir = verifikasi_sitasi.ringkas(segmen)
+            plan = verifikasi_sitasi.selesaikan(plan, segmen)
+            if akhir["tidak_didukung"]:
+                warnings.append(
+                    f"{akhir['tidak_didukung']} bagian rencana tidak ditemukan dukungannya pada dokumen, "
+                    f"sehingga penanda sumbernya tidak ditampilkan."
+                )
+            return plan, {
+                "awal": awal,
+                "akhir": akhir,
+                "revisi": revisi,
+                "segmen": [
+                    {"bagian": s.teks, "penanda": s.nomor, "dipindah_ke": s.nomor_baru,
+                     "putusan": s.putusan, "alasan": s.alasan}
+                    for s in segmen
+                ],
+            }
+        except Exception as e:
+            warnings.append(f"Pemeriksaan sitasi gagal dijalankan: {e}")
+            return plan, {}
+
+    def _verifikasi_penanda(self, teks: str, documents, warnings: list[str]) -> list[dict]:
+        if self._verify is None or not hasattr(self.retriever, "chunk_vectors"):
+            return []
+        try:
+            return self._verify(teks, documents, self.retriever)
+        except Exception as e:
+            warnings.append(f"Verifikasi penanda sumber gagal dijalankan: {e}")
+            return []
