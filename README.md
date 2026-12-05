@@ -14,6 +14,10 @@ Satu permintaan diproses oleh lima modul secara berurutan.
 4. Compliance Checker memeriksa rencana terhadap riwayat cedera. Rencana yang melanggar disusun ulang, paling banyak dua kali.
 5. Penyajian Hasil memetakan penanda ke berkas sumber, menghitung proporsi kalimat bersumber, dan melampirkan ilustrasi gerakan dari katalog.
 
+Setiap kalimat yang diberi penanda juga diverifikasi oleh `src/verifikasi.py`. Kalimat diubah menjadi vektor oleh BGE-M3, lalu dibandingkan dengan vektor semua chunk dokumen yang diambil memakai cosine similarity. Antarmuka menampilkan chunk paling mirip pada dokumen yang dirujuk beserta skor tertinggi dari dokumen lain sebagai pembanding. Isi percakapan dapat dicetak atau disimpan sebagai PDF lewat tombol Cetak PDF.
+
+Letak setiap function dan bagian CSS beserta nomor barisnya ada di `PETA_KODE.md`.
+
 Pengguna yang berusia di bawah 18 tahun tidak dilayani.
 
 ## Struktur folder
@@ -53,6 +57,8 @@ Salin `.env.example` menjadi `.env`, lalu isi kunci API:
 
 ```
 GEMINI_API_KEY=isi_dengan_kunci_api
+# opsional: key cadangan, dipisah koma; dipakai otomatis saat key utama kena limit (429)
+GEMINI_API_KEYS=key_teman_1,key_teman_2
 ```
 
 ## Menyiapkan data
@@ -94,14 +100,17 @@ node tests/uji_penanda_sumber.js
 node tests/uji_peraga_gerakan.js
 ```
 
-Pengujian berjalan tanpa kunci API karena pemanggilan model bahasa diganti fungsi tiruan. Pada versi ini pytest menjalankan 119 kasus uji, dan ketiga skrip jsdom memeriksa 44 pernyataan.
+Pengujian berjalan tanpa kunci API karena pemanggilan model bahasa diganti fungsi tiruan. Pada versi ini pytest menjalankan 136 kasus uji, dan keempat skrip jsdom memeriksa 64 pernyataan.
 
 ## Evaluasi
 
 ```
 python -m evaluation.run_eval
 python -m evaluation.run_dialogue_eval
+python -m evaluation.analisis_statistik
 ```
+
+`run_eval.py` juga menyimpan bukti penilaian: setiap klaim yang diuraikan judge beserta putusan dan alasannya untuk Faithfulness, dua rating judge untuk Groundedness, serta hasil verifikasi penanda untuk lengan rag. `analisis_statistik.py` menghitung rata-rata, uji Wilcoxon berpasangan, koreksi Holm, korelasi rank-biserial, dan selang kepercayaan bootstrap dari hasil tersebut.
 
 `run_eval.py` menjalankan dua belas skenario pada tiga lengan, yaitu rag, context_only, dan baseline, lalu menilai Faithfulness dan ResponseGroundedness dengan RAGAs 0.3.9. Satu putaran penuh membutuhkan sekitar dua ratus pemanggilan model, dengan jeda 30 detik antarpemanggilan. Hasil disimpan setiap kali satu skenario selesai, dan skenario yang sudah tuntas tidak diulang selama kodenya belum berubah. Bila kuota harian habis di tengah jalan, jalankan perintah yang sama setelah kuota pulih.
 

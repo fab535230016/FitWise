@@ -7,13 +7,41 @@ const FIELDS = [
   { label: "Jenis kelamin", wajib: false },
   { label: "Berat badan", wajib: false }
 ];
+const EMPTY = "(belum diisi)";
+const TIDAK_DISEBUT = "(tidak disebutkan)";
+const SARAN = [
+  "Kenapa gerakan itu perlu dihindari?",
+  "Aku belum paham teknik gerakan yang pertama.",
+  "Berapa lama sampai kelihatan hasilnya?",
+  "Kalau cuma punya dumbbell gimana?",
+  "Perlu pemanasan seperti apa?"];
+const GERAKAN_TAMPIL_AWAL = 3;
+const JEDA_BINGKAI_MS = 1150;
+const KURANGI_GERAK = typeof window.matchMedia === "function"
+  && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const BATAS_WAKTU_MS = 180000;
+const ULASAN_PER_HALAMAN = 6;
+const FORMAT_TANGGAL_ULASAN = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric", month: "short", year: "numeric"
+});
+const SASARAN_MUNCUL = [
+  ".hero-inner",
+  ".statistik .stat",
+  ".judul-bagian",
+  "#cara .kartu",
+  "#sumber .kartu",
+  "#tanya details"
+];
+const DURASI_ANGKA_MS = 1800;
+const TAMPIL_PENUH_MS = 1500;
+const TAMPIL_SINGKAT_MS = 900;
+const PENDEKKAN_SAAT_MUAT_ULANG = true;
+const JEDA_PENGAMAN_EKSTRA_MS = 4000;
+const MEREK_JEDA_HURUF_MS = 42;
+const MEREK_TAHAN_TERBUKA_MS = 2600;
+const MEREK_TAHAN_TERTUTUP_MS = 1200;
 
 const log = document.getElementById("log");
-
-log.addEventListener("click", (event) => {
-  const tombol = event.target.closest("button.cite[data-marker]");
-  if (tombol) sorotSumber(tombol);
-});
 const form = document.getElementById("form");
 const input = document.getElementById("input");
 const send = document.getElementById("send");
@@ -25,9 +53,96 @@ const progressLabel = document.getElementById("progressLabel");
 
 let sessionId = null;
 let busy = false;
+let ulasanTermuat = 0;
+let sasaranMuncul = [];
+let munculSudahDisiapkan = false;
+const pengamatPeraga = "IntersectionObserver" in window
+  ? new IntersectionObserver(entri => {
+      entri.forEach(e => {
+        const kotak = e.target;
+        if (!kotak._mulai) return;
+        if (e.isIntersecting && !kotak._dijeda) kotak._mulai();
+        else kotak._henti(true);
+      });
+    }, { threshold: 0.35 })
+  : null;
 
-const EMPTY = "(belum diisi)";
-const TIDAK_DISEBUT = "(tidak disebutkan)";
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text == null ? "" : String(text);
+  return div.innerHTML;
+}
+
+function formatAngka(nilai) {
+  return nilai === null || nilai === undefined ? "–" : String(nilai).replace(".", ",");
+}
+
+function animasiAngka(el) {
+  const cocok = el.textContent.trim().match(/^([\d.,]+)(.*)$/);
+  if (!cocok) return;
+  const sasaran = parseFloat(cocok[1].replace(/[.,]/g, ""));
+  if (!isFinite(sasaran)) return;
+
+  const akhiran = cocok[2];
+  const durasi = DURASI_ANGKA_MS;
+  const awal = performance.now();
+
+  function langkah(sekarang) {
+    if (el.dataset.nilai) { el.textContent = el.dataset.nilai; return; }
+    const bagian = Math.min((sekarang - awal) / durasi, 1);
+
+    const mulus = 1 - Math.pow(1 - bagian, 3);
+    el.textContent = Math.round(sasaran * mulus) + akhiran;
+    if (bagian < 1) requestAnimationFrame(langkah);
+  }
+  requestAnimationFrame(langkah);
+}
+
+function sembunyikanSasaran() {
+  sasaranMuncul = [];
+  SASARAN_MUNCUL.forEach(pemilih => {
+    document.querySelectorAll(pemilih).forEach(el => sasaranMuncul.push(el));
+  });
+  if (!sasaranMuncul.length) return;
+
+  if (KURANGI_GERAK || !("IntersectionObserver" in window)) {
+    sasaranMuncul.forEach(el => el.classList.add("muncul", "tampil"));
+    sasaranMuncul = [];
+    return;
+  }
+
+  sasaranMuncul.forEach(el => el.classList.add("muncul"));
+}
+
+function siapkanMuncul() {
+  const elemen = sasaranMuncul;
+  if (!elemen.length) return;
+
+  const pengamat = new IntersectionObserver((entri, diri) => {
+    entri.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+
+      const saudara = [...(el.parentElement ? el.parentElement.children : [])]
+        .filter(n => n.classList.contains("muncul"));
+      const urutan = Math.max(saudara.indexOf(el), 0);
+      el.style.transitionDelay = Math.min(urutan * 70, 280) + "ms";
+
+      el.classList.add("tampil");
+      el.querySelectorAll(".stat-angka").forEach(animasiAngka);
+      if (el.classList.contains("stat-angka")) animasiAngka(el);
+      diri.unobserve(el);
+    });
+  }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+
+  elemen.forEach(el => pengamat.observe(el));
+}
+
+function siapkanMunculSekali() {
+  if (munculSudahDisiapkan) return;
+  munculSudahDisiapkan = true;
+  siapkanMuncul();
+}
 
 function renderProfile(rows) {
   const data = rows || FIELDS.map(f => ({ label: f.label, value: EMPTY, wajib: f.wajib }));
@@ -47,10 +162,131 @@ function renderProfile(rows) {
   }).join("");
 }
 
-function escapeHtml(text) {
-  const div = document.createElement("div");
-  div.textContent = text == null ? "" : String(text);
-  return div.innerHTML;
+function addTurn(who, text, kind, citations) {
+  const wrap = document.createElement("div");
+  wrap.className = "turn " + (kind || (who === "Kamu" ? "user" : "bot"));
+  const body = citations ? renderRencana(text, citations) : escapeHtml(text);
+  wrap.innerHTML = `<div class="who">${escapeHtml(who)}</div>` +
+                   `<div class="bubble">${body}</div>`;
+  log.appendChild(wrap);
+  log.scrollTop = log.scrollHeight;
+  return wrap;
+}
+
+function addTyping() {
+  const wrap = document.createElement("div");
+  wrap.className = "turn bot";
+  wrap.innerHTML = `<div class="who">FitWise</div>` +
+    `<div class="bubble dots"><span></span><span></span><span></span></div>`;
+  log.appendChild(wrap);
+  log.scrollTop = log.scrollHeight;
+  return wrap;
+}
+
+function setBusy(value) {
+  busy = value;
+  send.disabled = value;
+  input.disabled = value;
+  if (!value) input.focus();
+}
+
+async function post(url, payload) {
+
+  const pembatal = new AbortController();
+  const pewaktu = setTimeout(() => pembatal.abort(), BATAS_WAKTU_MS);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: pembatal.signal
+    });
+    return { ok: res.ok, data: await res.json() };
+  } finally {
+    clearTimeout(pewaktu);
+  }
+}
+
+async function checkHealth() {
+  try {
+    const data = await (await fetch("/api/health")).json();
+    if (data.ready) {
+      dot.className = "dot on";
+      statusText.textContent = `siap — ${data.chunks} potongan terindeks`;
+    } else {
+      dot.className = data.error ? "dot off" : "dot";
+      statusText.textContent = data.error ? "gagal disiapkan" : "menyiapkan model...";
+      if (!data.error) setTimeout(checkHealth, 2500);
+    }
+  } catch (e) {
+    dot.className = "dot off";
+    statusText.textContent = "tidak terhubung";
+  }
+}
+
+function renderMarkers(text, citations) {
+  const map = {};
+  (citations || []).forEach(c => { map[c.marker] = c; });
+  return escapeHtml(text).replace(/\[S\d{1,2}(?:\s*,\s*S?\d{1,2})*\]/g, whole =>
+    (whole.match(/\d{1,2}/g) || []).map(n => renderSatuPenanda(n, map)).join(" "));
+}
+
+const POLA_HARI_LATIHAN = /^\s*Hari\s+(\d+(?:\s*(?:,|dan)\s*(?:Hari\s+)?\d+)*)\s*(?:,\s*([^:]+?))?\s*:\s*(.+)$/i;
+const POLA_HARI_ISTIRAHAT = /^\s*Hari\s+(\d+(?:\s*(?:,|dan)\s*(?:Hari\s+)?\d+)*)\s+(?:dipakai|digunakan|adalah|merupakan)\s+(?:untuk\s+)?(?:hari\s+)?istirahat\.?\s*$/i;
+const POLA_TAKARAN = /^\s*Takaran\b/i;
+
+function pecahGerakan(teks) {
+  return teks
+    .replace(/\.\s*$/, "")
+    .split(/,\s*(?![^\[]*\])|\s+dan\s+(?![^\[]*\])/i)
+    .map(t => t.trim().replace(/^(?:dan|serta)\s+/i, ""))
+    .filter(Boolean);
+}
+
+function labelHari(nomor) {
+  const daftar = nomor.match(/\d+/g) || [];
+  return "Hari " + daftar.join(" & ");
+}
+
+function kartuHari(baris, citations) {
+  const istirahat = baris.match(POLA_HARI_ISTIRAHAT);
+  if (istirahat) {
+    return `<div class="hari istirahat"><div class="hari-kepala">${escapeHtml(labelHari(istirahat[1]))}</div>` +
+           `<div class="hari-fokus">Istirahat</div></div>`;
+  }
+  const latihan = baris.match(POLA_HARI_LATIHAN);
+  if (!latihan) return null;
+  const fokus = latihan[2] ? `<div class="hari-fokus">${escapeHtml(latihan[2].trim())}</div>` : "";
+  const pil = pecahGerakan(latihan[3])
+    .map(g => `<span class="pil-gerakan">${renderMarkers(g, citations)}</span>`)
+    .join("");
+  return `<div class="hari"><div class="hari-kepala">${escapeHtml(labelHari(latihan[1]))}</div>` +
+         `${fokus}<div class="daftar-pil">${pil}</div></div>`;
+}
+
+function renderRencana(text, citations) {
+  const keluaran = [];
+  let kartu = [];
+  const tutupJadwal = () => {
+    if (kartu.length) {
+      keluaran.push(`<div class="jadwal-mingguan">${kartu.join("")}</div>`);
+      kartu = [];
+    }
+  };
+  for (const baris of (text || "").split("\n")) {
+    const k = kartuHari(baris, citations);
+    if (k) { kartu.push(k); continue; }
+    if (!baris.trim() && kartu.length) continue;
+    tutupJadwal();
+    if (POLA_TAKARAN.test(baris)) {
+      keluaran.push(`<div class="takaran">${renderMarkers(baris, citations)}</div>`);
+    } else {
+      keluaran.push(renderMarkers(baris, citations));
+    }
+  }
+  tutupJadwal();
+  return keluaran.join("\n").replace(/\n*(<div class="(?:jadwal-mingguan|takaran)")/g, "$1")
+                            .replace(/(<\/div>)\n+/g, "$1");
 }
 
 function renderSatuPenanda(n, map) {
@@ -64,13 +300,6 @@ function renderSatuPenanda(n, map) {
   return `<button type="button" class="cite" data-marker="S${n}"
                   title="${label}" aria-label="Lihat sumber S${n}: ${label}"
           >S${n}</button>`;
-}
-
-function renderMarkers(text, citations) {
-  const map = {};
-  (citations || []).forEach(c => { map[c.marker] = c; });
-  return escapeHtml(text).replace(/\[S\d{1,2}(?:\s*,\s*S?\d{1,2})*\]/g, whole =>
-    (whole.match(/\d{1,2}/g) || []).map(n => renderSatuPenanda(n, map)).join(" "));
 }
 
 function sorotSumber(tombol) {
@@ -93,45 +322,24 @@ function sorotSumber(tombol) {
   setTimeout(() => dokumen.classList.remove("disorot"), 2200);
 }
 
-function addTurn(who, text, kind, citations) {
-  const wrap = document.createElement("div");
-  wrap.className = "turn " + (kind || (who === "Kamu" ? "user" : "bot"));
-  const body = citations ? renderMarkers(text, citations) : escapeHtml(text);
-  wrap.innerHTML = `<div class="who">${escapeHtml(who)}</div>` +
-                   `<div class="bubble">${body}</div>`;
-  log.appendChild(wrap);
-  log.scrollTop = log.scrollHeight;
-  return wrap;
-}
-
-const SARAN = [
-  "Kenapa gerakan itu perlu dihindari?",
-  "Aku belum paham teknik gerakan yang pertama.",
-  "Berapa lama sampai kelihatan hasilnya?",
-  "Kalau cuma punya dumbbell gimana?",
-  "Perlu pemanasan seperti apa?"
-];
-
-function addChips(turn) {
-  const label = document.createElement("div");
-  label.className = "chips-label";
-  label.textContent = "Kamu bisa tanya lanjutan, misalnya:";
-  const box = document.createElement("div");
-  box.className = "chips";
-  SARAN.forEach(teks => {
-    const b = document.createElement("button");
-    b.className = "chip";
-    b.type = "button";
-    b.textContent = teks;
-    b.addEventListener("click", () => {
-      if (busy) return;
-      input.value = teks;
-      form.requestSubmit();
-    });
-    box.appendChild(b);
-  });
-  turn.appendChild(label);
-  turn.appendChild(box);
+function addMeta(turn, data) {
+  const g = data.grounding || {};
+  const row = document.createElement("div");
+  row.className = "meta-row";
+  let html = "";
+  if (g.total_sentences) {
+    const all = g.marked_sentences === g.total_sentences;
+    html += `<span class="pill${all ? "" : " neutral"}">` +
+            `${g.marked_sentences}/${g.total_sentences} kalimat bersumber</span>`;
+  }
+  if (data.revision_attempts) {
+    html += `<span class="pill neutral">disusun ulang ${data.revision_attempts}x</span>`;
+  }
+  if (data.sources && data.sources.length) {
+    html += `<span>${data.sources.length} dokumen dipakai</span>`;
+  }
+  row.innerHTML = html;
+  if (html) turn.appendChild(row);
 }
 
 function addCopy(turn, text) {
@@ -150,169 +358,6 @@ function addCopy(turn, text) {
   });
   const row = turn.querySelector(".meta-row");
   if (row) row.appendChild(b); else turn.appendChild(b);
-}
-
-const GERAKAN_TAMPIL_AWAL = 3;
-
-function tagGerakan(teks, kelas) {
-  const el = document.createElement("span");
-  el.className = "tag" + (kelas ? " " + kelas : "");
-  el.textContent = teks;
-  return el;
-}
-
-const JEDA_BINGKAI_MS = 1150;
-const KURANGI_GERAK = typeof window.matchMedia === "function"
-  && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const pengamatPeraga = "IntersectionObserver" in window
-  ? new IntersectionObserver(entri => {
-      entri.forEach(e => {
-        const kotak = e.target;
-        if (!kotak._mulai) return;
-        if (e.isIntersecting && !kotak._dijeda) kotak._mulai();
-        else kotak._henti(true);
-      });
-    }, { threshold: 0.35 })
-  : null;
-
-function kendaliPeraga(kotak, lapisan, gambar, keterangan) {
-  let indeks = 0;
-  let pewaktu = null;
-
-  const tombol = document.createElement("button");
-  tombol.type = "button";
-  tombol.className = "gerakan-putar";
-
-  function tampilkan(i) {
-    indeks = i % lapisan.length;
-    lapisan.forEach((el, n) => el.classList.toggle("aktif", n === indeks));
-    keterangan.textContent = gambar[indeks].keterangan || "";
-  }
-
-  function mulai() {
-    if (pewaktu) return;
-    pewaktu = setInterval(() => tampilkan(indeks + 1), JEDA_BINGKAI_MS);
-    tombol.textContent = "Jeda";
-    tombol.setAttribute("aria-pressed", "true");
-  }
-
-  function henti(sementara) {
-    clearInterval(pewaktu);
-    pewaktu = null;
-    if (sementara) return;
-    tombol.textContent = "Putar";
-    tombol.setAttribute("aria-pressed", "false");
-  }
-
-  tombol.addEventListener("click", () => {
-    if (pewaktu) { kotak._dijeda = true; henti(); }
-    else { kotak._dijeda = false; mulai(); }
-  });
-
-  kotak._mulai = mulai;
-  kotak._henti = henti;
-
-  kotak._dijeda = KURANGI_GERAK;
-  henti();
-  return tombol;
-}
-
-function bangunGambar(gerakan) {
-  const gambar = gerakan.gambar || [];
-  if (!gambar.length) return null;
-
-  const kotak = document.createElement("div");
-  kotak.className = "gerakan-gambar";
-  const bingkai = document.createElement("div");
-  bingkai.className = "gerakan-bingkai";
-
-  const lapisan = [];
-  gambar.forEach((item, i) => {
-    const foto = document.createElement("img");
-    foto.src = item.url;
-    foto.alt = `${gerakan.nama} — ${item.keterangan}`;
-    foto.loading = "lazy";
-    foto.className = "gerakan-bidang" + (i === 0 ? " aktif" : "");
-    foto.addEventListener("error", () => {
-      foto.remove();
-      if (!bingkai.querySelector("img")) kotak.classList.add("gagal");
-    });
-    bingkai.appendChild(foto);
-    lapisan.push(foto);
-  });
-
-  const keterangan = document.createElement("figcaption");
-  keterangan.className = "gerakan-keterangan";
-  keterangan.textContent = gambar[0].keterangan || "";
-  bingkai.appendChild(keterangan);
-  kotak.appendChild(bingkai);
-
-  if (lapisan.length > 1) {
-    kotak.appendChild(kendaliPeraga(kotak, lapisan, gambar, keterangan));
-    if (pengamatPeraga) pengamatPeraga.observe(kotak);
-  }
-  return kotak;
-}
-
-function kartuGerakan(gerakan) {
-  const kartu = document.createElement("article");
-  kartu.className = "gerakan-kartu";
-
-  const gambar = bangunGambar(gerakan);
-  if (gambar) kartu.appendChild(gambar);
-
-  const isi = document.createElement("div");
-  isi.className = "gerakan-isi";
-
-  const nama = document.createElement("h4");
-  nama.textContent = gerakan.nama;
-  isi.appendChild(nama);
-
-  if (gerakan.nama_id) {
-    const arti = document.createElement("p");
-    arti.className = "gerakan-arti";
-    arti.textContent = gerakan.nama_id;
-    isi.appendChild(arti);
-  }
-
-  const disebut = (gerakan.disebut_sebagai || "").toLowerCase();
-  if (disebut && disebut !== gerakan.nama.toLowerCase().replace(/-/g, " ")) {
-    const rujuk = document.createElement("p");
-    rujuk.className = "gerakan-rujuk";
-    rujuk.textContent = `Disebut pada rencana sebagai "${gerakan.disebut_sebagai}"`;
-    isi.appendChild(rujuk);
-  }
-
-  const tag = document.createElement("div");
-  tag.className = "gerakan-tag";
-  if (gerakan.pola_gerak) tag.appendChild(tagGerakan(gerakan.pola_gerak, "pola"));
-  if (gerakan.alat) tag.appendChild(tagGerakan(gerakan.alat));
-  (gerakan.kelompok_otot_utama || []).slice(0, 2)
-    .forEach(otot => tag.appendChild(tagGerakan(otot)));
-  if (tag.childElementCount) isi.appendChild(tag);
-
-  const langkah = gerakan.langkah || [];
-  if (langkah.length) {
-    const daftar = document.createElement("ol");
-    daftar.className = "gerakan-langkah";
-    langkah.forEach(baris => {
-      const li = document.createElement("li");
-      li.textContent = baris;
-      daftar.appendChild(li);
-    });
-    isi.appendChild(daftar);
-  }
-
-  if (gerakan.poin_kunci) {
-    const kunci = document.createElement("p");
-    kunci.className = "gerakan-kunci";
-    kunci.innerHTML = "<b>Perhatikan.</b> " + escapeHtml(gerakan.poin_kunci);
-    isi.appendChild(kunci);
-  }
-
-  kartu.appendChild(isi);
-  return kartu;
 }
 
 function addGerakan(turn, exercises) {
@@ -387,24 +432,335 @@ function addGerakan(turn, exercises) {
   }
 }
 
-function addMeta(turn, data) {
-  const g = data.grounding || {};
-  const row = document.createElement("div");
-  row.className = "meta-row";
-  let html = "";
-  if (g.total_sentences) {
-    const all = g.marked_sentences === g.total_sentences;
-    html += `<span class="pill${all ? "" : " neutral"}">` +
-            `${g.marked_sentences}/${g.total_sentences} kalimat bersumber</span>`;
+function kartuGerakan(gerakan) {
+  const kartu = document.createElement("article");
+  kartu.className = "gerakan-kartu";
+
+  const gambar = bangunGambar(gerakan);
+  if (gambar) kartu.appendChild(gambar);
+
+  const isi = document.createElement("div");
+  isi.className = "gerakan-isi";
+
+  const nama = document.createElement("h4");
+  nama.textContent = gerakan.nama;
+  isi.appendChild(nama);
+
+  if (gerakan.nama_id) {
+    const arti = document.createElement("p");
+    arti.className = "gerakan-arti";
+    arti.textContent = gerakan.nama_id;
+    isi.appendChild(arti);
   }
-  if (data.revision_attempts) {
-    html += `<span class="pill neutral">disusun ulang ${data.revision_attempts}x</span>`;
+
+  const disebut = (gerakan.disebut_sebagai || "").toLowerCase();
+  if (disebut && disebut !== gerakan.nama.toLowerCase().replace(/-/g, " ")) {
+    const rujuk = document.createElement("p");
+    rujuk.className = "gerakan-rujuk";
+    rujuk.textContent = `Disebut pada rencana sebagai "${gerakan.disebut_sebagai}"`;
+    isi.appendChild(rujuk);
   }
-  if (data.sources && data.sources.length) {
-    html += `<span>${data.sources.length} dokumen dipakai</span>`;
+
+  const tag = document.createElement("div");
+  tag.className = "gerakan-tag";
+  if (gerakan.pola_gerak) tag.appendChild(tagGerakan(gerakan.pola_gerak, "pola"));
+  if (gerakan.alat) tag.appendChild(tagGerakan(gerakan.alat));
+  (gerakan.kelompok_otot_utama || []).slice(0, 2)
+    .forEach(otot => tag.appendChild(tagGerakan(otot)));
+  if (tag.childElementCount) isi.appendChild(tag);
+
+  const langkah = gerakan.langkah || [];
+  if (langkah.length) {
+    const daftar = document.createElement("ol");
+    daftar.className = "gerakan-langkah";
+    langkah.forEach(baris => {
+      const li = document.createElement("li");
+      li.textContent = baris;
+      daftar.appendChild(li);
+    });
+    isi.appendChild(daftar);
   }
-  row.innerHTML = html;
-  if (html) turn.appendChild(row);
+
+  if (gerakan.poin_kunci) {
+    const kunci = document.createElement("p");
+    kunci.className = "gerakan-kunci";
+    kunci.innerHTML = "<b>Perhatikan.</b> " + escapeHtml(gerakan.poin_kunci);
+    isi.appendChild(kunci);
+  }
+
+  kartu.appendChild(isi);
+  return kartu;
+}
+
+function tagGerakan(teks, kelas) {
+  const el = document.createElement("span");
+  el.className = "tag" + (kelas ? " " + kelas : "");
+  el.textContent = teks;
+  return el;
+}
+
+function bangunGambar(gerakan) {
+  const gambar = gerakan.gambar || [];
+  if (!gambar.length) return null;
+
+  const kotak = document.createElement("div");
+  kotak.className = "gerakan-gambar";
+  const bingkai = document.createElement("div");
+  bingkai.className = "gerakan-bingkai";
+
+  const lapisan = [];
+  gambar.forEach((item, i) => {
+    const foto = document.createElement("img");
+    foto.src = item.url;
+    foto.alt = `${gerakan.nama} — ${item.keterangan}`;
+    foto.loading = "lazy";
+    foto.className = "gerakan-bidang" + (i === 0 ? " aktif" : "");
+    foto.addEventListener("error", () => {
+      foto.remove();
+      if (!bingkai.querySelector("img")) kotak.classList.add("gagal");
+    });
+    bingkai.appendChild(foto);
+    lapisan.push(foto);
+  });
+
+  const keterangan = document.createElement("figcaption");
+  keterangan.className = "gerakan-keterangan";
+  keterangan.textContent = gambar[0].keterangan || "";
+  bingkai.appendChild(keterangan);
+  kotak.appendChild(bingkai);
+
+  if (lapisan.length > 1) {
+    kotak.appendChild(kendaliPeraga(kotak, lapisan, gambar, keterangan));
+    if (pengamatPeraga) pengamatPeraga.observe(kotak);
+  }
+  return kotak;
+}
+
+function kendaliPeraga(kotak, lapisan, gambar, keterangan) {
+  let indeks = 0;
+  let pewaktu = null;
+
+  const tombol = document.createElement("button");
+  tombol.type = "button";
+  tombol.className = "gerakan-putar";
+
+  function tampilkan(i) {
+    indeks = i % lapisan.length;
+    lapisan.forEach((el, n) => el.classList.toggle("aktif", n === indeks));
+    keterangan.textContent = gambar[indeks].keterangan || "";
+  }
+
+  function mulai() {
+    if (pewaktu) return;
+    pewaktu = setInterval(() => tampilkan(indeks + 1), JEDA_BINGKAI_MS);
+    tombol.textContent = "Jeda";
+    tombol.setAttribute("aria-pressed", "true");
+  }
+
+  function henti(sementara) {
+    clearInterval(pewaktu);
+    pewaktu = null;
+    if (sementara) return;
+    tombol.textContent = "Putar";
+    tombol.setAttribute("aria-pressed", "false");
+  }
+
+  tombol.addEventListener("click", () => {
+    if (pewaktu) { kotak._dijeda = true; henti(); }
+    else { kotak._dijeda = false; mulai(); }
+  });
+
+  kotak._mulai = mulai;
+  kotak._henti = henti;
+
+  kotak._dijeda = KURANGI_GERAK;
+  henti();
+  return tombol;
+}
+
+const LABEL_JALUR = { prinsip: "jalur prinsip", gerakan: "jalur gerakan", cedera: "jalur cedera" };
+const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+let pdfjsSiap = null;
+const cachePdf = {};
+
+function muatPdfjs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (!pdfjsSiap) {
+    pdfjsSiap = new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.src = PDFJS_URL;
+      tag.onload = () => {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+        resolve(window.pdfjsLib);
+      };
+      tag.onerror = () => { pdfjsSiap = null; reject(new Error("pdf.js gagal dimuat")); };
+      document.head.appendChild(tag);
+    });
+  }
+  return pdfjsSiap;
+}
+
+function normalTeks(t) {
+  return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+async function gambarHalaman(wadah) {
+  if (wadah.dataset.dimuat) return;
+  wadah.dataset.dimuat = "1";
+  const url = `/api/dokumen/${encodeURIComponent(wadah.dataset.sumber)}`;
+  const nomor = Number(wadah.dataset.halaman);
+  try {
+    const pdfjs = await muatPdfjs();
+    cachePdf[url] = cachePdf[url] || pdfjs.getDocument(url).promise;
+    const dok = await cachePdf[url];
+    const halaman = await dok.getPage(nomor);
+    const dasar = halaman.getViewport({ scale: 1 });
+    const skala = Math.min(2, (wadah.clientWidth || 320) * (window.devicePixelRatio || 1) / dasar.width);
+    const viewport = halaman.getViewport({ scale: skala });
+    const kanvas = document.createElement("canvas");
+    kanvas.width = viewport.width;
+    kanvas.height = viewport.height;
+    const ctx = kanvas.getContext("2d");
+    await halaman.render({ canvasContext: ctx, viewport }).promise;
+    const target = normalTeks(wadah.dataset.sorot);
+    const isi = await halaman.getTextContent();
+    ctx.fillStyle = "rgba(255, 214, 0, 0.38)";
+    for (const item of isi.items) {
+      const kata = normalTeks(item.str);
+      if (kata.length < 12 || !target.includes(kata)) continue;
+      const tx = pdfjs.Util.transform(viewport.transform, item.transform);
+      const tinggi = Math.hypot(tx[2], tx[3]);
+      ctx.fillRect(tx[4], tx[5] - tinggi, item.width * viewport.scale, tinggi * 1.15);
+    }
+    wadah.innerHTML = "";
+    wadah.appendChild(kanvas);
+  } catch (e) {
+    wadah.innerHTML = `<a class="halaman-tautan" href="${url}#page=${nomor}" target="_blank" rel="noopener">` +
+      `Buka halaman ${nomor} di PDF</a>`;
+  }
+}
+
+function addTrace(turn, retrieval) {
+  if (!retrieval || !retrieval.length) return;
+  const docs = retrieval.map(d => {
+    const tag = LABEL_JALUR[d.jalur] || (d.is_core ? "dokumen inti" : "dokumen tambahan");
+    const halaman = (d.hit_pages || []).map(h => {
+      const url = `/api/dokumen/${encodeURIComponent(d.source)}`;
+      return `<figure class="halaman-pdf">
+        <div class="halaman-kanvas" data-sumber="${escapeHtml(d.source)}" data-halaman="${h.halaman}"
+             data-sorot="${escapeHtml(h.sorot || "")}"><span class="halaman-muat">memuat halaman ${h.halaman}...</span></div>
+        <figcaption><a href="${url}#page=${h.halaman}" target="_blank" rel="noopener">Halaman ${h.halaman}</a></figcaption>
+      </figure>`;
+    }).join("");
+    return `<div class="doc" data-marker="${escapeHtml(d.marker)}">
+      <div class="doc-head">
+        <span class="cite">${escapeHtml(d.marker)}</span>
+        <span class="tag">${tag}</span>
+        <span class="name">${escapeHtml(d.source)}</span>
+      </div>
+      <div class="doc-meta">${d.num_hit_chunks} potongan dari dokumen ini masuk peringkat teratas.
+        Bagian yang dipakai ditandai warna kuning.</div>
+      ${halaman ? `<div class="daftar-halaman">${halaman}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  const el = document.createElement("details");
+  el.className = "trace";
+  el.innerHTML = `<summary>Lihat dokumen yang diambil (${retrieval.length})</summary>` +
+                 `<div class="trace-body">${docs}</div>`;
+  el.addEventListener("toggle", () => {
+    if (el.open) el.querySelectorAll(".halaman-kanvas").forEach(gambarHalaman);
+  });
+  turn.appendChild(el);
+}
+
+const STATUS_SITASI = {
+  didukung: { ikon: "\u2713", label: "Didukung dokumen", kelas: "ok" },
+  dipindah: { ikon: "\u21aa", label: "Penanda dipindah", kelas: "pindah" },
+  dilepas: { ikon: "\u2715", label: "Penanda dilepas", kelas: "lepas" },
+};
+
+function addPemeriksaanSitasi(turn, pemeriksaan) {
+  const segmen = (pemeriksaan && pemeriksaan.segmen) || [];
+  if (!segmen.length) return;
+  const unik = [];
+  const terlihat = new Set();
+  for (const s of segmen) {
+    const kunci = (s.bagian || "").toLowerCase() + "|" + (s.penanda || []).join(",");
+    if (terlihat.has(kunci)) continue;
+    terlihat.add(kunci);
+    unik.push(s);
+  }
+  const statusDari = s => (s.dipindah_ke && s.dipindah_ke.length) ? "dipindah"
+    : (s.putusan === "DIDUKUNG" ? "didukung" : (s.putusan ? "dilepas" : null));
+  const hitung = { didukung: 0, dipindah: 0, dilepas: 0 };
+  const baris = unik.map(s => {
+    const status = statusDari(s);
+    if (!status) return "";
+    hitung[status] += 1;
+    const st = STATUS_SITASI[status];
+    const asal = (s.penanda || []).map(n => "S" + n).join(", ");
+    const tujuan = (s.dipindah_ke || []).map(n => "S" + n).join(", ");
+    const keterangan = status === "dipindah" ? `${asal} \u2192 ${tujuan}` : asal;
+    return `<div class="sitasi-baris ${st.kelas}">
+      <span class="sitasi-status">${st.ikon} ${st.label}</span>
+      <span class="sitasi-penanda">${escapeHtml(keterangan)}</span>
+      <div class="sitasi-bagian">${escapeHtml(s.bagian || "")}</div>
+      ${s.alasan ? `<div class="sitasi-alasan">${escapeHtml(s.alasan)}</div>` : ""}
+    </div>`;
+  }).join("");
+  const ringkasan = `${hitung.didukung + hitung.dipindah} penanda terverifikasi` +
+    (hitung.dipindah ? `, ${hitung.dipindah} dipindah ke dokumen yang tepat` : "") +
+    (hitung.dilepas ? `, ${hitung.dilepas} dilepas` : "");
+  const el = document.createElement("details");
+  el.className = "trace bukti-penanda";
+  el.innerHTML = `<summary>Hasil pemeriksaan sitasi (${ringkasan})</summary>` +
+    `<div class="trace-body"><p class="bukti-catatan">Sebelum rencana ditampilkan, setiap bagian yang diberi ` +
+    `penanda diperiksa terhadap isi dokumen yang dirujuknya. Penanda yang menunjuk dokumen yang salah dipindahkan, ` +
+    `dan penanda pada bagian yang tidak ditemukan di dokumen mana pun dilepas.</p>${baris}</div>`;
+  turn.appendChild(el);
+}
+
+function addVerifikasi(turn, verifikasi) {
+  if (!verifikasi || !verifikasi.length) return;
+  const valid = verifikasi.filter(v => v.valid);
+  const palingMirip = valid.filter(v => v.paling_mirip).length;
+  const rata = valid.length
+    ? valid.reduce((jumlah, v) => jumlah + v.kemiripan, 0) / valid.length
+    : null;
+  const baris = verifikasi.map(v => {
+    if (!v.valid) {
+      return `<div class="doc bukti tidak-valid">
+        <div class="doc-head"><span class="cite unknown">${escapeHtml(v.penanda)}</span>
+          <span class="tag">tidak merujuk dokumen yang diambil</span></div>
+        <div class="bukti-kalimat">${escapeHtml(v.kalimat)}</div>
+      </div>`;
+    }
+    const banding = v.pembanding
+      ? `${escapeHtml(v.pembanding)} paling tinggi ${formatAngka(v.kemiripan_pembanding)}`
+      : "tidak ada dokumen lain";
+    return `<div class="doc bukti${v.paling_mirip ? "" : " kalah"}">
+      <div class="doc-head">
+        <span class="cite">${escapeHtml(v.penanda)}</span>
+        <span class="bukti-skor">kemiripan ${formatAngka(v.kemiripan)}</span>
+        <span class="tag">${v.paling_mirip ? "dokumen yang dirujuk paling mirip" : "dokumen lain lebih mirip"}</span>
+      </div>
+      <div class="bukti-kalimat">${escapeHtml(v.kalimat)}</div>
+      <div class="doc-meta">chunk ke-${v.chunk_index} dari ${escapeHtml(v.sumber)} · dokumen lain: ${banding}</div>
+      <div class="snippet">${escapeHtml(v.cuplikan)}...</div>
+    </div>`;
+  }).join("");
+  const ringkasan = `${palingMirip} dari ${valid.length} penanda paling mirip dengan dokumen yang dirujuk` +
+    (rata === null ? "" : `, rata-rata kemiripan ${formatAngka(rata.toFixed(2))}`);
+  const el = document.createElement("details");
+  el.className = "trace bukti-penanda";
+  el.innerHTML = `<summary>Cek bukti penanda sumber (${ringkasan})</summary>` +
+    `<div class="trace-body"><p class="bukti-catatan">Setiap kalimat bertanda diubah menjadi vektor oleh ` +
+    `BGE-M3, lalu dibandingkan dengan vektor semua chunk dokumen yang diambil memakai cosine similarity. ` +
+    `Yang ditampilkan adalah chunk paling mirip pada dokumen yang dirujuk, beserta skor tertinggi dari ` +
+    `dokumen lain sebagai pembanding.</p>${baris}</div>`;
+  turn.appendChild(el);
 }
 
 function addFeedback(turn, data) {
@@ -444,7 +800,7 @@ function addFeedback(turn, data) {
   });
 
   async function submit() {
-    if (!picked) return;
+    if (!picked || perluTanyaIzin(box, reasonInput, tampilInput, submit)) return;
     const alasan = reasonInput.value.trim();
     const tampil = tampilInput.checked && alasan.length > 0;
     try {
@@ -472,183 +828,88 @@ function addFeedback(turn, data) {
   turn.appendChild(box);
 }
 
-function addTrace(turn, retrieval) {
-  if (!retrieval || !retrieval.length) return;
-  const docs = retrieval.map(d => {
-    const tag = d.is_core ? "dokumen inti" : "dokumen tambahan";
-    const dist = d.best_distance === null
-      ? "disertakan tanpa memandang jarak"
-      : `jarak terkecil ${String(d.best_distance).replace(".", ",")}`;
-    const snippets = (d.hit_previews || [])
-      .map(t => `<div class="snippet">${escapeHtml(t)}...</div>`).join("");
-    return `<div class="doc" data-marker="${escapeHtml(d.marker)}">
-      <div class="doc-head">
-        <span class="cite">${escapeHtml(d.marker)}</span>
-        <span class="tag">${tag}</span>
-        <span class="name">${escapeHtml(d.source)}</span>
-      </div>
-      <div class="doc-meta">${dist} — ${d.num_hit_chunks} dari ${d.num_chunks}
-        potongan masuk peringkat teratas</div>
-      ${snippets}
+function perluTanyaIzin(box, reasonInput, tampilInput, kirim) {
+  if (tampilInput.checked || !reasonInput.value.trim() || box.dataset.izinDitanya) return false;
+  box.dataset.izinDitanya = "1";
+  const izin = box.querySelector(".fb-izin");
+  izin.classList.add("perlu-dicek");
+  const peringatan = document.createElement("div");
+  peringatan.className = "fb-peringatan";
+  peringatan.setAttribute("role", "alert");
+  peringatan.innerHTML = `
+    <p>Kotak izin belum dicentang, jadi alasanmu hanya tersimpan dan tidak tampil di bagian Ulasan Pengguna. Mau ditampilkan tanpa identitas?</p>
+    <div class="fb-peringatan-tombol">
+      <button class="fb" type="button" data-pilih="tampil">Ya, tampilkan</button>
+      <button class="fb" type="button" data-pilih="simpan">Kirim tanpa ditampilkan</button>
     </div>`;
-  }).join("");
-
-  const el = document.createElement("details");
-  el.className = "trace";
-  el.innerHTML = `<summary>Lihat dokumen yang diambil (${retrieval.length})</summary>` +
-                 `<div class="trace-body">${docs}</div>`;
-  turn.appendChild(el);
+  izin.after(peringatan);
+  const tombol = peringatan.querySelectorAll("button");
+  function pilih(tampil) {
+    tombol.forEach(b => { b.disabled = true; });
+    tampilInput.checked = tampil;
+    kirim();
+  }
+  tombol[0].addEventListener("click", () => pilih(true));
+  tombol[1].addEventListener("click", () => pilih(false));
+  peringatan.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  return true;
 }
 
-function addTyping() {
-  const wrap = document.createElement("div");
-  wrap.className = "turn bot";
-  wrap.innerHTML = `<div class="who">FitWise</div>` +
-    `<div class="bubble dots"><span></span><span></span><span></span></div>`;
-  log.appendChild(wrap);
-  log.scrollTop = log.scrollHeight;
-  return wrap;
-}
-
-const BATAS_WAKTU_MS = 180000;
-
-async function post(url, payload) {
-
-  const pembatal = new AbortController();
-  const pewaktu = setTimeout(() => pembatal.abort(), BATAS_WAKTU_MS);
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: pembatal.signal
+function addChips(turn) {
+  const label = document.createElement("div");
+  label.className = "chips-label";
+  label.textContent = "Kamu bisa tanya lanjutan, misalnya:";
+  const box = document.createElement("div");
+  box.className = "chips";
+  SARAN.forEach(teks => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.textContent = teks;
+    b.addEventListener("click", () => {
+      if (busy) return;
+      input.value = teks;
+      form.requestSubmit();
     });
-    return { ok: res.ok, data: await res.json() };
-  } finally {
-    clearTimeout(pewaktu);
-  }
+    box.appendChild(b);
+  });
+  turn.appendChild(label);
+  turn.appendChild(box);
 }
 
-async function checkHealth() {
-  try {
-    const data = await (await fetch("/api/health")).json();
-    if (data.ready) {
-      dot.className = "dot on";
-      statusText.textContent = `siap — ${data.chunks} potongan terindeks`;
-    } else {
-      dot.className = data.error ? "dot off" : "dot";
-      statusText.textContent = data.error ? "gagal disiapkan" : "menyiapkan model...";
-      if (!data.error) setTimeout(checkHealth, 2500);
-    }
-  } catch (e) {
-    dot.className = "dot off";
-    statusText.textContent = "tidak terhubung";
-  }
-}
-
-function setBusy(value) {
-  busy = value;
-  send.disabled = value;
-  input.disabled = value;
-  if (!value) input.focus();
-}
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const message = input.value.trim();
-  if (!message || busy) return;
-
-  addTurn("Kamu", message);
-  input.value = "";
-  input.style.height = "auto";
-  setBusy(true);
-  const typing = addTyping();
-
-  try {
-    const { ok, data } = await post("/api/chat", { message, session_id: sessionId });
-    typing.remove();
-
-    if (data.session_id) sessionId = data.session_id;
-
-    if (!ok) {
-      const info = data.filled_fields !== undefined
-        ? `\n\nProfilmu masih tersimpan (${data.filled_fields} dari ` +
-          `${data.total_fields} terisi). Coba kirim ulang pesanmu.`
-        : "";
-      addTurn("FitWise", (data.error || "Terjadi kesalahan.") + info, "error");
-      if (data.profile) renderProfile(data.profile);
-      return;
-    }
-
-    renderProfile(data.profile);
-    const siap = data.status === "rencana_siap";
-    const lanjutan = data.status === "jawaban_lanjutan";
-    const body = siap ? data.plan : data.message;
-    const turn = addTurn("FitWise", body || "", null,
-                         (siap || lanjutan) ? data.citations : null);
-
-    if (lanjutan) {
-      addMeta(turn, data);
-      addGerakan(turn, data.exercises);
-      addTrace(turn, data.retrieval);
-    }
-
-    if (siap) {
-      addMeta(turn, data);
-      addCopy(turn, data.plan || "");
-      if (data.compliance && data.compliance.patuh === false) {
-        const el = document.createElement("div");
-        el.className = "notice";
-        el.textContent = "Catatan kepatuhan: " +
-          (data.compliance.pelanggaran || []).join(", ");
-        turn.appendChild(el);
+function siapkanCetak() {
+  const lama = document.getElementById("cetakArea");
+  if (lama) lama.remove();
+  const area = document.createElement("div");
+  area.id = "cetakArea";
+  const tanggal = new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeStyle: "short" })
+    .format(new Date());
+  area.innerHTML = `<div class="cetak-kepala"><b>FitWise</b> · Percakapan · ${escapeHtml(tanggal)}</div>`;
+  const salinan = log.cloneNode(true);
+  salinan.removeAttribute("id");
+  salinan.className = "cetak-log";
+  salinan.querySelectorAll(".sembunyi").forEach(el => el.classList.remove("sembunyi"));
+  salinan.querySelectorAll(".feedback, .chips, .chips-label, .copy, details, .gerakan-putar, .gerakan-lainnya, button.cite")
+    .forEach(el => {
+      if (el.matches("button.cite")) {
+        const label = document.createElement("span");
+        label.className = "cite";
+        label.textContent = el.textContent;
+        el.replaceWith(label);
+      } else {
+        el.remove();
       }
-      addGerakan(turn, data.exercises);
-      addTrace(turn, data.retrieval);
-      addFeedback(turn, data);
-      addChips(turn);
-    }
+    });
+  area.appendChild(salinan);
+  document.body.appendChild(area);
+  document.body.classList.add("cetak-chat");
+}
 
-  } catch (e) {
-    typing.remove();
-    const pesan = e.name === "AbortError"
-      ? "Server tidak membalas dalam 3 menit. Biasanya ini karena layanan model " +
-        "sedang sibuk atau kuota harian habis. Tunggu sebentar lalu kirim ulang pesanmu."
-      : "Gagal menghubungi server. Pastikan server masih jalan, lalu coba lagi.";
-    addTurn("FitWise", pesan, "error");
-  } finally {
-    setBusy(false);
-  }
-});
-
-input.addEventListener("input", () => {
-  input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight, 130) + "px";
-});
-
-input.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    form.requestSubmit();
-  }
-});
-
-document.getElementById("reset").addEventListener("click", async () => {
-  if (busy) return;
-  await post("/api/reset", { session_id: sessionId });
-  log.innerHTML = "";
-  renderProfile(null);
-  addTurn("FitWise", "Halo! Kamu mau program latihan seperti apa?");
-  input.focus();
-});
-
-renderProfile(null);
-addTurn("FitWise", "Halo! Kamu mau program latihan seperti apa?");
-checkHealth();
-
-document.querySelectorAll('a[href="#chat"]').forEach(a => {
-  a.addEventListener("click", () => setTimeout(() => input.focus(), 400));
-});
+function selesaiCetak() {
+  document.body.classList.remove("cetak-chat");
+  const area = document.getElementById("cetakArea");
+  if (area) area.remove();
+}
 
 async function muatBasisPengetahuan() {
   const wadah = document.getElementById("sumberDaftar");
@@ -685,31 +946,6 @@ async function muatBasisPengetahuan() {
     wadah.innerHTML = '<div class="sumber-baris">' +
       '<span class="berkas">Daftar sumber tersedia setelah sistem siap.</span></div>';
   }
-}
-
-muatBasisPengetahuan();
-
-const ULASAN_PER_HALAMAN = 6;
-const FORMAT_TANGGAL_ULASAN = new Intl.DateTimeFormat("id-ID", {
-  day: "numeric", month: "short", year: "numeric"
-});
-let ulasanTermuat = 0;
-
-function kartuUlasan(u) {
-  const berguna = u.rating === "berguna";
-  const tanggalSah = /^\d{4}-\d{2}-\d{2}$/.test(u.tanggal || "");
-  const tanggal = tanggalSah
-    ? `<time datetime="${u.tanggal}">${FORMAT_TANGGAL_ULASAN.format(new Date(u.tanggal + "T00:00:00"))}</time>`
-    : "";
-  const konteks = Object.values(u.konteks || {}).map(escapeHtml).join(" · ");
-  return `<article class="ulasan-kartu">
-      <div class="ulasan-kepala">
-        <span class="ulasan-nilai ${berguna ? "berguna" : "belum"}">${berguna ? "Berguna" : "Belum berguna"}</span>
-        ${tanggal}
-      </div>
-      <blockquote>${escapeHtml(u.alasan)}</blockquote>
-      ${konteks ? `<div class="ulasan-konteks">${konteks}</div>` : ""}
-    </article>`;
 }
 
 async function muatUlasan(tambah = false) {
@@ -752,125 +988,46 @@ async function muatUlasan(tambah = false) {
   }
 }
 
-document.getElementById("ulasanLagi")?.addEventListener("click", () => muatUlasan(true));
-muatUlasan();
-
-(function () {
-  var kotak = document.getElementById('mulaiCepat'), isian = document.getElementById('input');
-  if (kotak && isian) {
-    kotak.addEventListener('click', function (e) {
-      var chip = e.target.closest('.mc-chip');
-      if (!chip) return;
-      isian.value = chip.textContent.trim(); isian.focus(); kotak.classList.add('sembunyi');
-    });
-  }
-  var tautan = document.querySelectorAll('nav .tautan a');
-  var bagian = [].map.call(tautan, function (a) { return document.querySelector(a.getAttribute('href')); });
-  if (tautan.length && window.IntersectionObserver) {
-    var pengamat = new IntersectionObserver(function (masuk) {
-      masuk.forEach(function (x) {
-        if (!x.isIntersecting) return;
-        var i = bagian.indexOf(x.target);
-        if (i < 0) return;
-        tautan.forEach(function (a) { a.classList.remove('aktif'); });
-        tautan[i].classList.add('aktif');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    bagian.forEach(function (b) { if (b) pengamat.observe(b); });
-  }
-
-  var profil = document.getElementById('profile');
-  if (profil && window.MutationObserver) {
-    new MutationObserver(function () {
-      profil.querySelectorAll('.field').forEach(function (f) {
-        var v = f.querySelector('.v');
-        f.classList.toggle('terisi', !(!v || /belum diisi/i.test(v.textContent)));
-      });
-      if (kotak && !/belum diisi/i.test(profil.textContent)) kotak.classList.add('sembunyi');
-    }).observe(profil, { childList: true, subtree: true, characterData: true });
-  }
-})();
-
-const SASARAN_MUNCUL = [
-  ".hero-inner",
-  ".statistik .stat",
-  ".judul-bagian",
-  "#cara .kartu",
-  "#sumber .kartu",
-  "#tanya details"
-];
-
-const DURASI_ANGKA_MS = 1800;
-
-function animasiAngka(el) {
-  const cocok = el.textContent.trim().match(/^([\d.,]+)(.*)$/);
-  if (!cocok) return;
-  const sasaran = parseFloat(cocok[1].replace(/[.,]/g, ""));
-  if (!isFinite(sasaran)) return;
-
-  const akhiran = cocok[2];
-  const durasi = DURASI_ANGKA_MS;
-  const awal = performance.now();
-
-  function langkah(sekarang) {
-    if (el.dataset.nilai) { el.textContent = el.dataset.nilai; return; }
-    const bagian = Math.min((sekarang - awal) / durasi, 1);
-
-    const mulus = 1 - Math.pow(1 - bagian, 3);
-    el.textContent = Math.round(sasaran * mulus) + akhiran;
-    if (bagian < 1) requestAnimationFrame(langkah);
-  }
-  requestAnimationFrame(langkah);
+function kartuUlasan(u) {
+  const berguna = u.rating === "berguna";
+  const tanggalSah = /^\d{4}-\d{2}-\d{2}$/.test(u.tanggal || "");
+  const tanggal = tanggalSah
+    ? `<time datetime="${u.tanggal}">${FORMAT_TANGGAL_ULASAN.format(new Date(u.tanggal + "T00:00:00"))}</time>`
+    : "";
+  const konteks = Object.values(u.konteks || {}).map(escapeHtml).join(" · ");
+  return `<article class="ulasan-kartu">
+      <div class="ulasan-kepala">
+        <span class="ulasan-nilai ${berguna ? "berguna" : "belum"}">${berguna ? "Berguna" : "Belum berguna"}</span>
+        ${tanggal}
+      </div>
+      <blockquote>${escapeHtml(u.alasan)}</blockquote>
+      ${konteks ? `<div class="ulasan-konteks">${konteks}</div>` : ""}
+    </article>`;
 }
 
-let sasaranMuncul = [];
+(function tukarTema() {
+  const kotak = Array.from(document.querySelectorAll(".tema-kotak"));
+  if (!kotak.length) return;
 
-function sembunyikanSasaran() {
-  sasaranMuncul = [];
-  SASARAN_MUNCUL.forEach(pemilih => {
-    document.querySelectorAll(pemilih).forEach(el => sasaranMuncul.push(el));
+  const akar = document.documentElement;
+
+  function terapkan(tema) {
+    akar.setAttribute("data-tema", tema);
+    kotak.forEach(el => {
+      el.setAttribute("aria-pressed", el.dataset.tema === tema ? "true" : "false");
+    });
+  }
+
+  terapkan(akar.getAttribute("data-tema") === "gelap" ? "gelap" : "terang");
+
+  kotak.forEach(el => {
+    el.addEventListener("click", () => {
+      const tema = el.dataset.tema;
+      try { localStorage.setItem("fitwise_tema", tema); } catch (e) {}
+      terapkan(tema);
+    });
   });
-  if (!sasaranMuncul.length) return;
-
-  if (KURANGI_GERAK || !("IntersectionObserver" in window)) {
-    sasaranMuncul.forEach(el => el.classList.add("muncul", "tampil"));
-    sasaranMuncul = [];
-    return;
-  }
-
-  sasaranMuncul.forEach(el => el.classList.add("muncul"));
-}
-
-function siapkanMuncul() {
-  const elemen = sasaranMuncul;
-  if (!elemen.length) return;
-
-  const pengamat = new IntersectionObserver((entri, diri) => {
-    entri.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-
-      const saudara = [...(el.parentElement ? el.parentElement.children : [])]
-        .filter(n => n.classList.contains("muncul"));
-      const urutan = Math.max(saudara.indexOf(el), 0);
-      el.style.transitionDelay = Math.min(urutan * 70, 280) + "ms";
-
-      el.classList.add("tampil");
-      el.querySelectorAll(".stat-angka").forEach(animasiAngka);
-      if (el.classList.contains("stat-angka")) animasiAngka(el);
-      diri.unobserve(el);
-    });
-  }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
-
-  elemen.forEach(el => pengamat.observe(el));
-}
-
-let munculSudahDisiapkan = false;
-function siapkanMunculSekali() {
-  if (munculSudahDisiapkan) return;
-  munculSudahDisiapkan = true;
-  siapkanMuncul();
-}
+})();
 
 sembunyikanSasaran();
 
@@ -881,11 +1038,6 @@ if (document.getElementById("pemuat")) {
 } else {
   siapkanMunculSekali();
 }
-
-const TAMPIL_PENUH_MS = 1500;
-const TAMPIL_SINGKAT_MS = 900;
-const PENDEKKAN_SAAT_MUAT_ULANG = true;
-const JEDA_PENGAMAN_EKSTRA_MS = 4000;
 
 (function layarPemuatan() {
   const pemuat = document.getElementById("pemuat");
@@ -899,7 +1051,7 @@ const JEDA_PENGAMAN_EKSTRA_MS = 4000;
     pernah = sessionStorage.getItem("fitwise_pemuat") === "1";
     sessionStorage.setItem("fitwise_pemuat", "1");
   } catch (e) {
-
+    
   }
 
   const durasi = (PENDEKKAN_SAAT_MUAT_ULANG && pernah)
@@ -983,10 +1135,6 @@ const JEDA_PENGAMAN_EKSTRA_MS = 4000;
   window.addEventListener("resize", perbarui);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(perbarui);
 })();
-
-const MEREK_JEDA_HURUF_MS = 42;
-const MEREK_TAHAN_TERBUKA_MS = 2600;
-const MEREK_TAHAN_TERTUTUP_MS = 1200;
 
 (function animasiMerek() {
   const merek = document.querySelector(".brand");
@@ -1076,26 +1224,158 @@ const MEREK_TAHAN_TERTUTUP_MS = 1200;
   }
 })();
 
-(function tukarTema() {
-  const kotak = Array.from(document.querySelectorAll(".tema-kotak"));
-  if (!kotak.length) return;
+log.addEventListener("click", (event) => {
+  const tombol = event.target.closest("button.cite[data-marker]");
+  if (tombol) sorotSumber(tombol);
+});
 
-  const akar = document.documentElement;
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message || busy) return;
 
-  function terapkan(tema) {
-    akar.setAttribute("data-tema", tema);
-    kotak.forEach(el => {
-      el.setAttribute("aria-pressed", el.dataset.tema === tema ? "true" : "false");
+  addTurn("Kamu", message);
+  input.value = "";
+  input.style.height = "auto";
+  setBusy(true);
+  const typing = addTyping();
+
+  try {
+    const { ok, data } = await post("/api/chat", { message, session_id: sessionId });
+    typing.remove();
+
+    if (data.session_id) sessionId = data.session_id;
+
+    if (!ok) {
+      const info = data.filled_fields !== undefined
+        ? `\n\nProfilmu masih tersimpan (${data.filled_fields} dari ` +
+          `${data.total_fields} terisi). Coba kirim ulang pesanmu.`
+        : "";
+      addTurn("FitWise", (data.error || "Terjadi kesalahan.") + info, "error");
+      if (data.profile) renderProfile(data.profile);
+      return;
+    }
+
+    renderProfile(data.profile);
+    const siap = data.status === "rencana_siap";
+    const lanjutan = data.status === "jawaban_lanjutan";
+    const body = siap ? data.plan : data.message;
+    const turn = addTurn("FitWise", body || "", null,
+                         (siap || lanjutan) ? data.citations : null);
+
+    if (lanjutan) {
+      addMeta(turn, data);
+      addGerakan(turn, data.exercises);
+      addTrace(turn, data.retrieval);
+      addPemeriksaanSitasi(turn, data.pemeriksaan_sitasi);
+    }
+
+    if (siap) {
+      addMeta(turn, data);
+      addCopy(turn, data.plan || "");
+      if (data.compliance && data.compliance.patuh === false) {
+        const el = document.createElement("div");
+        el.className = "notice";
+        el.textContent = "Catatan kepatuhan: " +
+          (data.compliance.pelanggaran || []).join(", ");
+        turn.appendChild(el);
+      }
+      addGerakan(turn, data.exercises);
+      addTrace(turn, data.retrieval);
+      addPemeriksaanSitasi(turn, data.pemeriksaan_sitasi);
+      addFeedback(turn, data);
+      addChips(turn);
+    }
+
+  } catch (e) {
+    typing.remove();
+    const pesan = e.name === "AbortError"
+      ? "Server tidak membalas dalam 3 menit. Biasanya ini karena layanan model " +
+        "sedang sibuk atau kuota harian habis. Tunggu sebentar lalu kirim ulang pesanmu."
+      : "Gagal menghubungi server. Pastikan server masih jalan, lalu coba lagi.";
+    addTurn("FitWise", pesan, "error");
+  } finally {
+    setBusy(false);
+  }
+});
+
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 130) + "px";
+});
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
+
+document.getElementById("reset").addEventListener("click", async () => {
+  if (busy) return;
+  await post("/api/reset", { session_id: sessionId });
+  log.innerHTML = "";
+  renderProfile(null);
+  addTurn("FitWise", "Halo! Kamu mau program latihan seperti apa?");
+  input.focus();
+});
+
+document.getElementById("cetak").addEventListener("click", () => {
+  if (busy) return;
+  siapkanCetak();
+  window.print();
+});
+
+window.addEventListener("afterprint", selesaiCetak);
+
+renderProfile(null);
+
+addTurn("FitWise", "Halo! Kamu mau program latihan seperti apa?");
+
+checkHealth();
+
+document.querySelectorAll('a[href="#chat"]').forEach(a => {
+  a.addEventListener("click", () => setTimeout(() => input.focus(), 400));
+});
+
+(function () {
+  var kotak = document.getElementById('mulaiCepat'), isian = document.getElementById('input');
+  if (kotak && isian) {
+    kotak.addEventListener('click', function (e) {
+      var chip = e.target.closest('.mc-chip');
+      if (!chip) return;
+      isian.value = chip.textContent.trim(); isian.focus(); kotak.classList.add('sembunyi');
     });
+  } 
+  var tautan = document.querySelectorAll('nav .tautan a');
+  var bagian = [].map.call(tautan, function (a) { return document.querySelector(a.getAttribute('href')); });
+  if (tautan.length && window.IntersectionObserver) {
+    var pengamat = new IntersectionObserver(function (masuk) {
+      masuk.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        var i = bagian.indexOf(x.target);
+        if (i < 0) return;
+        tautan.forEach(function (a) { a.classList.remove('aktif'); });
+        tautan[i].classList.add('aktif');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    bagian.forEach(function (b) { if (b) pengamat.observe(b); });
   }
 
-  terapkan(akar.getAttribute("data-tema") === "gelap" ? "gelap" : "terang");
-
-  kotak.forEach(el => {
-    el.addEventListener("click", () => {
-      const tema = el.dataset.tema;
-      try { localStorage.setItem("fitwise_tema", tema); } catch (e) {}
-      terapkan(tema);
-    });
-  });
+  var profil = document.getElementById('profile');
+  if (profil && window.MutationObserver) {
+    new MutationObserver(function () {
+      profil.querySelectorAll('.field').forEach(function (f) {
+        var v = f.querySelector('.v');
+        f.classList.toggle('terisi', !(!v || /belum diisi/i.test(v.textContent)));
+      });
+      if (kotak && !/belum diisi/i.test(profil.textContent)) kotak.classList.add('sembunyi');
+    }).observe(profil, { childList: true, subtree: true, characterData: true });
+  }
 })();
+
+muatBasisPengetahuan();
+
+document.getElementById("ulasanLagi")?.addEventListener("click", () => muatUlasan(true));
+
+muatUlasan();

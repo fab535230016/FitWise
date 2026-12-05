@@ -224,7 +224,7 @@ def test_profil_dikirim_sebagai_label_dan_nilai():
                       "Jenis kelamin", "Berat badan"]
     assert [r["wajib"] for r in rows] == [True, True, True, True, True,
                                           False, False]
-    assert values["Frekuensi per minggu"] == "3 hari per minggu"
+    assert values["Frekuensi per minggu"] == "3 kali per minggu"
     assert values["Riwayat cedera"] == "nyeri bahu kanan"
     assert values["Usia"] == "24 tahun"
     assert values["Jenis kelamin"] == "(tidak disebutkan)"
@@ -559,3 +559,21 @@ if __name__ == "__main__":
             print(f"  GAGAL  {t.__name__}: {e}")
     print(f"\n{len(tests) - failed}/{len(tests)} tes lolos")
     sys.exit(1 if failed else 0)
+
+
+def test_bukti_verifikasi_penanda_dikirim():
+    hasil = FakeResult(
+        "rencana_siap",
+        plan="Lakukan volume 10 set per minggu untuk pemula [S1].",
+        profile=COMPLETE_PROFILE,
+        sources=["acsm.pdf"],
+        compliance={"patuh": True, "pelanggaran": []},
+    )
+    hasil.verifikasi = [{"kalimat": "Lakukan volume 10 set per minggu untuk pemula.", "penanda": "S1",
+                         "sumber": "acsm.pdf", "valid": True, "kemiripan": 0.81, "chunk_index": 4,
+                         "cuplikan": "Volume latihan", "pembanding": None,
+                         "kemiripan_pembanding": None, "paling_mirip": True}]
+    client, _ = build_client([hasil])
+    data = client.post("/api/chat", json={"message": "ya"}).json()
+    assert data["verifikasi"][0]["kemiripan"] == 0.81
+    assert data["ringkasan_verifikasi"]["jumlah_paling_mirip"] == 1

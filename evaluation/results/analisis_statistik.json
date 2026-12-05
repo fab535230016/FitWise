@@ -1,0 +1,153 @@
+{
+  "sumber": "C:\\Users\\Nitro\\Downloads\\rag-project-updated (1)\\rag-project\\evaluation\\results\\ragas_eval_results.json",
+  "skenario": [
+    "S01_hipertrofi_tanpa_cedera",
+    "S02_kekuatan_pemula_tanpa_cedera",
+    "S03_penurunan_bb_tanpa_cedera",
+    "S04_hipertrofi_cedera_lutut",
+    "S05_kekuatan_cedera_bahu",
+    "S06_penurunan_bb_cedera_punggung",
+    "S07_hipertrofi_cedera_pergelangan_kaki",
+    "S08_kekuatan_multi_cedera",
+    "S09_hipertrofi_pemula_cedera_umum",
+    "S10_kekuatan_lanjutan_tanpa_cedera",
+    "S11_penurunan_bb_cedera_lutut",
+    "S12_hipertrofi_cedera_bahu_pemula"
+  ],
+  "ringkasan": {
+    "rag/faithfulness": {
+      "n": 12,
+      "rata": 0.5253,
+      "sb": 0.1082,
+      "median": 0.5298
+    },
+    "rag/groundedness": {
+      "n": 12,
+      "rata": 0.9583,
+      "sb": 0.1443,
+      "median": 1.0
+    },
+    "context_only/faithfulness": {
+      "n": 12,
+      "rata": 0.28,
+      "sb": 0.1284,
+      "median": 0.2308
+    },
+    "context_only/groundedness": {
+      "n": 11,
+      "rata": 0.9318,
+      "sb": 0.1168,
+      "median": 1.0
+    },
+    "baseline/faithfulness": {
+      "n": 12,
+      "rata": 0.0269,
+      "sb": 0.0446,
+      "median": 0.0
+    },
+    "baseline/groundedness": {
+      "n": 12,
+      "rata": 0.375,
+      "sb": 0.3917,
+      "median": 0.25
+    }
+  },
+  "uji_berpasangan": [
+    {
+      "metrik": "faithfulness",
+      "pasangan": "rag vs baseline",
+      "n": 12,
+      "unggul": 12,
+      "seri": 0,
+      "kalah": 0,
+      "rata_selisih": 0.4984,
+      "p": 0.0005,
+      "r_rank_biserial": 1.0,
+      "ci95": [
+        0.438,
+        0.5595
+      ],
+      "p_holm": 0.0029
+    },
+    {
+      "metrik": "faithfulness",
+      "pasangan": "rag vs context_only",
+      "n": 12,
+      "unggul": 11,
+      "seri": 0,
+      "kalah": 1,
+      "rata_selisih": 0.2453,
+      "p": 0.0024,
+      "r_rank_biserial": 0.923,
+      "ci95": [
+        0.1409,
+        0.3508
+      ],
+      "p_holm": 0.0078
+    },
+    {
+      "metrik": "faithfulness",
+      "pasangan": "context_only vs baseline",
+      "n": 12,
+      "unggul": 12,
+      "seri": 0,
+      "kalah": 0,
+      "rata_selisih": 0.2531,
+      "p": 0.0005,
+      "r_rank_biserial": 1.0,
+      "ci95": [
+        0.1932,
+        0.3198
+      ],
+      "p_holm": 0.0029
+    },
+    {
+      "metrik": "groundedness",
+      "pasangan": "rag vs baseline",
+      "n": 12,
+      "unggul": 10,
+      "seri": 2,
+      "kalah": 0,
+      "rata_selisih": 0.5833,
+      "p": 0.002,
+      "r_rank_biserial": 1.0,
+      "ci95": [
+        0.375,
+        0.7708
+      ],
+      "p_holm": 0.0078
+    },
+    {
+      "metrik": "groundedness",
+      "pasangan": "rag vs context_only",
+      "n": 11,
+      "unggul": 3,
+      "seri": 7,
+      "kalah": 1,
+      "rata_selisih": 0.0227,
+      "p": 1.0,
+      "r_rank_biserial": 0.2,
+      "ci95": [
+        -0.1136,
+        0.1364
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "metrik": "groundedness",
+      "pasangan": "context_only vs baseline",
+      "n": 11,
+      "unggul": 9,
+      "seri": 2,
+      "kalah": 0,
+      "rata_selisih": 0.5227,
+      "p": 0.0039,
+      "r_rank_biserial": 1.0,
+      "ci95": [
+        0.3182,
+        0.7273
+      ],
+      "p_holm": 0.0078
+    }
+  ]
+}
