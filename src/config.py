@@ -53,7 +53,7 @@ class Config:
     EXERCISE_CATALOG_PATH: str = str(BASE_DIR / "data" / "gerakan" / "katalog_gerakan.json")
     EXERCISE_MEDIA_DIR: str = str(BASE_DIR / "web" / "static" / "gerakan")
     EXERCISE_MEDIA_URL_PREFIX: str = "/static/gerakan"
-    MAX_EXERCISE_MEDIA: int = 12
+    MAX_EXERCISE_MEDIA: int = 0
 
     GEMINI_MODEL: str = "gemini-3.1-flash-lite"
     GEMINI_FALLBACK_MODEL: str | None = "gemini-3.6-flash"

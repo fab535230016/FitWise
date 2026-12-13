@@ -13,8 +13,7 @@
         "barbell back squat",
         "barbell squat",
         "squat barbel",
-        "back squat",
-        "squat"
+        "back squat"
       ],
       "kelompok_otot_utama": [
         "kuadrisep (paha depan)"
@@ -58,8 +57,8 @@
       "nama_id": "Squat dengan barbel di depan bahu",
       "pola_gerak": "dominan lutut",
       "alias": [
-        "squat depan",
-        "front squat"
+        "front squat",
+        "squat depan"
       ],
       "kelompok_otot_utama": [
         "kuadrisep (paha depan)"
@@ -278,7 +277,6 @@
       "nama_id": "Squat satu kaki dengan posisi kaki depan-belakang",
       "pola_gerak": "dominan lutut satu kaki",
       "alias": [
-        "bulgarian split squat",
         "split squat dumbel",
         "split squat"
       ],
@@ -463,8 +461,6 @@
       "nama_id": "Menurunkan barbel dengan pinggul mundur",
       "pola_gerak": "dominan pinggul",
       "alias": [
-        "stiff legged deadlift",
-        "stiff leg deadlift",
         "romanian deadlift",
         "rdl"
       ],
@@ -937,8 +933,7 @@
       "pola_gerak": "dorong horizontal",
       "alias": [
         "push ups",
-        "push up",
-        "pushups"
+        "push up"
       ],
       "kelompok_otot_utama": [
         "dada"
@@ -1067,10 +1062,10 @@
       "nama_id": "Menekan barbel ke atas kepala",
       "pola_gerak": "dorong vertikal",
       "alias": [
-        "overhead press",
-        "standing press",
         "military press",
+        "overhead press",
         "shoulder press",
+        "standing press",
         "ohp"
       ],
       "kelompok_otot_utama": [
@@ -1238,8 +1233,8 @@
       "pola_gerak": "isolasi bahu belakang",
       "alias": [
         "rear delt raise",
-        "reverse flyes",
         "rear delt fly",
+        "reverse flyes",
         "reverse fly"
       ],
       "kelompok_otot_utama": [
@@ -1449,7 +1444,6 @@
       "pola_gerak": "tarik vertikal",
       "alias": [
         "pull ups",
-        "pullups",
         "pull up"
       ],
       "kelompok_otot_utama": [
@@ -1538,6 +1532,8 @@
       "alias": [
         "lat pull down",
         "lat pulldown",
+        "pull downs",
+        "pull down",
         "pulldown"
       ],
       "kelompok_otot_utama": [
@@ -1672,6 +1668,7 @@
       "pola_gerak": "tarik horizontal",
       "alias": [
         "seated cable row",
+        "seated rows",
         "seated row",
         "cable row"
       ],
@@ -2085,7 +2082,6 @@
       "nama_id": "Mengangkat kaki sambil bergantung",
       "pola_gerak": "isolasi perut",
       "alias": [
-        "hanging knee raise",
         "hanging leg raise"
       ],
       "kelompok_otot_utama": [

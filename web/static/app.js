@@ -162,10 +162,10 @@ function renderProfile(rows) {
   }).join("");
 }
 
-function addTurn(who, text, kind, citations) {
+function addTurn(who, text, kind, citations, exercises) {
   const wrap = document.createElement("div");
   wrap.className = "turn " + (kind || (who === "Kamu" ? "user" : "bot"));
-  const body = citations ? renderRencana(text, citations) : escapeHtml(text);
+  const body = citations ? renderRencana(text, citations, exercises) : escapeHtml(text);
   wrap.innerHTML = `<div class="who">${escapeHtml(who)}</div>` +
                    `<div class="bubble">${body}</div>`;
   log.appendChild(wrap);
@@ -238,7 +238,7 @@ const POLA_TAKARAN = /^\s*Takaran\b/i;
 function pecahGerakan(teks) {
   return teks
     .replace(/\.\s*$/, "")
-    .split(/,\s*(?![^\[]*\])|\s+dan\s+(?![^\[]*\])/i)
+    .split(/;\s*|,\s*(?![^\[]*\])|\s+dan\s+(?![^\[]*\])/i)
     .map(t => t.trim().replace(/^(?:dan|serta)\s+/i, ""))
     .filter(Boolean);
 }
@@ -248,23 +248,47 @@ function labelHari(nomor) {
   return "Hari " + daftar.join(" & ");
 }
 
-function kartuHari(baris, citations) {
+function namaIlustrasi(teks) {
+  return teks.toLowerCase()
+    .replace(/\[S\d+(?:\s*,\s*S?\d+)*\]/gi, "")
+    .replace(/[-‐‑‒–—_/]+/g, " ")
+    .replace(/\b(push|pull|chin)ups?\b/g, kata => kata.replace("up", " up"))
+    .replace(/[.\s]+$/g, "").trim().replace(/\s+/g, " ");
+}
+
+function kartuHari(baris, citations, namaDenganGambar) {
   const istirahat = baris.match(POLA_HARI_ISTIRAHAT);
-  if (istirahat) {
-    return `<div class="hari istirahat"><div class="hari-kepala">${escapeHtml(labelHari(istirahat[1]))}</div>` +
+  const latihan = baris.match(POLA_HARI_LATIHAN);
+  const istirahatSingkat = latihan && /^istirahat[.!]?\s*$/i.test(latihan[3].trim());
+  if (istirahat || istirahatSingkat) {
+    return `<div class="hari istirahat"><div class="hari-kepala">${escapeHtml(labelHari((istirahat || latihan)[1]))}</div>` +
            `<div class="hari-fokus">Istirahat</div></div>`;
   }
-  const latihan = baris.match(POLA_HARI_LATIHAN);
   if (!latihan) return null;
   const fokus = latihan[2] ? `<div class="hari-fokus">${escapeHtml(latihan[2].trim())}</div>` : "";
   const pil = pecahGerakan(latihan[3])
-    .map(g => `<span class="pil-gerakan">${renderMarkers(g, citations)}</span>`)
+    .map(g => {
+      const tertulis = namaIlustrasi(g);
+      const ilustrasi = namaDenganGambar?.get(tertulis);
+      let catatan = "";
+      if (ilustrasi && namaIlustrasi(ilustrasi) !== tertulis) {
+        catatan = `<small class="info-ilustrasi">→ Ilustrasi: ${escapeHtml(ilustrasi)}</small>`;
+      } else if (namaDenganGambar && !ilustrasi) {
+        catatan = '<small class="info-ilustrasi">Ilustrasi belum tersedia untuk nama ini</small>';
+      }
+      return `<span class="pil-gerakan">${renderMarkers(g, citations)}${catatan}</span>`;
+    })
     .join("");
   return `<div class="hari"><div class="hari-kepala">${escapeHtml(labelHari(latihan[1]))}</div>` +
          `${fokus}<div class="daftar-pil">${pil}</div></div>`;
 }
 
-function renderRencana(text, citations) {
+function renderRencana(text, citations, exercises) {
+  const namaDenganGambar = Array.isArray(exercises) ? new Map(
+    exercises.filter(e => e.gambar && e.gambar.length)
+      .flatMap(e => [e.nama, e.disebut_sebagai, ...(e.alias || [])]
+        .filter(Boolean).map(alias => [namaIlustrasi(alias), e.nama]))
+  ) : null;
   const keluaran = [];
   let kartu = [];
   const tutupJadwal = () => {
@@ -274,7 +298,7 @@ function renderRencana(text, citations) {
     }
   };
   for (const baris of (text || "").split("\n")) {
-    const k = kartuHari(baris, citations);
+    const k = kartuHari(baris, citations, namaDenganGambar);
     if (k) { kartu.push(k); continue; }
     if (!baris.trim() && kartu.length) continue;
     tutupJadwal();
@@ -1261,7 +1285,7 @@ form.addEventListener("submit", async (event) => {
     const lanjutan = data.status === "jawaban_lanjutan";
     const body = siap ? data.plan : data.message;
     const turn = addTurn("FitWise", body || "", null,
-                         (siap || lanjutan) ? data.citations : null);
+                         (siap || lanjutan) ? data.citations : null, data.exercises);
 
     if (lanjutan) {
       addMeta(turn, data);

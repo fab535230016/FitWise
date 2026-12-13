@@ -17,38 +17,38 @@
   "ringkasan": {
     "rag/faithfulness": {
       "n": 12,
-      "rata": 0.5253,
-      "sb": 0.1082,
-      "median": 0.5298
+      "rata": 0.4989,
+      "sb": 0.0961,
+      "median": 0.4833
     },
     "rag/groundedness": {
       "n": 12,
-      "rata": 0.9583,
-      "sb": 0.1443,
+      "rata": 0.9375,
+      "sb": 0.1554,
       "median": 1.0
     },
     "context_only/faithfulness": {
       "n": 12,
-      "rata": 0.28,
-      "sb": 0.1284,
-      "median": 0.2308
+      "rata": 0.2843,
+      "sb": 0.1602,
+      "median": 0.3188
     },
     "context_only/groundedness": {
-      "n": 11,
-      "rata": 0.9318,
-      "sb": 0.1168,
+      "n": 12,
+      "rata": 0.8958,
+      "sb": 0.1287,
       "median": 1.0
     },
     "baseline/faithfulness": {
       "n": 12,
-      "rata": 0.0269,
-      "sb": 0.0446,
+      "rata": 0.0456,
+      "sb": 0.0855,
       "median": 0.0
     },
     "baseline/groundedness": {
       "n": 12,
-      "rata": 0.375,
-      "sb": 0.3917,
+      "rata": 0.3333,
+      "sb": 0.3427,
       "median": 0.25
     }
   },
@@ -60,12 +60,12 @@
       "unggul": 12,
       "seri": 0,
       "kalah": 0,
-      "rata_selisih": 0.4984,
+      "rata_selisih": 0.4533,
       "p": 0.0005,
       "r_rank_biserial": 1.0,
       "ci95": [
-        0.438,
-        0.5595
+        0.3653,
+        0.5219
       ],
       "p_holm": 0.0029
     },
@@ -73,79 +73,79 @@
       "metrik": "faithfulness",
       "pasangan": "rag vs context_only",
       "n": 12,
-      "unggul": 11,
+      "unggul": 10,
       "seri": 0,
-      "kalah": 1,
-      "rata_selisih": 0.2453,
-      "p": 0.0024,
-      "r_rank_biserial": 0.923,
+      "kalah": 2,
+      "rata_selisih": 0.2146,
+      "p": 0.0049,
+      "r_rank_biserial": 0.872,
       "ci95": [
-        0.1409,
-        0.3508
+        0.1013,
+        0.3363
       ],
-      "p_holm": 0.0078
+      "p_holm": 0.0098
     },
     {
       "metrik": "faithfulness",
       "pasangan": "context_only vs baseline",
       "n": 12,
-      "unggul": 12,
-      "seri": 0,
-      "kalah": 0,
-      "rata_selisih": 0.2531,
-      "p": 0.0005,
-      "r_rank_biserial": 1.0,
+      "unggul": 10,
+      "seri": 1,
+      "kalah": 1,
+      "rata_selisih": 0.2387,
+      "p": 0.002,
+      "r_rank_biserial": 0.97,
       "ci95": [
-        0.1932,
-        0.3198
+        0.1407,
+        0.3329
       ],
-      "p_holm": 0.0029
+      "p_holm": 0.0078
     },
     {
       "metrik": "groundedness",
       "pasangan": "rag vs baseline",
       "n": 12,
-      "unggul": 10,
-      "seri": 2,
+      "unggul": 11,
+      "seri": 1,
       "kalah": 0,
-      "rata_selisih": 0.5833,
-      "p": 0.002,
+      "rata_selisih": 0.6042,
+      "p": 0.001,
       "r_rank_biserial": 1.0,
       "ci95": [
-        0.375,
+        0.4375,
         0.7708
       ],
-      "p_holm": 0.0078
+      "p_holm": 0.0049
     },
     {
       "metrik": "groundedness",
       "pasangan": "rag vs context_only",
-      "n": 11,
-      "unggul": 3,
-      "seri": 7,
-      "kalah": 1,
-      "rata_selisih": 0.0227,
-      "p": 1.0,
-      "r_rank_biserial": 0.2,
+      "n": 12,
+      "unggul": 5,
+      "seri": 5,
+      "kalah": 2,
+      "rata_selisih": 0.0417,
+      "p": 0.7656,
+      "r_rank_biserial": 0.25,
       "ci95": [
-        -0.1136,
-        0.1364
+        -0.1042,
+        0.1667
       ],
-      "p_holm": 1.0
+      "p_holm": 0.7656
     },
     {
       "metrik": "groundedness",
       "pasangan": "context_only vs baseline",
-      "n": 11,
-      "unggul": 9,
+      "n": 12,
+      "unggul": 10,
       "seri": 2,
       "kalah": 0,
-      "rata_selisih": 0.5227,
-      "p": 0.0039,
+      "rata_selisih": 0.5625,
+      "p": 0.002,
       "r_rank_biserial": 1.0,
       "ci95": [
-        0.3182,
-        0.7273
+        0.375,
+        0.7292
       ],
       "p_holm": 0.0078
     }

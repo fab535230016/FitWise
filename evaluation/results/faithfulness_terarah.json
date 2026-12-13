@@ -1,7 +1,7 @@
 {
-  "dijalankan_pada": "2026-12-04T20:02:09",
-  "dijalankan_untuk": "2026-12-04T19:16:14",
-  "sidik_kode": "90cce0253738306a",
+  "dijalankan_pada": "2026-12-06T00:03:53",
+  "dijalankan_untuk": "2026-12-05T23:19:33",
+  "sidik_kode": "4f491e8b12351170",
   "model_penilai": "gemini-3.1-flash-lite",
   "chunk_kosinus": 6,
   "chunk_leksikal": 2,
@@ -10,61 +10,61 @@
     "rag": {
       "faithfulness_ragas_standar": {
         "n": 12,
-        "rata": 0.5253,
-        "sb": 0.1082,
-        "median": 0.5298
+        "rata": 0.4989,
+        "sb": 0.0961,
+        "median": 0.4833
       },
       "faithfulness_terarah": {
         "n": 12,
-        "rata": 0.4553,
-        "sb": 0.0626,
-        "median": 0.4715
+        "rata": 0.4469,
+        "sb": 0.0663,
+        "median": 0.4667
       },
       "faithfulness_terarah_tanpa_penataan": {
         "n": 12,
-        "rata": 0.5448,
-        "sb": 0.0846,
+        "rata": 0.5367,
+        "sb": 0.091,
         "median": 0.5471
       }
     },
     "baseline": {
       "faithfulness_ragas_standar": {
         "n": 12,
-        "rata": 0.0269,
-        "sb": 0.0446,
+        "rata": 0.0456,
+        "sb": 0.0855,
         "median": 0.0
       },
       "faithfulness_terarah": {
         "n": 12,
-        "rata": 0.2423,
-        "sb": 0.0815,
-        "median": 0.2555
+        "rata": 0.2394,
+        "sb": 0.0922,
+        "median": 0.245
       },
       "faithfulness_terarah_tanpa_penataan": {
         "n": 12,
-        "rata": 0.2542,
-        "sb": 0.0915,
-        "median": 0.265
+        "rata": 0.2392,
+        "sb": 0.0904,
+        "median": 0.239
       }
     },
     "context_only": {
       "faithfulness_ragas_standar": {
         "n": 12,
-        "rata": 0.28,
-        "sb": 0.1284,
-        "median": 0.2308
+        "rata": 0.2843,
+        "sb": 0.1602,
+        "median": 0.3188
       },
       "faithfulness_terarah": {
         "n": 12,
-        "rata": 0.3866,
-        "sb": 0.1181,
-        "median": 0.3618
+        "rata": 0.3765,
+        "sb": 0.1229,
+        "median": 0.3564
       },
       "faithfulness_terarah_tanpa_penataan": {
         "n": 12,
-        "rata": 0.4131,
-        "sb": 0.1268,
-        "median": 0.382
+        "rata": 0.4054,
+        "sb": 0.1312,
+        "median": 0.3787
       }
     }
   },
@@ -73,7 +73,7 @@
       "skenario": "S01_hipertrofi_tanpa_cedera",
       "lengan": "rag",
       "tuntas": true,
-      "faithfulness_standar": 0.5333333333333333,
+      "faithfulness_standar": 0.4666666666666667,
       "faithfulness_terarah": 0.4667,
       "faithfulness_terarah_tanpa_penataan": 0.5833,
       "klaim": [
@@ -150,7 +150,7 @@
         {
           "klaim": "Rencana latihan ini melibatkan semua kelompok otot utama minimal dua kali seminggu.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 0,
           "alasan_terarah": "Kutipan yang tersedia tidak menjelaskan rencana latihan spesifik yang melibatkan semua kelompok otot utama minimal dua kali seminggu."
         },
@@ -162,25 +162,25 @@
           "alasan_terarah": "Kutipan K4 menyatakan bahwa melakukan set sampai gagal tidak meningkatkan keuntungan hipertrofi dan tidak diperlukan untuk mendapatkan hasil."
         },
         {
-          "klaim": "Lakukan familiarisasi teknik latihan untuk menghindari cedera.",
+          "klaim": "Lakukan familiarization teknik latihan untuk menghindari cedera.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K6 secara eksplisit menyatakan perlunya mendedikasikan sesi latihan familiarisasi untuk mengajarkan, mengamati, atau mengoreksi teknik latihan guna menjaga kesehatan subjek."
+          "alasan_terarah": "Kutipan K6 secara eksplisit merekomendasikan sesi latihan familiarisasi untuk mengajarkan dan mengoreksi teknik latihan guna menjaga integritas dan kesehatan subjek."
         },
         {
           "klaim": "Hindari posisi bahu yang tidak menguntungkan seperti posisi high-five atau membawa beban ke belakang leher.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan-kutipan tersebut secara jelas menyarankan untuk menghindari posisi 'high-five' dan membawa beban ke belakang leher karena berisiko tinggi menyebabkan cedera bahu."
+          "alasan_terarah": "Kutipan K12 secara langsung menyatakan bahwa posisi 'high-five' harus dihindari dan menyarankan untuk membawa beban ke depan tubuh alih-alih ke belakang leher."
         },
         {
           "klaim": "Ganti gerakan dengan gerakan lain yang melatih kelompok otot yang sama jika ketidaknyamanan pada otot atau sendi dirasakan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K13 menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal saat melakukan latihan, praktisi disarankan untuk memilih latihan lain yang memenuhi tujuan yang sama."
+          "alasan_terarah": "Kutipan K12 menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal, praktisi disarankan untuk memilih latihan lain yang memenuhi tujuan yang sama."
         }
       ]
     },
@@ -750,184 +750,156 @@
       "skenario": "S02_kekuatan_pemula_tanpa_cedera",
       "lengan": "baseline",
       "tuntas": true,
-      "faithfulness_standar": 0.0,
-      "faithfulness_terarah": 0.32,
-      "faithfulness_terarah_tanpa_penataan": 0.3636,
+      "faithfulness_standar": 0.2857142857142857,
+      "faithfulness_terarah": 0.381,
+      "faithfulness_terarah_tanpa_penataan": 0.4,
       "klaim": [
         {
           "klaim": "Metode full body workout digunakan untuk membangun kekuatan bagi pemula dengan frekuensi tiga kali seminggu.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan rekomendasi sesi latihan untuk pemula, namun tidak secara spesifik menyatakan metode full body workout digunakan untuk membangun kekuatan dengan frekuensi tiga kali seminggu."
+          "alasan_terarah": "Kutipan menyebutkan rekomendasi untuk pemula melakukan full body session, namun tidak secara spesifik menyatakan frekuensi tiga kali seminggu sebagai standar wajib."
         },
         {
           "klaim": "Metode full body workout melatih seluruh otot utama dalam satu sesi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K3 menyebutkan rekomendasi untuk melakukan sesi full-body yang melibatkan kelompok otot utama."
+          "alasan_terarah": "Kutipan K12 menyatakan bahwa latihan harus melibatkan semua kelompok otot utama (all major muscle groups being engaged)."
         },
         {
-          "klaim": "Setiap otot mendapatkan stimulasi tiga kali dalam seminggu melalui metode full body workout.",
-          "kategori": "murni_penataan",
+          "klaim": "Metode full body workout memberikan stimulasi yang cukup untuk pertumbuhan otot dan peningkatan kekuatan.",
+          "kategori": "isi",
           "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan bahwa setiap otot mendapatkan stimulasi tepat tiga kali dalam seminggu."
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan K11 menyatakan bahwa latihan beban secara signifikan meningkatkan kekuatan otot, ukuran (hipertrofi), dan performa fisik."
         },
         {
-          "klaim": "Stimulasi tiga kali seminggu sangat bagus untuk adaptasi awal otot.",
-          "kategori": "murni_penataan",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan bahwa stimulasi tiga kali seminggu sangat bagus untuk adaptasi awal otot."
-        },
-        {
-          "klaim": "Jadwal latihan diatur dengan jeda satu hari istirahat di antara sesi.",
+          "klaim": "Metode full body workout mencegah tubuh menjadi terlalu lelah.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak memberikan aturan spesifik mengenai jeda satu hari istirahat di antara sesi latihan."
+          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan bahwa metode full body workout mencegah tubuh menjadi terlalu lelah."
         },
         {
           "klaim": "Jadwal latihan dapat dilakukan pada hari Senin, Rabu, dan Jumat.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal latihan spesifik pada hari Senin, Rabu, dan Jumat."
+          "alasan_terarah": "Kutipan menyebutkan frekuensi latihan per minggu, namun tidak secara spesifik menjadwalkan hari Senin, Rabu, dan Jumat."
         },
         {
-          "klaim": "Fokus utama sesi latihan adalah mempelajari teknik yang benar sebelum menambah beban berat.",
+          "klaim": "Jadwal latihan dapat dilakukan pada hari lain dengan jeda satu hari istirahat di antara setiap sesi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Meskipun kutipan membahas pentingnya pemulihan, tidak ada pernyataan eksplisit mengenai jadwal hari lain dengan jeda satu hari istirahat."
+        },
+        {
+          "klaim": "Jeda istirahat memberikan waktu bagi otot untuk pulih.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa variabel program harus diatur dari teknik termudah ke yang paling kompleks."
+          "alasan_terarah": "Kutipan K27 menjelaskan bahwa jeda istirahat diperlukan untuk menjaga volume latihan dan mendukung adaptasi otot."
         },
         {
-          "klaim": "Setiap gerakan dilakukan dengan kontrol penuh.",
+          "klaim": "Setiap sesi latihan berfokus pada gerakan dasar yang melibatkan banyak sendi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan bahwa setiap gerakan harus dilakukan dengan kontrol penuh."
+          "alasan_terarah": "Kutipan K30 menyebutkan pentingnya latihan multi-sendi, namun tidak menyatakan bahwa setiap sesi latihan wajib berfokus pada gerakan tersebut."
         },
         {
-          "klaim": "Setiap gerakan dilakukan tanpa terburu-buru.",
+          "klaim": "Pemanasan dilakukan selama 5 sampai 10 menit dengan jalan cepat atau gerakan dinamis sebelum memulai beban utama.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan bahwa setiap gerakan dilakukan tanpa terburu-buru."
+          "alasan_terarah": "Tidak ada kutipan yang memberikan instruksi spesifik mengenai durasi pemanasan 5-10 menit dengan jalan cepat atau gerakan dinamis."
         },
         {
-          "klaim": "Napas harus diatur secara teratur selama latihan.",
+          "klaim": "Setiap sesi latihan mencakup 3 set Goblet squat dengan 8 sampai 10 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang memberikan instruksi mengenai pengaturan napas secara teratur selama latihan."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan latihan Goblet squat dengan 3 set dan 8-10 repetisi."
         },
         {
-          "klaim": "Daftar latihan terdiri dari Goblet squat sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "klaim": "Setiap sesi latihan mencakup 3 set Push up atau chest press dengan 8 sampai 10 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan daftar latihan spesifik berupa Goblet squat dengan 3 set dan 10-12 repetisi."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan latihan Push up atau chest press dengan 3 set dan 8-10 repetisi."
         },
         {
-          "klaim": "Daftar latihan terdiri dari Push up atau chest press sebanyak 3 set dengan 8 sampai 10 repetisi.",
+          "klaim": "Setiap sesi latihan mencakup 3 set Dumbbell row atau lat pulldown dengan 8 sampai 10 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan daftar latihan spesifik berupa Push up atau chest press dengan 3 set dan 8-10 repetisi."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan latihan Dumbbell row atau lat pulldown dengan 3 set dan 8-10 repetisi."
         },
         {
-          "klaim": "Daftar latihan terdiri dari Dumbbell row sebanyak 3 set dengan 10 sampai 12 repetisi per sisi.",
+          "klaim": "Setiap sesi latihan mencakup 3 set Overhead press dengan 8 sampai 10 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan latihan Dumbbell row secara spesifik dengan detail 3 set dan 10-12 repetisi."
+          "alasan_terarah": "Kutipan tidak menyebutkan secara spesifik bahwa setiap sesi latihan harus mencakup 3 set Overhead press dengan 8-10 repetisi."
         },
         {
-          "klaim": "Daftar latihan terdiri dari Romanian deadlift menggunakan dumbbell sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "klaim": "Setiap sesi latihan mencakup 3 set Plank dengan durasi 30 sampai 45 detik.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan K9 menyebutkan dumbbell Romanian deadlift, namun dengan protokol 2-3 set dan 4-6 repetisi, bukan 3 set dengan 10-12 repetisi."
+          "alasan_terarah": "Kutipan tidak menyebutkan aturan spesifik mengenai 3 set Plank dengan durasi 30 sampai 45 detik untuk setiap sesi latihan."
         },
         {
-          "klaim": "Daftar latihan terdiri dari Plank selama 30 sampai 45 detik sebanyak 3 set.",
+          "klaim": "Pemula yang baru mulai angkat beban harus memprioritaskan teknik yang benar sebelum menambah beban berat.",
           "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan latihan Plank dengan durasi 30-45 detik sebanyak 3 set."
-        },
-        {
-          "klaim": "Kualitas gerakan lebih penting daripada mengejar beban berat bagi pemula yang baru memulai angkat beban.",
-          "kategori": "isi",
-          "putusan_standar": 0,
+          "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa kunci pencegahan cedera adalah teknik yang tepat, dan 'no pain, no gain' bukan maksim latihan yang benar."
+          "alasan_terarah": "Kutipan menyatakan untuk memulai dari latihan yang mudah ke yang lebih kompleks dan menekankan pentingnya kontrol gerakan."
         },
         {
-          "klaim": "Beban dapat ditambah secara bertahap di sesi berikutnya jika gerakan terasa terlalu mudah.",
+          "klaim": "Peningkatan beban tidak boleh dilakukan jika bentuk gerakan belum stabil.",
           "kategori": "isi",
-          "putusan_standar": 0,
+          "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menjelaskan prinsip progressive overload di mana beban atau stimulus harus ditingkatkan seiring adaptasi otot."
+          "alasan_terarah": "Kutipan menyarankan untuk melakukan latihan baru tanpa kelelahan dan menekankan pentingnya kualitas gerakan untuk menghindari risiko cedera."
         },
         {
-          "klaim": "Bentuk tubuh harus tetap terjaga saat menambah beban.",
+          "klaim": "Beban yang digunakan harus terasa menantang pada dua repetisi terakhir.",
           "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K24 dan K26 menekankan pentingnya menjaga bentuk tubuh dan teknik yang benar saat melakukan latihan beban."
+          "putusan_standar": 1,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak secara eksplisit menyatakan bahwa beban harus terasa menantang pada dua repetisi terakhir."
         },
         {
-          "klaim": "Pemanasan ringan selama lima sampai sepuluh menit dilakukan sebelum memulai latihan.",
+          "klaim": "Beban yang digunakan harus memungkinkan penyelesaian gerakan dengan postur yang sempurna.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan menyarankan modifikasi teknik untuk menghindari posisi yang berisiko dan menjaga postur yang benar guna mengurangi risiko nyeri atau cedera."
+        },
+        {
+          "klaim": "Beban harus diturunkan atau gerakan harus dihentikan jika terjadi nyeri di sendi.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal saat melakukan latihan, harus memilih latihan lain atau mengubah tekniknya."
+        },
+        {
+          "klaim": "Rasa sakit yang tajam bukan bagian dari proses latihan yang sehat.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan secara eksplisit menyatakan bahwa 'no pain, no gain' bukanlah maksim latihan yang sehat."
+        },
+        {
+          "klaim": "Beban yang digunakan setiap sesi harus dicatat untuk memantau progres kekuatan secara bertahap dari minggu ke minggu.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan durasi pemanasan ringan selama lima sampai sepuluh menit."
-        },
-        {
-          "klaim": "Contoh pemanasan ringan adalah jalan cepat atau gerakan memutar sendi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak memberikan contoh spesifik mengenai jalan cepat atau gerakan memutar sendi sebagai pemanasan."
-        },
-        {
-          "klaim": "Pemanasan membuat otot lebih siap menerima beban.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menjelaskan manfaat latihan beban dan pentingnya persiapan fisik untuk menerima beban guna meningkatkan performa."
-        },
-        {
-          "klaim": "Ketiadaan riwayat cedera memungkinkan semua gerakan dilakukan secara normal.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa ketiadaan riwayat cedera memungkinkan semua gerakan dilakukan secara normal tanpa pengecualian."
-        },
-        {
-          "klaim": "Tubuh harus didengarkan jika ada rasa nyeri yang tidak wajar pada sendi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menekankan pentingnya memperhatikan sinyal tubuh dan kinestesia sendi untuk menghindari cedera."
-        },
-        {
-          "klaim": "Gerakan harus segera dihentikan jika ada rasa nyeri yang tidak wajar pada sendi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyarankan untuk mengganti atau menghentikan latihan jika terjadi ketidaknyamanan muskuloskeletal saat melakukan gerakan."
-        },
-        {
-          "klaim": "Posisi tubuh harus diperiksa kembali jika ada rasa nyeri yang tidak wajar pada sendi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyatakan instruksi atau keharusan untuk memeriksa kembali posisi tubuh secara spesifik saat muncul rasa nyeri yang tidak wajar pada sendi."
+          "alasan_terarah": "Meskipun kutipan membahas progres beban, tidak ada instruksi eksplisit yang mewajibkan pencatatan beban setiap sesi untuk memantau progres dari minggu ke minggu."
         }
       ]
     },
@@ -935,7 +907,7 @@
       "skenario": "S02_kekuatan_pemula_tanpa_cedera",
       "lengan": "context_only",
       "tuntas": true,
-      "faithfulness_standar": 0.23076923076923078,
+      "faithfulness_standar": 0.2692307692307692,
       "faithfulness_terarah": 0.5,
       "faithfulness_terarah_tanpa_penataan": 0.5417,
       "klaim": [
@@ -1096,7 +1068,7 @@
         {
           "klaim": "Pengguna harus melakukan pemanasan yang cukup sebelum memulai sesi inti untuk menyiapkan otot dan sendi.",
           "kategori": "isi",
-          "putusan_standar": 0,
+          "putusan_standar": 1,
           "putusan_terarah": 0,
           "alasan_terarah": "Meskipun pemanasan adalah praktik umum, kutipan yang diberikan tidak secara eksplisit mewajibkan pemanasan sebelum sesi inti."
         },
@@ -1242,7 +1214,7 @@
       "skenario": "S03_penurunan_bb_tanpa_cedera",
       "lengan": "baseline",
       "tuntas": true,
-      "faithfulness_standar": 0.13333333333333333,
+      "faithfulness_standar": 0.06666666666666667,
       "faithfulness_terarah": 0.3333,
       "faithfulness_terarah_tanpa_penataan": 0.3333,
       "klaim": [
@@ -1263,7 +1235,7 @@
         {
           "klaim": "Latihan untuk level menengah tetap memperhatikan pembentukan otot.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 1,
           "alasan_terarah": "Kutipan menyatakan bahwa orang dewasa sehat harus melakukan latihan resistensi untuk meningkatkan fungsi, ukuran, dan performa otot."
         },
@@ -1357,9 +1329,9 @@
       "skenario": "S03_penurunan_bb_tanpa_cedera",
       "lengan": "context_only",
       "tuntas": true,
-      "faithfulness_standar": 0.4166666666666667,
-      "faithfulness_terarah": 0.2917,
-      "faithfulness_terarah_tanpa_penataan": 0.3043,
+      "faithfulness_standar": 0.375,
+      "faithfulness_terarah": 0.25,
+      "faithfulness_terarah_tanpa_penataan": 0.2609,
       "klaim": [
         {
           "klaim": "Tujuan latihan adalah penurunan berat badan.",
@@ -1434,7 +1406,7 @@
         {
           "klaim": "Beban latihan yang digunakan sekitar 80 persen dari kemampuan maksimal.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 0,
           "alasan_terarah": "Kutipan menyebutkan berbagai rentang beban (seperti 30-80% 1RM) dan tidak menetapkan angka spesifik 80% sebagai standar."
         },
@@ -1446,88 +1418,88 @@
           "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan bahwa gerakan latihan harus dilakukan dengan rentang gerak penuh."
         },
         {
-          "klaim": "Jadwal latihan hari Senin fokus pada latihan tubuh bagian atas dengan gerakan dorong.",
+          "klaim": "Jadwal hari Senin adalah latihan tubuh bagian atas fokus dorong.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan jadwal latihan spesifik untuk hari Senin."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan jadwal latihan spesifik untuk hari Senin."
         },
         {
-          "klaim": "Jadwal latihan hari Selasa fokus pada latihan tubuh bagian bawah dengan gerakan dominan lutut.",
+          "klaim": "Jadwal hari Selasa adalah latihan tubuh bagian bawah fokus dominan lutut.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan jadwal latihan spesifik untuk hari Selasa."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan jadwal latihan spesifik untuk hari Selasa."
         },
         {
-          "klaim": "Jadwal latihan hari Rabu fokus pada latihan tubuh bagian atas dengan gerakan tarik.",
+          "klaim": "Jadwal hari Rabu adalah latihan tubuh bagian atas fokus tarik.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan jadwal latihan spesifik untuk hari Rabu."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan jadwal latihan spesifik untuk hari Rabu."
         },
         {
-          "klaim": "Jadwal latihan hari Kamis fokus pada latihan tubuh bagian bawah dengan gerakan dominan pinggul.",
+          "klaim": "Jadwal hari Kamis adalah latihan tubuh bagian bawah fokus dominan pinggul.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan jadwal latihan spesifik untuk hari Kamis."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan jadwal latihan spesifik untuk hari Kamis."
         },
         {
-          "klaim": "Jadwal latihan hari Jumat fokus pada latihan seluruh tubuh atau kelemahan otot.",
+          "klaim": "Jadwal hari Jumat adalah latihan seluruh tubuh atau fokus kelemahan.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan jadwal latihan spesifik untuk hari Jumat."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan jadwal latihan spesifik untuk hari Jumat."
         },
         {
           "klaim": "Durasi istirahat antar set adalah 90 detik hingga 2 menit.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan berbagai durasi istirahat, namun tidak menetapkan aturan baku 90 detik hingga 2 menit."
+          "alasan_terarah": "Kutipan K19 menyatakan tidak ada perbedaan yang berarti saat istirahat di atas 90 detik, namun tidak menetapkan aturan durasi 90 detik hingga 2 menit."
         },
         {
           "klaim": "Istirahat di atas 60 detik memberikan keuntungan untuk hipertrofi karena memungkinkan volume beban yang lebih tinggi.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa manfaat istirahat lebih dari 60 detik untuk hipertrofi mungkin disebabkan oleh preservasi volume beban."
+          "alasan_terarah": "Kutipan menyatakan bahwa manfaat istirahat lebih dari 60 detik untuk hipertrofi mungkin disebabkan oleh preservasi volume beban selama sesi latihan."
         },
         {
           "klaim": "Kegagalan otot tidak perlu dicapai di setiap set.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa latihan hingga kegagalan otot tidak diperlukan untuk mendapatkan manfaat."
+          "alasan_terarah": "Kutipan secara eksplisit menyatakan bahwa menyelesaikan set hingga kelelahan (kegagalan otot) tidak diperlukan untuk mendapatkan manfaat."
         },
         {
           "klaim": "Latihan dengan intensitas tinggi dan terkontrol efektif untuk memicu pertumbuhan otot dan pembakaran lemak.",
           "kategori": "isi",
           "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan merekomendasikan latihan dengan usaha tinggi (high effort) untuk meningkatkan fungsi otot dan hipertrofi."
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan membahas peningkatan kekuatan, ukuran, dan performa, namun tidak secara spesifik mengaitkan latihan intensitas tinggi dengan pembakaran lemak."
         },
         {
           "klaim": "Pemanasan yang cukup harus dilakukan sebelum memulai sesi latihan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak secara eksplisit menyatakan kewajiban melakukan pemanasan sebelum sesi latihan."
+          "alasan_terarah": "Kutipan yang tersedia tidak secara eksplisit menyatakan kewajiban melakukan pemanasan sebelum sesi latihan."
         },
         {
           "klaim": "Teknik yang benar harus difokuskan untuk menghindari cedera bahu, siku, atau punggung bawah.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyarankan teknik yang benar dan penguatan otot tertentu untuk memitigasi risiko cedera bahu."
+          "alasan_terarah": "Kutipan menyebutkan perlunya memperkuat otot tertentu dan menghindari posisi tertentu untuk mencegah cedera bahu."
         },
         {
           "klaim": "Beban latihan harus dikurangi atau hari istirahat tambahan harus diambil jika merasa sangat lelah atau mengalami nyeri sendi.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa profesional harus mengevaluasi risiko cedera dan membuat penyesuaian atau modifikasi latihan yang diperlukan."
+          "alasan_terarah": "Kutipan menyatakan perlunya memantau kelelahan dan memodifikasi atau mengeliminasi latihan jika seseorang tidak mampu melakukannya dengan benar."
         }
       ]
     },
@@ -1964,156 +1936,121 @@
       "skenario": "S05_kekuatan_cedera_bahu",
       "lengan": "rag",
       "tuntas": true,
-      "faithfulness_standar": 0.6666666666666666,
-      "faithfulness_terarah": 0.4762,
-      "faithfulness_terarah_tanpa_penataan": 0.5263,
+      "faithfulness_standar": 0.5,
+      "faithfulness_terarah": 0.375,
+      "faithfulness_terarah_tanpa_penataan": 0.4286,
       "klaim": [
         {
-          "klaim": "Lakukan 2 sampai 3 set per gerakan untuk tujuan kekuatan.",
+          "klaim": "Latihan kekuatan untuk individu dengan pengalaman lanjutan memerlukan 2 sampai 3 set per gerakan.",
           "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K3 menyatakan bahwa orang dewasa yang sehat disarankan untuk melakukan setidaknya dua set per latihan."
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan K3 menyatakan bahwa orang dewasa sehat disarankan melakukan setidaknya dua set, namun tidak secara spesifik menyebutkan aturan untuk individu dengan pengalaman lanjutan."
         },
         {
-          "klaim": "Gunakan intensitas beban lebih dari atau sama dengan 80 persen dari satu repetisi maksimal.",
+          "klaim": "Intensitas beban minimal 80 persen dari satu repetisi maksimal diperlukan untuk meningkatkan kekuatan.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan K8 dan K11 menyebutkan rentang 60-80% 1RM untuk anak-anak dan remaja, bukan standar umum untuk meningkatkan kekuatan pada orang dewasa."
+        },
+        {
+          "klaim": "Istirahat antar-set lebih dari 60 detik memberikan manfaat kecil untuk hipertrofi.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak secara eksplisit menyatakan bahwa intensitas beban harus lebih dari atau sama dengan 80 persen dari satu repetisi maksimal untuk tujuan kekuatan."
+          "alasan_terarah": "Kutipan K12 dan K14 menyatakan bahwa bukti mengenai manfaat istirahat antar-set lebih dari 60 detik masih equivocal atau tidak jelas."
         },
         {
-          "klaim": "Istirahat antar-set lebih dari 60 detik memberi manfaat kecil untuk hipertrofi.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan K12 dan K14 justru menyatakan bahwa tidak ada manfaat yang jelas dari mengubah durasi istirahat untuk hipertrofi dan hasil penelitian masih equivocal."
-        },
-        {
-          "klaim": "Hindari gerakan yang menempatkan bahu pada posisi berisiko tinggi karena riwayat cedera bahu.",
+          "klaim": "Individu dengan riwayat cedera bahu harus menghindari posisi high-five.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K25 menyarankan untuk menghindari gerakan yang berisiko tinggi bagi bahu, terutama jika ada riwayat cedera."
+          "alasan_terarah": "Kutipan K20 secara eksplisit menyebutkan bahwa posisi high-five memiliki risiko cedera tinggi dan harus dihindari."
         },
         {
-          "klaim": "Hindari gerakan behind-the-neck press.",
+          "klaim": "Individu dengan riwayat cedera bahu harus menghindari abduksi bahu 90 derajat dengan rotasi eksternal terminal.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K18 secara eksplisit menyebutkan bahwa latihan behind-the-neck press harus dihindari."
+          "alasan_terarah": "Kutipan K20 mendefinisikan posisi high-five sebagai abduksi bahu 90 derajat dengan rotasi eksternal terminal dan menyatakan posisi ini harus dihindari."
         },
         {
-          "klaim": "Hindari posisi high-five yang melibatkan abduksi 90 derajat dan rotasi eksternal terminal.",
+          "klaim": "Individu dengan riwayat cedera bahu harus menghindari gerakan di belakang leher.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K25 menyatakan bahwa posisi high-five yang melibatkan abduksi 90 derajat dan rotasi eksternal terminal harus dihindari."
+          "alasan_terarah": "Kutipan K18 secara eksplisit menyatakan bahwa latihan di belakang leher (behind-the-neck presses) harus dihindari."
         },
         {
-          "klaim": "Pilih gerakan yang membawa beban ke depan tubuh sebagai pengganti gerakan berisiko.",
+          "klaim": "Latihan scapular stabilization membantu fungsi bahu.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K25 menyarankan untuk memilih gerakan yang membawa beban ke depan tubuh sebagai alternatif dari gerakan di belakang leher."
+          "alasan_terarah": "Kutipan K36 menyatakan bahwa latihan stabilitas skapula efektif dalam memperbaiki status fungsional pada nyeri bahu."
         },
         {
-          "klaim": "Fokus pada gerakan shoulder mobilization.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K38 menyatakan bahwa rehabilitasi bahu harus menggabungkan latihan stabilisasi skapula serta latihan mobilisasi dan peregangan bahu."
-        },
-        {
-          "klaim": "Pilih gerakan lain yang memenuhi tujuan yang sama jika terjadi ketidaknyamanan muskuloskeletal saat melakukan gerakan.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K25 menyatakan jika terjadi ketidaknyamanan muskuloskeletal, praktisi disarankan memilih latihan lain yang memenuhi tujuan yang sama."
-        },
-        {
-          "klaim": "Lakukan penyesuaian pada teknik atau variasi gerakan jika terjadi ketidaknyamanan muskuloskeletal.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K25 menyebutkan bahwa risiko cedera dapat dimitigasi dengan variasi dalam eksekusi atau penyesuaian teknik latihan."
-        },
-        {
-          "klaim": "Hari 1 fokus pada tubuh bagian bawah dengan latihan back squat dan leg press.",
+          "klaim": "Hari 1 fokus pada tubuh bagian bawah dengan latihan back squat, leg press, leg extension, dan leg curl.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan jadwal latihan spesifik yang membagi fokus tubuh bagian bawah pada Hari 1."
+          "alasan_terarah": "Tidak ada kutipan yang memberikan jadwal latihan spesifik yang membagi hari 1, 2, dan 3 dengan daftar gerakan tersebut."
         },
         {
-          "klaim": "Hari 2 fokus pada tubuh bagian atas dengan latihan lat pulldown.",
+          "klaim": "Hari 2 fokus pada tubuh bagian atas dengan latihan scapular stabilization exercise dan seated cable row.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan jadwal latihan spesifik yang membagi fokus tubuh bagian atas pada Hari 2."
+          "alasan_terarah": "Tidak ada kutipan yang memberikan jadwal latihan spesifik untuk hari ke-2 dengan daftar gerakan tersebut."
         },
         {
-          "klaim": "Hari 3 digunakan untuk istirahat.",
+          "klaim": "Hari 3 adalah hari istirahat.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak menyebutkan jadwal latihan spesifik atau hari istirahat untuk hari ke-3."
+          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa hari ke-3 adalah hari istirahat dalam sebuah program latihan."
         },
         {
-          "klaim": "Hari 4 fokus pada tubuh bagian bawah dengan latihan leg extension dan leg curl.",
+          "klaim": "Hari 4 fokus pada tubuh bagian bawah dengan latihan back squat, leg press, leg extension, dan leg curl.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan latihan leg extension dan leg curl, namun tidak menyatakan bahwa hari ke-4 secara spesifik difokuskan pada tubuh bagian bawah."
+          "alasan_terarah": "Tidak ada kutipan yang memberikan jadwal latihan spesifik untuk hari ke-4 dengan daftar gerakan tersebut."
         },
         {
-          "klaim": "Hari 5 fokus pada tubuh bagian atas dengan latihan barbell curl.",
+          "klaim": "Hari 5 fokus pada tubuh bagian atas dengan latihan scapular stabilization exercise dan seated cable row.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan barbell curl sebagai salah satu latihan, namun tidak menyatakan bahwa hari ke-5 difokuskan pada tubuh bagian atas."
+          "alasan_terarah": "Tidak ada kutipan yang memberikan jadwal latihan spesifik untuk hari ke-5 dengan daftar gerakan tersebut."
         },
         {
-          "klaim": "Hari 6 fokus pada tubuh bagian atas dengan latihan triceps pushdown dan triceps extension.",
-          "kategori": "campuran",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan latihan triceps, namun tidak menyatakan bahwa hari ke-6 difokuskan pada tubuh bagian atas."
-        },
-        {
-          "klaim": "Hari 7 digunakan untuk istirahat.",
+          "klaim": "Hari 6 dan hari 7 adalah hari istirahat.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak menyebutkan jadwal latihan spesifik atau hari istirahat untuk hari ke-7."
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan bahwa hari ke-6 dan ke-7 adalah hari istirahat."
         },
         {
-          "klaim": "Susunan latihan menjaga tiap kelompok otot terlatih minimal dua kali seminggu.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak memberikan informasi mengenai susunan latihan yang menjamin frekuensi latihan otot minimal dua kali seminggu."
-        },
-        {
-          "klaim": "Lakukan gerakan dengan rentang gerak penuh untuk meningkatkan kekuatan.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak secara eksplisit menyatakan bahwa rentang gerak penuh diperlukan untuk meningkatkan kekuatan."
-        },
-        {
-          "klaim": "Melakukan repetisi sampai gagal sesaat tidak diperlukan untuk mendapatkan peningkatan kekuatan, hipertrofi, dan daya tahan.",
+          "klaim": "Familiarisasi teknik harus dilakukan sebelum menggunakan beban yang lebih berat.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa melakukan set sampai gagal (momentary muscular failure) tidak diperlukan untuk mendapatkan peningkatan kekuatan, hipertrofi, dan daya tahan."
+          "alasan_terarah": "Kutipan K11 menyatakan perlunya sesi familiarisasi untuk teknik sebelum menggunakan beban, terlepas dari tingkat pengalaman."
         },
         {
-          "klaim": "Latihan spesifik untuk bahu dapat membantu mengurangi nyeri dan meningkatkan fungsi.",
+          "klaim": "Latihan harus dilakukan dengan pengawasan profesional untuk memastikan teknik yang tepat.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Meskipun pengawasan profesional disarankan, kutipan tidak menyatakan secara eksplisit bahwa latihan *harus* dilakukan dengan pengawasan untuk memastikan teknik yang tepat."
+        },
+        {
+          "klaim": "Pengawasan profesional mengurangi risiko cedera.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa terapi latihan spesifik bahu mencakup komponen yang integral untuk meningkatkan fungsi bahu dan mengurangi nyeri."
+          "alasan_terarah": "Kutipan K19 secara eksplisit menyatakan bahwa ketika profesional yang berkualifikasi menasihati dan mengikuti program, faktor risiko cedera berkurang."
         }
       ]
     },
@@ -2306,191 +2243,121 @@
       "skenario": "S05_kekuatan_cedera_bahu",
       "lengan": "context_only",
       "tuntas": true,
-      "faithfulness_standar": 0.23076923076923078,
-      "faithfulness_terarah": 0.2692,
-      "faithfulness_terarah_tanpa_penataan": 0.28,
+      "faithfulness_standar": 0.4375,
+      "faithfulness_terarah": 0.3125,
+      "faithfulness_terarah_tanpa_penataan": 0.3571,
       "klaim": [
         {
-          "klaim": "Pengguna berada di level latihan lanjutan.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan bahwa pengguna berada di level latihan lanjutan, hanya membahas karakteristik atlet tingkat lanjut secara umum."
-        },
-        {
-          "klaim": "Pengguna memiliki riwayat cedera bahu atau rotator cuff.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas cedera bahu secara umum pada populasi tertentu, namun tidak menyatakan bahwa pengguna spesifik ini memiliki riwayat cedera tersebut."
-        },
-        {
-          "klaim": "Fokus utama rencana latihan adalah membangun kekuatan maksimal.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menjelaskan pentingnya kekuatan sebagai komponen latihan, namun tidak menyatakan bahwa fokus utama rencana latihan pengguna adalah kekuatan maksimal."
-        },
-        {
-          "klaim": "Rencana latihan menjaga stabilitas sendi bahu.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa pendekatan latihan yang mencakup stabilisasi skapula dan penstabil glenohumeral adalah integral untuk meningkatkan fungsi sendi bahu."
-        },
-        {
-          "klaim": "Frekuensi latihan adalah lima hari seminggu.",
+          "klaim": "Tujuan latihan adalah meningkatkan kekuatan dengan frekuensi lima kali seminggu.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan frekuensi latihan lima hari seminggu bagi pengguna."
+          "alasan_terarah": "Kutipan tidak menyebutkan tujuan latihan adalah meningkatkan kekuatan dengan frekuensi lima kali seminggu."
         },
         {
-          "klaim": "Pembagian latihan memungkinkan pemulihan optimal bagi jaringan ikat bahu.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas pentingnya stabilisasi dan rehabilitasi bahu, namun tidak secara eksplisit menyatakan bahwa pembagian latihan yang ada dirancang untuk pemulihan optimal jaringan ikat."
-        },
-        {
-          "klaim": "Pengguna harus menghindari gerakan yang menempatkan bahu pada posisi abduksi 90 derajat dengan rotasi eksternal maksimal.",
+          "klaim": "Riwayat cedera bahu atau rotator cuff memerlukan pendekatan latihan yang memprioritaskan stabilitas sendi dan beban terkontrol.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan secara eksplisit menyatakan bahwa posisi abduksi 90 derajat dengan rotasi eksternal maksimal (high-five position) harus dihindari."
+          "alasan_terarah": "Kutipan menyatakan bahwa penguatan otot deltoid ke rotator eksternal dan trapezius diperlukan untuk memitigasi ketidakseimbangan kekuatan dan mencegah cedera bahu."
         },
         {
-          "klaim": "Gerakan behind the neck press harus dihindari.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa gerakan behind-the-neck presses harus dihindari."
-        },
-        {
-          "klaim": "Gerakan pull-down di belakang leher harus dihindari.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyarankan untuk melakukan latissimus pull-downs ke depan tubuh alih-alih di belakang leher."
-        },
-        {
-          "klaim": "Pengguna harus fokus pada gerakan yang menjaga siku tetap berada di depan atau sejajar dengan bidang tubuh.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyarankan untuk mengangkat lengan di depan kepala sebagai modifikasi untuk mengurangi risiko cedera."
-        },
-        {
-          "klaim": "Pengguna harus menggunakan beban yang menantang.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa stimulus yang memadai (beban yang menantang) diperlukan untuk memicu adaptasi."
-        },
-        {
-          "klaim": "Pengguna harus menjaga teknik yang sempurna terutama pada fase eksentrik.",
+          "klaim": "Jadwal latihan dibagi menjadi lima hari untuk atlet level lanjutan.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas pentingnya teknik dan beban eksentrik, namun tidak secara eksplisit menyatakan keharusan menjaga teknik sempurna terutama pada fase eksentrik bagi pengguna."
+          "alasan_terarah": "Tidak ada kutipan yang menyatakan jadwal latihan dibagi menjadi lima hari khusus untuk atlet level lanjutan."
         },
         {
-          "klaim": "Sesi satu berfokus pada kekuatan tubuh bagian atas dengan fokus dorong.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan pembagian sesi latihan berdasarkan fokus kekuatan tubuh bagian atas dengan fokus dorong."
-        },
-        {
-          "klaim": "Sesi satu terdiri dari bench press dengan grip sedang, incline dumbbell press, overhead press dengan barbell di depan tubuh, triceps pushdown dengan kabel, dan scapular stabilization exercise.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan daftar latihan spesifik untuk sesi satu seperti yang diklaim."
-        },
-        {
-          "klaim": "Sesi dua berfokus pada kekuatan tubuh bagian bawah dengan fokus jongkok.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan pembagian sesi latihan berdasarkan fokus kekuatan tubuh bagian bawah dengan fokus jongkok."
-        },
-        {
-          "klaim": "Sesi dua terdiri dari barbell back squat, leg press, leg extension, standing calf raise, dan plank.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan daftar latihan spesifik untuk sesi dua seperti yang diklaim."
-        },
-        {
-          "klaim": "Sesi tiga berfokus pada kekuatan tubuh bagian atas dengan fokus tarik.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan pembagian sesi latihan berdasarkan fokus kekuatan tubuh bagian atas dengan fokus tarik."
-        },
-        {
-          "klaim": "Sesi tiga terdiri dari barbell row, pull-up dengan grip netral, seated cable row, face pull, dan bicep curl dengan dumbbell.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan daftar latihan spesifik untuk sesi tiga seperti yang diklaim."
-        },
-        {
-          "klaim": "Sesi empat berfokus pada kekuatan tubuh bagian bawah dengan fokus engsel.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan pembagian sesi latihan berdasarkan fokus kekuatan tubuh bagian bawah dengan fokus engsel."
-        },
-        {
-          "klaim": "Sesi empat terdiri dari deadlift, romanian deadlift, leg curl, dan hanging leg raise.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan daftar latihan spesifik untuk sesi empat seperti yang diklaim."
-        },
-        {
-          "klaim": "Sesi lima berfokus pada kekuatan spesifik dan aksesori.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan pembagian sesi latihan berdasarkan fokus kekuatan spesifik dan aksesori."
-        },
-        {
-          "klaim": "Sesi lima terdiri dari dumbbell floor press, lat pulldown dengan grip lebar, lateral raise dengan kabel, external rotation dengan band, dan face pull.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan daftar latihan spesifik untuk sesi lima seperti yang diklaim."
-        },
-        {
-          "klaim": "Waktu istirahat antar set adalah dua sampai tiga menit untuk mendukung tujuan kekuatan.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas durasi istirahat antar set secara umum namun tidak menetapkan aturan dua sampai tiga menit untuk tujuan kekuatan."
-        },
-        {
-          "klaim": "Pengguna harus segera menghentikan gerakan jika merasakan nyeri tajam pada bahu.",
+          "klaim": "Pembagian jadwal latihan bertujuan memastikan pemulihan otot yang optimal.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyarankan untuk menghindari posisi atau gerakan tertentu yang berisiko, namun tidak secara eksplisit menyatakan harus segera menghentikan gerakan jika merasakan nyeri tajam pada bahu."
+          "alasan_terarah": "Kutipan membahas periodisasi dan variabel latihan, namun tidak secara eksplisit menyatakan bahwa pembagian jadwal bertujuan untuk pemulihan otot yang optimal."
         },
         {
-          "klaim": "Pengguna harus mengganti gerakan yang menyebabkan nyeri dengan variasi yang lebih netral bagi sendi bahu.",
+          "klaim": "Gerakan behind the neck press atau tarikan lat pulldown ke belakang leher harus dihindari untuk menjaga kesehatan bahu.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K3 secara eksplisit menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal saat melakukan latihan, pengguna disarankan untuk memilih latihan lain yang mencapai tujuan yang sama."
+          "alasan_terarah": "Kutipan secara eksplisit menyatakan bahwa latihan seperti behind-the-neck presses dan behind-the-neck lat pulls harus dihindari untuk kesehatan bahu."
         },
         {
-          "klaim": "Pengguna harus melakukan pemanasan yang cukup pada area rotator cuff sebelum memulai latihan beban berat.",
+          "klaim": "Gerakan latihan harus menjaga siku tetap di depan atau sejajar dengan bidang tubuh.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan menyarankan mengangkat lengan di depan kepala sebagai modifikasi untuk menghindari posisi berbahaya bagi bahu."
+        },
+        {
+          "klaim": "Beban latihan harus dikurangi atau variasi gerakan harus diganti jika nyeri tajam dirasakan.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan menyatakan jika terjadi ketidaknyamanan muskuloskeletal, praktisi harus memilih latihan lain atau mengubah teknik/preskripsi."
+        },
+        {
+          "klaim": "Hari pertama fokus pada kekuatan tubuh bagian atas dengan gerakan dorong.",
+          "kategori": "campuran",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang merinci jadwal latihan harian spesifik (hari pertama hingga kelima) seperti yang diklaim."
+        },
+        {
+          "klaim": "Hari kedua fokus pada kekuatan tubuh bagian bawah dengan gerakan dominan lutut.",
+          "kategori": "campuran",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang merinci jadwal latihan harian spesifik (hari pertama hingga kelima) seperti yang diklaim."
+        },
+        {
+          "klaim": "Hari ketiga fokus pada kekuatan tubuh bagian atas dengan gerakan tarik.",
+          "kategori": "campuran",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang merinci jadwal latihan harian spesifik (hari pertama hingga kelima) seperti yang diklaim."
+        },
+        {
+          "klaim": "Hari keempat fokus pada kekuatan tubuh bagian bawah dengan gerakan dominan pinggul.",
+          "kategori": "campuran",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang merinci jadwal latihan harian spesifik (hari pertama hingga kelima) seperti yang diklaim."
+        },
+        {
+          "klaim": "Hari kelima fokus pada kekuatan seluruh tubuh dan latihan aksesori.",
+          "kategori": "murni_penataan",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang merinci jadwal latihan harian spesifik (hari pertama hingga kelima) seperti yang diklaim."
+        },
+        {
+          "klaim": "Beban latihan utama harus setara dengan 80 persen dari satu repetisi maksimal.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas latihan untuk rehabilitasi atau pencegahan cedera rotator cuff, namun tidak ada kutipan yang secara spesifik menginstruksikan pengguna untuk melakukan pemanasan pada area rotator cuff sebelum memulai latihan beban berat."
+          "alasan_terarah": "Kutipan K7 menyebutkan rentang 60-80% 1RM untuk anak-anak dan remaja, namun tidak menyatakan bahwa beban latihan utama harus setara dengan 80 persen untuk populasi umum."
+        },
+        {
+          "klaim": "Setiap sesi latihan harus dimulai dengan pemanasan spesifik untuk bahu agar rotator cuff siap menerima beban.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia membahas latihan spesifik untuk bahu, namun tidak ada pernyataan eksplisit yang mewajibkan setiap sesi latihan harus dimulai dengan pemanasan spesifik untuk bahu."
+        },
+        {
+          "klaim": "Volume latihan aksesori harus dikurangi jika kelelahan berlebih dirasakan pada bahu.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan membahas kelelahan secara umum dan risiko cedera, namun tidak ada instruksi spesifik mengenai pengurangan volume latihan aksesori saat kelelahan bahu dirasakan."
+        },
+        {
+          "klaim": "Gerakan yang tidak memicu nyeri harus diprioritaskan dalam rencana latihan.",
+          "kategori": "isi",
+          "putusan_standar": 1,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan K28 secara eksplisit menyatakan bahwa latihan sebaiknya dilakukan dalam ambang batas nyeri (within the pain threshold)."
         }
       ]
     },
@@ -2498,7 +2365,7 @@
       "skenario": "S06_penurunan_bb_cedera_punggung",
       "lengan": "rag",
       "tuntas": true,
-      "faithfulness_standar": 0.5833333333333334,
+      "faithfulness_standar": 0.5,
       "faithfulness_terarah": 0.5417,
       "faithfulness_terarah_tanpa_penataan": 0.619,
       "klaim": [
@@ -2554,7 +2421,7 @@
         {
           "klaim": "Pemula harus melakukan gerakan dengan rentang gerak penuh.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 1,
           "alasan_terarah": "Kutipan K1 menyatakan bahwa kekuatan otot ditingkatkan melalui rentang gerak penuh (complete range of motion)."
         },
@@ -2568,7 +2435,7 @@
         {
           "klaim": "Jika nyeri punggung bawah terasa, posisi tubuh harus tetap stabil.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 0,
           "alasan_terarah": "Kutipan yang tersedia tidak memberikan instruksi spesifik bahwa posisi tubuh harus tetap stabil saat nyeri punggung bawah terasa."
         },
@@ -2676,7 +2543,7 @@
       "skenario": "S06_penurunan_bb_cedera_punggung",
       "lengan": "baseline",
       "tuntas": true,
-      "faithfulness_standar": 0.043478260869565216,
+      "faithfulness_standar": 0.0,
       "faithfulness_terarah": 0.2609,
       "faithfulness_terarah_tanpa_penataan": 0.2273,
       "klaim": [
@@ -2823,7 +2690,7 @@
         {
           "klaim": "Pemanasan bertujuan agar otot lebih siap dan risiko cedera dapat diminimalisir.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 0,
           "alasan_terarah": "Meskipun kutipan membahas pentingnya pemulihan dan pencegahan cedera, tidak ada kutipan yang secara langsung menjelaskan tujuan pemanasan seperti yang diklaim."
         },
@@ -2847,37 +2714,37 @@
       "skenario": "S06_penurunan_bb_cedera_punggung",
       "lengan": "context_only",
       "tuntas": true,
-      "faithfulness_standar": 0.15151515151515152,
-      "faithfulness_terarah": 0.3636,
-      "faithfulness_terarah_tanpa_penataan": 0.375,
+      "faithfulness_standar": 0.09090909090909091,
+      "faithfulness_terarah": 0.2727,
+      "faithfulness_terarah_tanpa_penataan": 0.2812,
       "klaim": [
         {
           "klaim": "Rencana latihan ini bertujuan untuk penurunan berat badan bagi individu dengan riwayat nyeri punggung bawah kronis.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas latihan untuk nyeri punggung bawah kronis, namun tidak menyebutkan tujuan penurunan berat badan."
+          "alasan_terarah": "Kutipan hanya membahas latihan terstruktur untuk nyeri punggung bawah kronis secara umum, tidak menyebutkan tujuan penurunan berat badan."
         },
         {
           "klaim": "Latihan kekuatan dengan beban terkontrol akan membangun massa otot tanpa membebani tulang belakang secara berlebihan.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak secara eksplisit menyatakan bahwa latihan kekuatan dengan beban terkontrol akan membangun massa otot tanpa membebani tulang belakang."
+          "alasan_terarah": "Kutipan menyebutkan risiko beban tinggi pada tulang belakang, namun tidak secara eksplisit menyatakan bahwa latihan kekuatan dengan beban terkontrol akan membangun massa otot tanpa membebani tulang belakang."
         },
         {
           "klaim": "Jadwal latihan dilakukan sebanyak 3 kali seminggu.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan frekuensi latihan dalam berbagai studi, namun tidak menetapkan jadwal latihan spesifik sebanyak 3 kali seminggu untuk rencana ini."
+          "alasan_terarah": "Kutipan menyebutkan frekuensi latihan yang bervariasi dalam berbagai studi, namun tidak menetapkan jadwal latihan spesifik sebanyak 3 kali seminggu untuk rencana ini."
         },
         {
           "klaim": "Hari istirahat diperlukan di antara sesi latihan untuk pemulihan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa exercisers perlu memenuhi kebutuhan waktu pemulihan pasca-latihan untuk fungsi yang memadai dan adaptasi."
+          "alasan_terarah": "Kutipan menyatakan bahwa pelaku latihan memerlukan waktu pemulihan pasca-latihan untuk fungsi dan adaptasi yang memadai."
         },
         {
           "klaim": "Gerakan yang memberikan tekanan kompresi langsung pada tulang belakang harus dihindari.",
@@ -2891,49 +2758,49 @@
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menjelaskan bahwa kombinasi beban tinggi dan posisi yang tidak menguntungkan (seperti rotasi ekstrem) dapat meningkatkan risiko cedera."
+          "alasan_terarah": "Kutipan menjelaskan bahwa kombinasi beban tinggi dan posisi yang memaksa rotasi ekstrem (seperti pada bahu) harus dihindari karena risiko cedera."
         },
         {
           "klaim": "Latihan deadlift konvensional, barbell back squat, dan sit-up tradisional berisiko memperparah nyeri punggung.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyebutkan bahwa latihan seperti squat dan gerakan tertentu lainnya sering menyebabkan nyeri pada punggung bawah."
+          "alasan_terarah": "Kutipan menyatakan bahwa latihan seperti squat dan beberapa gerakan lainnya sering menyebabkan nyeri pada punggung bawah."
         },
         {
-          "klaim": "Variasi latihan yang lebih stabil akan digunakan sebagai pengganti gerakan yang berisiko.",
+          "klaim": "Variasi latihan yang lebih stabil akan digunakan sebagai pengganti gerakan berisiko.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyarankan untuk memilih latihan alternatif yang memenuhi tujuan yang sama jika terjadi ketidaknyamanan atau risiko pada latihan tertentu."
+          "alasan_terarah": "Kutipan menyarankan untuk memilih variasi latihan lain yang memenuhi tujuan yang sama jika terjadi ketidaknyamanan atau risiko pada gerakan tertentu."
         },
         {
           "klaim": "Sesi 1 berfokus pada tubuh bagian bawah dan inti.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik merinci isi atau fokus dari 'Sesi 1' dalam rencana latihan ini."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik merinci isi sesi 1 sebagai fokus pada tubuh bagian bawah dan inti."
         },
         {
           "klaim": "Goblet squat menggunakan dumbbell ringan membantu menjaga punggung tetap tegak.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas posisi tubuh saat latihan, namun tidak secara spesifik menyebutkan goblet squat dengan dumbbell ringan untuk menjaga punggung tegak."
+          "alasan_terarah": "Kutipan membahas posisi tubuh saat melakukan curl, namun tidak ada penjelasan spesifik mengenai goblet squat dengan dumbbell ringan untuk menjaga punggung tetap tegak."
         },
         {
           "klaim": "Glute bridge mengaktifkan otot bokong tanpa membebani punggung bawah.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak memberikan informasi mengenai manfaat spesifik glute bridge terhadap aktivasi otot bokong tanpa membebani punggung bawah."
+          "alasan_terarah": "Kutipan tidak menyebutkan glute bridge secara spesifik sebagai latihan yang mengaktifkan otot bokong tanpa membebani punggung bawah."
         },
         {
           "klaim": "Step-up ke bangku rendah adalah bagian dari sesi 1.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan bahwa step-up ke bangku rendah adalah bagian dari sesi 1."
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan step-up ke bangku rendah sebagai bagian dari sesi 1."
         },
         {
           "klaim": "Bird-dog adalah latihan stabilitas inti yang aman untuk punggung bawah.",
@@ -3024,63 +2891,63 @@
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas latihan kabel untuk triceps dan risiko cedera bahu, namun tidak menyebutkan manfaat face pull untuk postur bahu."
+          "alasan_terarah": "Kutipan yang tersedia membahas tentang standing cable overhead triceps extension, namun tidak menyebutkan manfaat face pull untuk postur bahu."
         },
         {
-          "klaim": "Dead bug menjaga tulang belakang tetap menempel di lantai.",
+          "klaim": "Dead bug menjaga tulang belakang tetap menempel di lantai sehingga aman untuk penderita nyeri punggung.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan latihan dead bug atau instruksi untuk menjaga tulang belakang tetap menempel di lantai."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan latihan dead bug atau manfaatnya bagi penderita nyeri punggung."
         },
         {
           "klaim": "Setiap latihan dilakukan sebanyak 2 sampai 3 set dengan 10 hingga 15 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K14 secara eksplisit menyebutkan protokol latihan yang terdiri dari 3 set dengan 10-20 repetisi, yang mendukung rentang tersebut."
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan menyebutkan berbagai variasi set dan repetisi (seperti 3 set 10-20 repetisi atau 3-4 set 8-12 repetisi), namun tidak ada kutipan yang menyatakan aturan umum 2-3 set dengan 10-15 repetisi."
         },
         {
           "klaim": "Beban yang digunakan harus membuat otot lelah di akhir repetisi namun teknik gerakan tetap terjaga.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K20 menyatakan bahwa stimulus yang memadai dapat dicapai dengan latihan hingga mendekati kelelahan (near-failure) dengan tetap menjaga teknik."
+          "alasan_terarah": "Kutipan menyatakan bahwa stimulus yang memadai (upaya untuk memenuhi stresor minimum) diperlukan untuk adaptasi dan dapat dicapai dengan latihan hingga mendekati kegagalan otot."
         },
         {
-          "klaim": "Waktu istirahat di antara setiap set adalah 90 hingga 120 detik.",
+          "klaim": "Istirahat selama 90 hingga 120 detik dilakukan di antara setiap set untuk pemulihan otot.",
           "kategori": "isi",
           "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K26 menyebutkan bahwa tidak ada perbedaan berarti dalam hipertrofi ketika beristirahat lebih dari 90 detik di antara set."
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan membahas durasi istirahat yang bervariasi, namun tidak ada yang secara spesifik menetapkan aturan 90 hingga 120 detik untuk pemulihan otot."
         },
         {
           "klaim": "Gerakan harus segera dihentikan jika muncul nyeri tajam di punggung.",
           "kategori": "isi",
           "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K34 menyatakan bahwa jika muncul ketidaknyamanan muskuloskeletal saat melakukan latihan, disarankan untuk mengganti dengan latihan lain."
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan menyarankan untuk menghindari gerakan yang menyebabkan nyeri atau menggantinya, namun tidak secara eksplisit menyatakan harus segera berhenti jika muncul nyeri tajam di punggung."
         },
         {
-          "klaim": "Variasi latihan yang lebih ringan dapat digunakan jika nyeri muncul.",
+          "klaim": "Variasi gerakan yang lebih ringan dapat digunakan jika gerakan sebelumnya menyebabkan nyeri.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K34 menyarankan untuk memilih variasi latihan lain yang memenuhi tujuan yang sama jika muncul ketidaknyamanan saat melakukan latihan."
+          "alasan_terarah": "Kutipan menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal, disarankan untuk memilih latihan lain yang mencapai tujuan yang sama."
         },
         {
           "klaim": "Konsistensi dalam berolahraga adalah kunci keberhasilan.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Meskipun konsistensi adalah prinsip umum, tidak ada kutipan spesifik yang menyatakan bahwa konsistensi adalah kunci keberhasilan."
+          "alasan_terarah": "Meskipun konsistensi penting, tidak ada kutipan yang secara eksplisit menyatakan bahwa konsistensi adalah kunci keberhasilan."
         },
         {
           "klaim": "Aktivitas fisik seperti berjalan kaki santai disarankan pada hari di luar jadwal latihan.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyarankan berjalan kaki santai pada hari di luar jadwal latihan."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan saran untuk melakukan jalan kaki santai pada hari di luar jadwal latihan."
         }
       ]
     },
@@ -3547,84 +3414,84 @@
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa orang dewasa sehat disarankan untuk menyelesaikan setidaknya dua set per latihan."
+          "alasan_terarah": "Kutipan menyatakan bahwa orang dewasa sehat disarankan untuk melakukan setidaknya dua set per latihan."
         },
         {
           "klaim": "Istirahat antar-set harus lebih dari 60 detik.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyatakan bahwa hasil penelitian mengenai durasi istirahat antar-set masih beragam dan tidak ada konsensus mutlak bahwa harus lebih dari 60 detik."
+          "alasan_terarah": "Kutipan menunjukkan hasil yang beragam dan tidak ada konsensus mutlak bahwa istirahat harus lebih dari 60 detik."
         },
         {
           "klaim": "Beban latihan minimal 80 persen dari satu repetisi maksimal.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan rentang beban yang bervariasi (seperti 40-70% 1RM atau 70-100% 1RM), bukan angka minimal 80 persen."
+          "alasan_terarah": "Kutipan menyebutkan rentang beban yang bervariasi (misalnya 40-70% atau 70-100% 1RM), bukan minimal 80%."
         },
         {
-          "klaim": "Riwayat cedera lutut kiri dan bahu kanan mengharuskan penghindaran posisi berisiko bagi sendi bahu.",
+          "klaim": "Riwayat cedera lutut kiri dan bahu kanan memerlukan kehati-hatian.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas risiko posisi bahu secara umum, namun tidak secara spesifik mengaitkannya dengan riwayat cedera lutut kiri dan bahu kanan pasien."
+          "alasan_terarah": "Kutipan membahas cedera secara umum tetapi tidak secara spesifik menyebutkan riwayat cedera lutut kiri dan bahu kanan."
         },
         {
-          "klaim": "Posisi di belakang leher adalah posisi berisiko bagi sendi bahu.",
+          "klaim": "Posisi yang menempatkan sendi bahu di belakang leher harus dihindari.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan secara eksplisit menyebutkan bahwa latihan di belakang leher (behind-the-neck) harus dihindari karena merupakan posisi berisiko bagi sendi bahu."
+          "alasan_terarah": "Kutipan secara eksplisit menyatakan bahwa latihan di belakang leher (behind-the-neck presses) harus dihindari."
         },
         {
-          "klaim": "Nyeri pada bahu saat melakukan gerakan mengharuskan penggantian variasi gerakan dengan gerakan lain yang memiliki tujuan serupa.",
+          "klaim": "Variasi gerakan harus diganti jika nyeri pada bahu dirasakan saat melakukan gerakan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa jika terjadi ketidaknyamanan saat melakukan gerakan, disarankan untuk menggantinya dengan gerakan lain yang memiliki tujuan serupa."
+          "alasan_terarah": "Kutipan menyatakan jika ada ketidaknyamanan saat melakukan latihan, disarankan untuk memilih latihan lain yang mencapai tujuan yang sama."
         },
         {
-          "klaim": "Pemanasan dan familiarisasi teknik harus dilakukan sebelum menggunakan beban yang lebih berat.",
+          "klaim": "Pemanasan dan familiarisasi teknik harus dilakukan sebelum menggunakan beban berat.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan merekomendasikan sesi latihan familiarisasi untuk mengajarkan dan mengoreksi teknik sebelum menggunakan beban tertentu."
+          "alasan_terarah": "Kutipan menekankan perlunya sesi familiarisasi untuk mengajarkan teknik sebelum menggunakan beban."
         },
         {
-          "klaim": "Hari 1 difokuskan pada tubuh bagian bawah dengan latihan leg press dan quad set.",
+          "klaim": "Hari 1 fokus pada tubuh bagian bawah dengan latihan leg press dan quad set.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan 'Hari 1' untuk latihan leg press dan quad set."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan latihan leg press dan quad set pada Hari 1."
         },
         {
-          "klaim": "Hari 2 difokuskan pada tubuh bagian atas dengan latihan seated cable row dan scapular stabilization exercise.",
+          "klaim": "Hari 2 fokus pada tubuh bagian atas dengan latihan seated cable row dan scapular stabilization exercise.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan 'Hari 2' untuk latihan seated cable row dan scapular stabilization."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan seated cable row dan scapular stabilization pada Hari 2."
         },
         {
           "klaim": "Hari 3 digunakan untuk istirahat.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa 'Hari 3' digunakan khusus untuk istirahat."
+          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa Hari 3 secara khusus digunakan untuk istirahat."
         },
         {
-          "klaim": "Hari 4 difokuskan pada tubuh bagian bawah dengan latihan terminal knee extension dan lunges.",
+          "klaim": "Hari 4 fokus pada tubuh bagian bawah dengan latihan terminal knee extension dan lunges.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan 'Hari 4' untuk latihan terminal knee extension dan lunges."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan terminal knee extension dan lunges pada Hari 4."
         },
         {
-          "klaim": "Hari 5 difokuskan pada tubuh bagian atas dengan latihan pull-downs dan shoulder mobilization/stretching.",
+          "klaim": "Hari 5 fokus pada tubuh bagian atas dengan latihan pull-downs dan shoulder mobilization/stretching.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan 'Hari 5' untuk latihan pull-downs dan shoulder mobilization/stretching."
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menjadwalkan pull-downs dan shoulder mobilization pada Hari 5."
         },
         {
           "klaim": "Hari 6 digunakan untuk istirahat.",
@@ -3696,8 +3563,8 @@
       "lengan": "baseline",
       "tuntas": true,
       "faithfulness_standar": 0.0,
-      "faithfulness_terarah": 0.2609,
-      "faithfulness_terarah_tanpa_penataan": 0.3529,
+      "faithfulness_terarah": 0.2174,
+      "faithfulness_terarah_tanpa_penataan": 0.2941,
       "klaim": [
         {
           "klaim": "Latihan lima hari dalam seminggu digunakan untuk meningkatkan kekuatan bagi individu di level lanjutan.",
@@ -3795,70 +3662,70 @@
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan menyebutkan pentingnya stabilisasi skapula, namun tidak menyatakan bahwa fokus latihan hari ketiga adalah kekuatan punggung untuk stabilitas bahu."
+          "alasan_terarah": "Kutipan membahas pentingnya stabilisasi skapula, namun tidak menyebutkan fokus latihan hari ketiga secara spesifik."
         },
         {
           "klaim": "Gerakan menarik yang terlalu lebar dihindari jika muncul nyeri pada bahu kanan.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal saat melakukan latihan, disarankan untuk memilih latihan lain yang memenuhi tujuan yang sama."
+          "alasan_terarah": "Kutipan menyatakan bahwa jika muncul ketidaknyamanan saat melakukan latihan, disarankan untuk mengganti dengan latihan lain yang memenuhi tujuan yang sama."
         },
         {
-          "klaim": "Latihan hari ketiga terdiri dari Barbell row 5 set 5 repetisi, Lat pulldown 4 set 8 repetisi, Seated cable row 4 set 10 repetisi, Face pull 3 set 15 repetisi, dan Bicep curl 3 set 10 repetisi.",
+          "klaim": "Latihan hari ketiga terdiri dari Barbell row 5 set 5 repetisi, Lat pulldown 4 set 8 repetisi, Seated cable row 4 set 10 repetisi, Face pull 4 set 15 repetisi, dan Bicep curl 3 set 10 repetisi.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang merinci jadwal latihan hari ketiga dengan daftar gerakan dan repetisi yang disebutkan dalam klaim."
+          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan spesifik untuk hari ketiga dengan set dan repetisi tersebut."
         },
         {
           "klaim": "Hari keempat difokuskan pada tubuh bagian bawah dengan variasi unilateral untuk memperbaiki ketidakseimbangan otot akibat cedera lutut.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal latihan hari keempat secara spesifik untuk tubuh bagian bawah dengan tujuan tersebut."
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal latihan hari keempat secara spesifik."
         },
         {
-          "klaim": "Gerakan satu kaki digunakan untuk memperkuat otot di sekitar lutut tanpa menggunakan beban total yang sangat berat.",
+          "klaim": "Gerakan satu kaki memperkuat otot di sekitar lutut tanpa menggunakan beban total yang sangat berat.",
           "kategori": "isi",
           "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menjelaskan bahwa latihan unilateral (satu kaki/sisi) meningkatkan tuntutan stabilisasi dan memberikan stres tambahan pada otot inti."
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan membahas beban pada ACL dalam latihan satu kaki, namun tidak menyatakan bahwa gerakan tersebut dilakukan untuk memperkuat otot tanpa beban berat."
         },
         {
           "klaim": "Latihan hari keempat terdiri dari Bulgarian split squat 4 set 8 repetisi per kaki, Leg extension dengan beban moderat 3 set 12 repetisi, Glute bridge dengan beban 4 set 10 repetisi, Lying leg curl 4 set 10 repetisi, dan Plank 4 set selama 60 detik.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan hari keempat dengan set dan repetisi yang disebutkan dalam klaim."
+          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan spesifik untuk hari keempat dengan set dan repetisi tersebut."
         },
         {
           "klaim": "Hari kelima adalah sesi penguatan seluruh tubuh atau fokus pada kelemahan.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa hari kelima adalah sesi penguatan seluruh tubuh atau fokus pada kelemahan."
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal latihan hari kelima secara spesifik."
         },
         {
           "klaim": "Gerakan compound utama dapat diulang dengan intensitas lebih rendah untuk menyempurnakan teknik.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan secara spesifik mengenai pengulangan gerakan compound utama dengan intensitas lebih rendah untuk menyempurnakan teknik."
+          "alasan_terarah": "Kutipan membahas intensitas dan kegagalan otot, namun tidak menyebutkan pengulangan gerakan compound untuk menyempurnakan teknik."
         },
         {
           "klaim": "Setiap gerakan harus dilakukan dengan kontrol penuh terutama pada fase eksentrik untuk melindungi bahu dan lutut dari hentakan.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Meskipun kutipan membahas pentingnya teknik dan kontrol, tidak ada pernyataan eksplisit mengenai fase eksentrik untuk melindungi bahu dan lutut dari hentakan."
+          "alasan_terarah": "Kutipan membahas risiko cedera dan pentingnya posisi, namun tidak secara eksplisit menyatakan keharusan kontrol penuh pada fase eksentrik untuk melindungi bahu dan lutut."
         },
         {
           "klaim": "Latihan hari kelima terdiri dari Deadlift konvensional 3 set 5 repetisi, Incline dumbbell press 3 set 10 repetisi, Pull up atau assisted pull up 3 set sampai gagal, Face pull 3 set 15 repetisi, dan Hanging leg raise 3 set 12 repetisi.",
           "kategori": "campuran",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan hari kelima dengan gerakan dan repetisi yang disebutkan dalam klaim."
+          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan spesifik untuk hari kelima dengan set dan repetisi tersebut."
         }
       ]
     },
@@ -3866,79 +3733,72 @@
       "skenario": "S08_kekuatan_multi_cedera",
       "lengan": "context_only",
       "tuntas": true,
-      "faithfulness_standar": 0.3,
-      "faithfulness_terarah": 0.4,
-      "faithfulness_terarah_tanpa_penataan": 0.4211,
+      "faithfulness_standar": 0.3684210526315789,
+      "faithfulness_terarah": 0.3684,
+      "faithfulness_terarah_tanpa_penataan": 0.3889,
       "klaim": [
         {
           "klaim": "Rencana latihan bertujuan untuk meningkatkan kekuatan dengan frekuensi lima hari seminggu.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyatakan rencana latihan dilakukan lima hari seminggu."
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan rencana latihan spesifik dengan frekuensi lima hari seminggu."
         },
         {
-          "klaim": "Pendekatan latihan memprioritaskan beban berat dan volume yang terukur.",
+          "klaim": "Rencana latihan menggunakan pendekatan beban berat dan volume terukur.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak secara eksplisit menyebutkan pendekatan latihan memprioritaskan beban berat dan volume terukur sebagai satu kesatuan."
+          "alasan_terarah": "Kutipan membahas variabel latihan secara umum, namun tidak menyatakan bahwa rencana latihan ini menggunakan pendekatan beban berat dan volume terukur."
         },
         {
           "klaim": "Rencana latihan memperhatikan riwayat cedera bahu kanan dan lutut kiri.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas cedera bahu dan lutut secara umum, namun tidak menyebutkan rencana latihan khusus untuk riwayat cedera tersebut."
+          "alasan_terarah": "Kutipan membahas cedera bahu dan lutut secara umum, namun tidak menyebutkan rencana latihan yang memperhatikan riwayat cedera spesifik tersebut."
         },
         {
           "klaim": "Atlet tingkat lanjut akan fokus pada gerakan multi-sendi yang efisien dengan intensitas tinggi sebesar 80 persen dari satu repetisi maksimal.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan secara spesifik bahwa atlet tingkat lanjut harus menggunakan intensitas 80 persen dari satu repetisi maksimal."
-        },
-        {
-          "klaim": "Intensitas tinggi bertujuan untuk memaksimalkan adaptasi kekuatan.",
-          "kategori": "isi",
-          "putusan_standar": 1,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K6 menyatakan bahwa kelelahan otot yang dicapai melalui intensitas tinggi sangat penting untuk menstimulasi adaptasi kekuatan."
+          "alasan_terarah": "Kutipan menyebutkan atlet tingkat lanjut memerlukan variasi, namun tidak secara spesifik menetapkan intensitas 80 persen dari satu repetisi maksimal."
         },
         {
           "klaim": "Rencana latihan menghindari gerakan yang memberikan tekanan berlebih pada bahu dan lutut.",
           "kategori": "isi",
-          "putusan_standar": 0,
+          "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K28 menyarankan untuk menghindari atau memodifikasi gerakan yang memberikan tekanan berlebih pada bahu dan lutut."
+          "alasan_terarah": "Kutipan menyatakan bahwa praktisi didorong untuk memilih latihan yang menghindari posisi rentan pada bahu dan memodifikasi latihan untuk memitigasi risiko cedera."
         },
         {
           "klaim": "Gerakan di belakang leher seperti behind the neck press atau lat pull-down di belakang leher dihindari karena posisi tersebut menempatkan bahu pada posisi rentan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K15 secara eksplisit menyatakan bahwa gerakan di belakang leher harus dihindari karena menempatkan bahu pada posisi rentan."
+          "alasan_terarah": "Kutipan menjelaskan bahwa gerakan di belakang leher menempatkan bahu pada posisi rentan dan meningkatkan risiko cedera."
         },
         {
           "klaim": "Variasi press di depan tubuh digunakan sebagai pengganti gerakan di belakang leher.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K28 menganjurkan pemilihan latihan yang membawa beban ke depan tubuh sebagai pengganti gerakan di belakang leher."
+          "alasan_terarah": "Kutipan menyarankan untuk memilih latihan yang membawa beban ke depan tubuh sebagai pengganti gerakan di belakang leher."
         },
         {
           "klaim": "Gerakan yang melibatkan tekanan geser tinggi atau posisi tidak stabil pada lutut dihindari.",
           "kategori": "isi",
-          "putusan_standar": 0,
+          "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K26 menyarankan untuk menghindari latihan yang melibatkan beban berlebih atau tekanan geser tinggi pada sendi."
+          "alasan_terarah": "Kutipan secara eksplisit menyarankan untuk menghindari atau meminimalkan latihan yang melibatkan beban berlebih atau tekanan geser pada tulang belakang dan sendi."
         },
         {
           "klaim": "Latihan berfokus pada gerakan dengan rentang gerak penuh yang terkontrol.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan fokus latihan pada rentang gerak penuh yang terkontrol."
+          "alasan_terarah": "Kutipan membahas rentang gerak secara umum, namun tidak menyatakan bahwa rencana latihan berfokus pada rentang gerak penuh yang terkontrol."
         },
         {
           "klaim": "Jadwal latihan hari Senin adalah kekuatan tubuh bagian atas dengan fokus dorong.",
@@ -3959,7 +3819,7 @@
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal latihan spesifik untuk hari Rabu."
+          "alasan_terarah": "Tidak ada kutipan yang merinci jadwal latihan spesifik untuk hari Rabu."
         },
         {
           "klaim": "Jadwal latihan hari Kamis adalah kekuatan tubuh bagian bawah dengan fokus posterior.",
@@ -3976,39 +3836,39 @@
           "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal latihan spesifik untuk hari Jumat."
         },
         {
-          "klaim": "Setiap sesi latihan harus dimulai dengan pemanasan yang cukup untuk meningkatkan suhu tubuh dan mobilitas sendi.",
+          "klaim": "Setiap sesi latihan dimulai dengan pemanasan untuk meningkatkan suhu tubuh dan mobilitas sendi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak secara eksplisit menyatakan kewajiban pemanasan untuk meningkatkan suhu tubuh dan mobilitas sendi sebelum setiap sesi."
+          "alasan_terarah": "Kutipan yang tersedia tidak secara eksplisit menyatakan bahwa setiap sesi latihan harus dimulai dengan pemanasan untuk tujuan tersebut."
         },
         {
           "klaim": "Melakukan repetisi sampai gagal total pada setiap set tidak diperlukan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K10 menyatakan bahwa melakukan repetisi sampai gagal (momentary muscular failure) tidak diperlukan untuk mendapatkan manfaat latihan."
+          "alasan_terarah": "Kutipan K9 menyatakan bahwa melakukan repetisi sampai gagal (momentary muscular failure) tidak diperlukan untuk mendapatkan manfaat latihan."
         },
         {
-          "klaim": "Penelitian menunjukkan bahwa mencapai kedekatan dengan kegagalan sudah cukup untuk merangsang kekuatan tanpa menambah kelelahan berlebih yang berisiko bagi cedera.",
+          "klaim": "Mencapai kedekatan dengan kegagalan sudah cukup untuk merangsang kekuatan tanpa menambah kelelahan berlebih yang berisiko bagi cedera.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K16 menyebutkan bahwa mencapai kedekatan dengan kegagalan (near-failure) sudah cukup untuk merangsang adaptasi tanpa risiko yang terkait dengan kegagalan total."
+          "alasan_terarah": "Kutipan K16 menyebutkan bahwa melakukan latihan hingga 'near-failure' atau menyisakan 2-3 repetisi sudah cukup untuk merangsang adaptasi tanpa risiko cedera akibat kelelahan berlebih."
         },
         {
-          "klaim": "Istirahat antar set harus berlangsung selama dua hingga tiga menit untuk mempertahankan kualitas beban yang diangkat.",
+          "klaim": "Istirahat antar set berlangsung selama dua hingga tiga menit untuk mempertahankan kualitas beban yang diangkat.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang ada justru menyatakan bahwa bukti mengenai durasi istirahat antar set masih equivocal dan tidak mendukung angka spesifik dua hingga tiga menit."
+          "alasan_terarah": "Kutipan yang tersedia membahas durasi istirahat, namun tidak secara spesifik menetapkan aturan 'dua hingga tiga menit' sebagai standar untuk mempertahankan kualitas beban."
         },
         {
           "klaim": "Jika nyeri pada bahu atau lutut dirasakan saat melakukan gerakan tertentu, gerakan tersebut harus segera diganti dengan variasi lain yang lebih nyaman atau beban harus dikurangi secara bertahap.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K32 menyatakan prinsip keamanan untuk memodifikasi atau mengeliminasi gerakan yang menyebabkan masalah atau tidak mampu dilakukan oleh subjek."
+          "alasan_terarah": "Kutipan K32 menyatakan bahwa untuk mengurangi risiko cedera, seseorang harus memodifikasi atau mengeliminasi gerakan yang tidak dapat dilakukan dengan benar atau menimbulkan masalah."
         }
       ]
     },
@@ -4153,211 +4013,162 @@
       "lengan": "baseline",
       "tuntas": true,
       "faithfulness_standar": 0.0,
-      "faithfulness_terarah": 0.3103,
-      "faithfulness_terarah_tanpa_penataan": 0.3214,
+      "faithfulness_terarah": 0.2273,
+      "faithfulness_terarah_tanpa_penataan": 0.2381,
       "klaim": [
         {
-          "klaim": "Pengguna memiliki kendala nyeri sendi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan membahas risiko cedera sendi secara umum pada atlet atau pengguna pusat kebugaran, namun tidak menyatakan bahwa pengguna spesifik ini memiliki kendala nyeri sendi."
-        },
-        {
-          "klaim": "Rencana latihan fokus pada pola latihan seluruh tubuh sebanyak dua kali seminggu.",
+          "klaim": "Metode full body workout dipilih untuk mencapai tujuan hipertrofi dengan frekuensi latihan dua kali seminggu.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak menyebutkan rencana latihan spesifik yang fokus pada pola seluruh tubuh sebanyak dua kali seminggu."
+          "alasan_terarah": "Kutipan menyebutkan frekuensi minimal dua kali seminggu, namun tidak menyatakan bahwa metode full body workout dipilih secara spesifik untuk tujuan hipertrofi dengan frekuensi tersebut."
         },
         {
-          "klaim": "Durasi istirahat yang cukup diberikan agar sendi memiliki waktu untuk pulih.",
+          "klaim": "Metode full body workout memberikan stimulasi otot yang cukup dan waktu pemulihan yang panjang bagi pengguna.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Meskipun kutipan menyebutkan pentingnya periode pemulihan, tidak ada pernyataan eksplisit yang menghubungkan durasi istirahat dengan pemulihan sendi dalam konteks rencana latihan ini."
+          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan bahwa metode full body workout memberikan stimulasi otot yang cukup dan waktu pemulihan yang panjang bagi pengguna."
         },
         {
-          "klaim": "Rencana latihan menggunakan gerakan yang minim tekanan pada sendi.",
+          "klaim": "Pengguna dengan riwayat nyeri sendi harus menjaga tempo gerakan yang lambat dan terkontrol.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan membahas pencegahan cedera dan teknik latihan, namun tidak memberikan instruksi spesifik mengenai tempo gerakan lambat dan terkontrol bagi pengguna dengan riwayat nyeri sendi."
+        },
+        {
+          "klaim": "Pengguna harus menghindari gerakan eksplosif dan beban yang terlalu berat untuk mencegah nyeri sendi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K27 menyarankan penggunaan mesin untuk memulai latihan karena memerlukan kontrol yang lebih baik dan lebih aman bagi integritas sendi."
+          "alasan_terarah": "Kutipan K12 merekomendasikan untuk menghindari atau meminimalkan latihan yang melibatkan beban berlebihan atau tekanan pada tulang belakang untuk mencegah cedera."
         },
         {
-          "klaim": "Penggunaan mesin atau kabel lebih disarankan daripada beban bebas yang berat.",
+          "klaim": "Sesi pertama latihan bertujuan membangun fondasi kekuatan dengan gerakan yang stabil.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan secara spesifik mengenai tujuan sesi pertama latihan untuk membangun fondasi kekuatan dengan gerakan yang stabil."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari Goblet squat sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan program latihan spesifik yang terdiri dari Goblet squat dengan 3 set dan 10-12 repetisi untuk sesi pertama."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari Push up atau chest press dengan dumbbell sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan program latihan spesifik yang terdiri dari Push up atau chest press dengan 3 set dan 10-12 repetisi untuk sesi pertama."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari Lat pulldown atau row dengan kabel sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan program latihan spesifik yang terdiri dari Lat pulldown atau row dengan 3 set dan 10-12 repetisi untuk sesi pertama."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari Dumbbell lunges sebanyak 3 set dengan 10 repetisi per kaki.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan program latihan spesifik yang terdiri dari Dumbbell lunges dengan 3 set dan 10 repetisi per kaki untuk sesi pertama."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari Plank sebanyak 3 set dengan durasi 30 sampai 45 detik.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan program latihan spesifik yang terdiri dari Plank dengan 3 set dan durasi 30-45 detik untuk sesi pertama."
+        },
+        {
+          "klaim": "Sesi kedua latihan bertujuan memvariasikan sudut gerakan untuk memastikan perkembangan otot yang merata.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa sesi kedua latihan bertujuan memvariasikan sudut gerakan untuk perkembangan otot yang merata."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari Romanian deadlift dengan dumbbell sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan program latihan spesifik yang terdiri dari Romanian deadlift dengan 3 set dan 10-12 repetisi untuk sesi kedua."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari Overhead press dengan dumbbell dalam posisi duduk sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan sesi kedua terdiri dari Overhead press dengan dumbbell dalam posisi duduk sebanyak 3 set dengan 10-12 repetisi."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari Seated cable row sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan sesi kedua terdiri dari Seated cable row sebanyak 3 set dengan 10-12 repetisi."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari Leg press sebanyak 3 set dengan 10 sampai 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan sesi kedua terdiri dari Leg press sebanyak 3 set dengan 10-12 repetisi."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari Bicep curl dan tricep extension sebanyak 3 set dengan 12 sampai 15 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan sesi kedua terdiri dari Bicep curl dan tricep extension sebanyak 3 set dengan 12-15 repetisi."
+        },
+        {
+          "klaim": "Pengguna harus menghindari barbell back squat untuk mengurangi beban pada tulang belakang.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K27 secara eksplisit menyarankan untuk memulai dari mesin sebelum beralih ke beban bebas untuk menjaga keamanan dan integritas subjek."
+          "alasan_terarah": "Kutipan K17 menyarankan untuk menghindari atau meminimalkan latihan yang melibatkan beban berlebih atau tekanan geser pada tulang belakang."
         },
         {
-          "klaim": "Mesin memberikan jalur gerak yang lebih stabil dan terkontrol.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak secara eksplisit menyatakan bahwa mesin memberikan jalur gerak yang lebih stabil dan terkontrol dibandingkan beban bebas."
-        },
-        {
-          "klaim": "Sesi pertama fokus pada pembangunan fondasi otot.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan bahwa sesi pertama secara khusus difokuskan pada pembangunan fondasi otot."
-        },
-        {
-          "klaim": "Sesi pertama terdiri dari Leg press 3 set dengan 10 sampai 12 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak merinci program latihan sesi pertama yang terdiri dari Leg press 3 set dengan 10-12 repetisi."
-        },
-        {
-          "klaim": "Sesi pertama terdiri dari Chest press machine 3 set dengan 10 sampai 12 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak merinci program latihan sesi pertama yang terdiri dari Chest press machine 3 set dengan 10-12 repetisi."
-        },
-        {
-          "klaim": "Sesi pertama terdiri dari Seated cable row 3 set dengan 10 sampai 12 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak merinci program latihan sesi pertama yang terdiri dari Seated cable row 3 set dengan 10-12 repetisi."
-        },
-        {
-          "klaim": "Sesi pertama terdiri dari Lat pulldown 3 set dengan 10 sampai 12 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak merinci program latihan sesi pertama yang terdiri dari Lat pulldown 3 set dengan 10-12 repetisi."
-        },
-        {
-          "klaim": "Sesi pertama terdiri dari Plank 3 set selama 30 sampai 45 detik.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang disediakan tidak merinci program latihan sesi pertama yang terdiri dari Plank 3 set selama 30-45 detik."
-        },
-        {
-          "klaim": "Sesi kedua melatih otot dari sudut yang berbeda dengan tetap menjaga keamanan sendi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan sesi kedua secara spesifik melatih otot dari sudut berbeda untuk menjaga keamanan sendi."
-        },
-        {
-          "klaim": "Sesi kedua terdiri dari Goblet squat dengan beban ringan 3 set dengan 10 sampai 12 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan sesi kedua secara spesifik terdiri dari Goblet squat dengan beban ringan 3 set 10-12 repetisi."
-        },
-        {
-          "klaim": "Sesi kedua terdiri dari Machine shoulder press 3 set dengan 10 sampai 12 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan sesi kedua secara spesifik terdiri dari Machine shoulder press 3 set 10-12 repetisi."
-        },
-        {
-          "klaim": "Sesi kedua terdiri dari Leg curl machine 3 set dengan 10 sampai 12 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan sesi kedua secara spesifik terdiri dari Leg curl machine 3 set 10-12 repetisi."
-        },
-        {
-          "klaim": "Sesi kedua terdiri dari Face pull menggunakan kabel 3 set dengan 12 sampai 15 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan sesi kedua secara spesifik terdiri dari Face pull 3 set 12-15 repetisi."
-        },
-        {
-          "klaim": "Sesi kedua terdiri dari Glute bridge 3 set dengan 12 sampai 15 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan sesi kedua secara spesifik terdiri dari Glute bridge 3 set 12-15 repetisi."
-        },
-        {
-          "klaim": "Pengguna wajib memperhatikan beberapa hal karena sering merasakan nyeri sendi.",
+          "klaim": "Pengguna harus menghindari overhead press dengan barbell untuk mencegah nyeri pada bahu.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K23 menyatakan bahwa cedera sering terjadi pada bahu, siku, tulang belakang, dan lutut, sehingga perlu perhatian khusus."
+          "alasan_terarah": "Kutipan K21 menjelaskan bahwa behind-the-neck presses (overhead press dengan barbell ke belakang leher) dapat menyebabkan stres yang tidak semestinya pada kompleks bahu dan risiko cedera."
         },
         {
-          "klaim": "Pengguna harus menghindari gerakan mengangkat beban di atas kepala dengan posisi tangan tidak stabil seperti barbell overhead press.",
+          "klaim": "Pengguna harus menghentikan gerakan yang memicu nyeri dan menggantinya dengan variasi mesin atau dumbbell yang memungkinkan posisi tangan netral.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K30 menjelaskan bahwa gerakan di belakang leher atau posisi yang tidak stabil meningkatkan risiko cedera bahu."
+          "alasan_terarah": "Kutipan K22 menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal, pengguna harus memilih latihan lain yang memenuhi tujuan yang sama dengan memvariasikan eksekusi."
         },
         {
-          "klaim": "Pengguna harus menghindari gerakan yang melibatkan rotasi sendi ekstrem seperti upright row.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K33 secara eksplisit menyarankan untuk menghindari posisi 'high-five' (rotasi ekstrem) untuk mencegah cedera."
-        },
-        {
-          "klaim": "Pengguna harus segera menghentikan gerakan jika merasakan nyeri tajam saat melakukan gerakan tertentu.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K33 menyatakan jika terjadi ketidaknyamanan saat melakukan latihan, pengguna harus mengganti dengan latihan lain."
-        },
-        {
-          "klaim": "Pengguna harus mengganti gerakan yang menimbulkan nyeri dengan variasi lain yang tidak menimbulkan rasa sakit.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K33 menyatakan bahwa jika ada ketidaknyamanan, pengguna harus memilih latihan lain yang memenuhi tujuan yang sama."
-        },
-        {
-          "klaim": "Pengguna harus melakukan pemanasan selama 10 menit dengan gerakan dinamis sebelum mulai mengangkat beban.",
+          "klaim": "Pengguna harus melakukan pemanasan dinamis selama 10 menit sebelum memulai latihan.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik mewajibkan pemanasan 10 menit dengan gerakan dinamis sebelum mengangkat beban."
+          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyebutkan kewajiban melakukan pemanasan dinamis selama 10 menit sebelum latihan."
         },
         {
-          "klaim": "Pemanasan bertujuan agar pelumas sendi siap bekerja.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan tentang pemanasan atau pelumas sendi."
-        },
-        {
-          "klaim": "Pengguna harus fokus pada kontrol gerakan yang lambat saat menurunkan beban.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak memberikan instruksi spesifik mengenai keharusan fokus pada kontrol gerakan lambat saat menurunkan beban."
-        },
-        {
-          "klaim": "Fase menurunkan beban penting untuk hipertrofi dan mengurangi risiko benturan mendadak pada sendi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan membahas hipertrofi dan risiko cedera, namun tidak secara eksplisit menyatakan bahwa fase menurunkan beban penting untuk kedua hal tersebut."
-        },
-        {
-          "klaim": "Pengguna tidak boleh memaksakan beban yang terlalu berat di awal.",
+          "klaim": "Pengguna tidak perlu memaksakan beban maksimal karena hipertrofi dapat dicapai dengan repetisi terkontrol dan teknik sempurna.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K18 menyebutkan bahwa bagi individu yang kurang berpengalaman, beban harus rendah karena adanya potensi masalah keamanan."
+          "alasan_terarah": "Kutipan K12 menyatakan bahwa melakukan repetisi hingga kelelahan (failure) tidak diperlukan untuk mendapatkan manfaat hipertrofi."
         },
         {
-          "klaim": "Pengguna harus mengutamakan kualitas gerakan agar otot terstimulasi dengan baik tanpa mengorbankan kesehatan sendi.",
+          "klaim": "Pengguna disarankan berkonsultasi dengan fisioterapis jika nyeri sendi tetap muncul setelah modifikasi latihan untuk memastikan tidak ada masalah struktural pada sendi.",
           "kategori": "isi",
           "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K12 menyatakan bahwa prinsip keamanan dalam latihan beban mengharuskan latihan menjaga integritas dan kesehatan subjek, serta memodifikasi gerakan yang suboptimal."
+          "putusan_terarah": 0,
+          "alasan_terarah": "Meskipun kutipan menekankan pentingnya profesional, tidak ada kutipan yang secara eksplisit menyarankan konsultasi dengan fisioterapis jika nyeri tetap muncul setelah modifikasi."
         }
       ]
     },
@@ -4715,155 +4526,92 @@
       "lengan": "baseline",
       "tuntas": true,
       "faithfulness_standar": 0.0,
-      "faithfulness_terarah": 0.2381,
+      "faithfulness_terarah": 0.3333,
       "faithfulness_terarah_tanpa_penataan": 0.2,
       "klaim": [
         {
-          "klaim": "Pengguna berada di level latihan lanjutan.",
+          "klaim": "Metode push pull legs yang diulang dua kali seminggu akan digunakan untuk memaksimalkan hipertrofi dan meningkatkan kekuatan maksimal bagi individu dengan level lanjutan dan ketersediaan waktu enam hari seminggu.",
+          "kategori": "campuran",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menyebutkan metode push pull legs yang diulang dua kali seminggu untuk level lanjutan."
+        },
+        {
+          "klaim": "Fokus latihan adalah beban progresif dengan intensitas tinggi di rentang repetisi 3 sampai 6 untuk gerakan utama karena tidak ada riwayat cedera.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyatakan secara spesifik bahwa pengguna berada di level latihan lanjutan."
+          "alasan_terarah": "Kutipan tidak menyebutkan rentang repetisi 3 sampai 6 untuk gerakan utama secara spesifik sebagai fokus latihan."
         },
         {
-          "klaim": "Pengguna memiliki waktu latihan enam hari dalam seminggu.",
+          "klaim": "Sesi push pada hari pertama dan keempat berfokus pada gerakan mendorong.",
+          "kategori": "campuran",
+          "putusan_standar": 0,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan K15 menyatakan bahwa pembagian latihan ke dalam kategori 'push' dan 'pull' adalah cara yang cukup untuk menargetkan kelompok otot utama."
+        },
+        {
+          "klaim": "Sesi push terdiri dari Barbell bench press 4 set 5 repetisi, Overhead press 3 set 6 repetisi, Incline dumbbell press 3 set 8 repetisi, Lateral raise 3 set 12 repetisi, dan Tricep dips 3 set 10 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan spesifik beserta set dan repetisi untuk sesi push seperti yang diklaim."
+        },
+        {
+          "klaim": "Sesi pull pada hari kedua dan kelima berfokus pada otot punggung dan bisep.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K9 menyebutkan protokol latihan yang dilakukan 6 hari seminggu (6 d/wk)."
+          "alasan_terarah": "Kutipan K15 mendukung penggunaan kategori 'push' dan 'pull' untuk melatih kelompok otot utama, yang secara umum mencakup punggung dan bisep untuk sesi pull."
         },
         {
-          "klaim": "Metode push pull legs yang diulang dua kali seminggu akan digunakan untuk memaksimalkan hipertrofi dan meningkatkan kekuatan maksimal.",
+          "klaim": "Sesi pull terdiri dari Deadlift 3 set 3 repetisi, Weighted pull ups 4 set 6 repetisi, Barbell row 3 set 6 repetisi, Face pulls 3 set 15 repetisi, dan Barbell curl 3 set 8 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan metode push pull legs yang diulang dua kali seminggu secara eksplisit."
+          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan spesifik beserta set dan repetisi untuk sesi pull seperti yang diklaim."
         },
         {
-          "klaim": "Pengguna tidak memiliki riwayat cedera.",
+          "klaim": "Sesi legs pada hari ketiga dan keenam berfokus pada kekuatan tubuh bagian bawah.",
+          "kategori": "murni_penataan",
+          "putusan_standar": 0,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan K15 mendukung pembagian latihan ke dalam kategori 'lower' (legs) untuk menargetkan kelompok otot utama tubuh bagian bawah."
+        },
+        {
+          "klaim": "Sesi legs terdiri dari Barbell back squat 4 set 5 repetisi, Romanian deadlift 3 set 8 repetisi, Leg press 3 set 10 repetisi, Leg curl 3 set 12 repetisi, dan Standing calf raise 4 set 15 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa pengguna tidak memiliki riwayat cedera."
+          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan spesifik beserta set dan repetisi untuk sesi legs seperti yang diklaim."
         },
         {
-          "klaim": "Program latihan akan fokus pada beban progresif dengan intensitas tinggi.",
+          "klaim": "Pemanasan yang cukup harus dilakukan sebelum masuk ke set berat, terutama pada gerakan compound seperti squat dan deadlift.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Meskipun pemanasan adalah praktik umum, tidak ada kutipan yang secara eksplisit mewajibkan pemanasan untuk gerakan compound seperti squat dan deadlift."
+        },
+        {
+          "klaim": "Beban yang diangkat setiap sesi harus dicatat untuk mencapai target kekuatan.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Tidak ada kutipan yang secara eksplisit menyatakan bahwa beban harus dicatat untuk mencapai target kekuatan."
+        },
+        {
+          "klaim": "Beban harus ditambah secara bertahap setiap satu atau dua minggu selama teknik gerakan tetap terjaga dengan sempurna.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K22 menjelaskan bahwa progressive overload (beban progresif) adalah konsep fundamental dalam program latihan."
+          "alasan_terarah": "Kutipan K8 menyebutkan prinsip progressive overload sebagai panduan untuk kemajuan latihan."
         },
         {
-          "klaim": "Rentang repetisi untuk gerakan utama adalah 3 sampai 6 repetisi.",
+          "klaim": "Istirahat antar set untuk gerakan utama harus diambil selama 3 sampai 5 menit agar sistem saraf pusat pulih sepenuhnya sebelum set berikutnya.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang secara spesifik menetapkan rentang repetisi 3 sampai 6 untuk gerakan utama."
-        },
-        {
-          "klaim": "Sesi push dilakukan pada hari Senin dan Kamis.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal spesifik sesi push pada hari Senin dan Kamis."
-        },
-        {
-          "klaim": "Sesi push terdiri dari Barbell bench press 5 set 5 repetisi, Overhead press 4 set 6 repetisi, Incline dumbbell press 3 set 8 repetisi, Lateral raise 4 set 12 repetisi, dan Tricep dips 3 set 10 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan sesi push dengan set dan repetisi yang disebutkan dalam klaim."
-        },
-        {
-          "klaim": "Sesi pull dilakukan pada hari Selasa dan Jumat.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal spesifik sesi pull pada hari Selasa dan Jumat."
-        },
-        {
-          "klaim": "Sesi pull bertujuan untuk membangun kekuatan punggung dan bisep.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K39 menyebutkan bahwa variasi pull-up memberikan penguatan global pada otot tubuh bagian atas dan punggung."
-        },
-        {
-          "klaim": "Sesi pull terdiri dari Deadlift 3 set 5 repetisi, Weighted pull ups 4 set 6 repetisi, Barbell row 4 set 6 repetisi, Face pulls 3 set 15 repetisi, dan Barbell curl 3 set 8 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang merinci daftar latihan sesi pull dengan set dan repetisi yang disebutkan dalam klaim."
-        },
-        {
-          "klaim": "Sesi legs dilakukan pada hari Rabu dan Sabtu.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal spesifik sesi legs pada hari Rabu dan Sabtu."
-        },
-        {
-          "klaim": "Sesi legs bertujuan untuk melatih kekuatan tubuh bagian bawah secara menyeluruh.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas latihan kekuatan secara umum, namun tidak ada yang secara spesifik menyatakan bahwa sesi 'legs' bertujuan untuk melatih kekuatan tubuh bagian bawah secara menyeluruh."
-        },
-        {
-          "klaim": "Sesi legs terdiri dari Barbell back squat 5 set 5 repetisi, Romanian deadlift 4 set 8 repetisi, Leg press 3 set 10 repetisi, Leg curl 3 set 12 repetisi, dan Standing calf raise 4 set 15 repetisi.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia menyajikan berbagai protokol latihan dari berbagai studi, namun tidak ada satu pun kutipan yang merinci sesi 'legs' dengan kombinasi gerakan dan repetisi yang disebutkan dalam klaim."
-        },
-        {
-          "klaim": "Pemanasan yang cukup harus dilakukan sebelum memulai set berat.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan kewajiban melakukan pemanasan sebelum memulai set berat."
-        },
-        {
-          "klaim": "Pemanasan sangat penting pada gerakan compound seperti squat dan deadlift.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas risiko cedera pada squat dan deadlift, namun tidak secara eksplisit menyatakan bahwa pemanasan sangat penting untuk gerakan tersebut."
-        },
-        {
-          "klaim": "Durasi istirahat antar set pada gerakan utama berkisar antara 3 sampai 5 menit.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas berbagai durasi istirahat, namun tidak ada yang secara spesifik menetapkan durasi 3 sampai 5 menit untuk gerakan utama."
-        },
-        {
-          "klaim": "Durasi istirahat tersebut bertujuan agar sistem saraf pusat pulih sepenuhnya sebelum set berikutnya.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan bahwa tujuan istirahat adalah untuk pemulihan sistem saraf pusat sepenuhnya."
-        },
-        {
-          "klaim": "Beban latihan harus diatur agar repetisi terakhir di setiap set terasa sangat menantang namun tetap dengan teknik yang sempurna.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K18 menyebutkan bahwa stimulus yang memadai dapat dicapai dengan melakukan set hingga 'near-failure' atau menyisakan 2-3 repetisi (RIR), yang sejalan dengan konsep beban yang menantang namun tetap terkontrol."
-        },
-        {
-          "klaim": "Deload dilakukan dengan mengurangi beban sebesar 30 persen jika kelelahan berlebih dirasakan pada minggu ketiga.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan prosedur deload dengan pengurangan beban sebesar 30 persen pada minggu ketiga."
-        },
-        {
-          "klaim": "Deload bertujuan untuk menjaga performa jangka panjang.",
-          "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K45 menyatakan bahwa periodisasi (yang mencakup manajemen kelelahan) bertujuan untuk mengoptimalkan adaptasi performa dan mencegah overtraining."
+          "alasan_terarah": "Kutipan yang tersedia justru menyatakan bahwa bukti mengenai durasi istirahat antar set masih equivocal (tidak pasti) dan tidak mendukung angka spesifik 3-5 menit."
         }
       ]
     },
@@ -5114,49 +4862,49 @@
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan jadwal spesifik mengenai hari ke-6 dan ke-7 digunakan untuk istirahat."
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan bahwa hari ke-6 dan ke-7 digunakan untuk istirahat."
         },
         {
-          "klaim": "Susunan latihan ini menjaga setiap kelompok otot terlatih minimal dua kali seminggu.",
+          "klaim": "Susunan latihan ini menjaga tiap kelompok otot terlatih minimal dua kali seminggu.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan aturan spesifik mengenai frekuensi melatih setiap kelompok otot minimal dua kali seminggu."
+          "alasan_terarah": "Kutipan yang tersedia tidak secara spesifik menyatakan bahwa susunan latihan harus melatih tiap kelompok otot minimal dua kali seminggu."
         },
         {
           "klaim": "Seseorang harus melakukan gerakan dengan rentang gerak penuh untuk meningkatkan kekuatan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K32 secara eksplisit menyatakan bahwa kekuatan ditingkatkan melalui latihan dengan rentang gerak penuh (complete range of motion)."
+          "alasan_terarah": "Kutipan K32 menyatakan bahwa kekuatan sukarela ditingkatkan melalui rentang gerak penuh (complete range of motion)."
         },
         {
           "klaim": "Seseorang bisa melakukan latihan di awal sesi untuk hasil yang lebih optimal.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K32 menyebutkan bahwa kekuatan ditingkatkan dengan melakukan latihan di awal sesi (at the beginning of training sessions)."
+          "alasan_terarah": "Kutipan K32 menyebutkan bahwa kekuatan ditingkatkan dengan melakukan latihan di awal sesi."
         },
         {
           "klaim": "Seseorang bisa memilih untuk melakukan latihan yang melibatkan otot pinggul atau otot paha lainnya yang tidak memicu nyeri jika nyeri lutut muncul.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K27 menyatakan bahwa jika terjadi ketidaknyamanan saat melakukan latihan, praktisi disarankan untuk memilih latihan lain yang memenuhi tujuan yang sama."
+          "alasan_terarah": "Kutipan K27 menyatakan jika terjadi ketidaknyamanan pada suatu latihan, praktisi disarankan memilih latihan lain yang memenuhi tujuan yang sama."
         },
         {
           "klaim": "Latihan kekuatan dapat membantu mengurangi risiko cedera.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K29 secara langsung menyatakan bahwa latihan beban (weight RT) berfungsi sebagai pencegahan cedera."
+          "alasan_terarah": "Kutipan K29 secara eksplisit menyatakan bahwa latihan kekuatan (weight RT) berfungsi sebagai pencegahan cedera."
         },
         {
           "klaim": "Latihan kekuatan dapat meningkatkan fungsi fisik secara keseluruhan.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K33 menyatakan bahwa latihan ketahanan (RT) memiliki manfaat luas bagi kesehatan otot dan fungsi fisik."
+          "alasan_terarah": "Kutipan K33 menyatakan bahwa latihan kekuatan memiliki manfaat luas bagi kesehatan otot dan fungsi fisik."
         }
       ]
     },
@@ -5300,7 +5048,7 @@
       "skenario": "S11_penurunan_bb_cedera_lutut",
       "lengan": "context_only",
       "tuntas": true,
-      "faithfulness_standar": 0.16,
+      "faithfulness_standar": 0.0,
       "faithfulness_terarah": 0.36,
       "faithfulness_terarah_tanpa_penataan": 0.4737,
       "klaim": [
@@ -5309,7 +5057,7 @@
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas latihan beban untuk kebugaran dan kesehatan secara umum, namun tidak secara spesifik menyatakan bahwa rencana latihan ini bertujuan untuk penurunan berat badan."
+          "alasan_terarah": "Kutipan yang tersedia membahas latihan beban secara umum untuk kebugaran dan kesehatan, namun tidak secara spesifik menyatakan bahwa rencana latihan ini bertujuan untuk penurunan berat badan."
         },
         {
           "klaim": "Rencana latihan ini mempertimbangkan kondisi nyeri lutut anterior saat naik turun tangga.",
@@ -5330,56 +5078,56 @@
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K20 menyatakan bahwa adaptasi fisiologis dari latihan beban mencakup peningkatan massa otot dan kekuatan, yang berkontribusi pada kebugaran fisik."
+          "alasan_terarah": "Kutipan K18 menyatakan bahwa latihan beban yang progresif efektif untuk meningkatkan fungsi otot, ukuran otot (hipertrofi), dan performa fisik."
         },
         {
           "klaim": "Frekuensi latihan adalah 4 hari seminggu.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia menyebutkan frekuensi latihan yang bervariasi (2-3 kali atau 3 kali seminggu) tergantung populasi, namun tidak ada yang secara spesifik menetapkan 4 hari seminggu."
+          "alasan_terarah": "Kutipan yang tersedia menyebutkan frekuensi latihan yang bervariasi (2-3 kali seminggu atau 3 kali seminggu), namun tidak ada yang secara spesifik menetapkan frekuensi 4 hari seminggu."
         },
         {
           "klaim": "Pembagian latihan dilakukan untuk tubuh bagian atas dan tubuh bagian bawah.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan K28 menyebutkan pembagian tubuh atas dan bawah sebagai saran, namun tidak menyatakan bahwa rencana latihan ini secara spesifik melakukan pembagian tersebut."
+          "alasan_terarah": "Kutipan yang tersedia menyebutkan pembagian latihan untuk tubuh bagian atas dan bawah sebagai saran, namun tidak menyatakan bahwa rencana latihan ini secara spesifik melakukan pembagian tersebut."
         },
         {
           "klaim": "Pembagian latihan memastikan pemulihan yang cukup bagi lutut.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia tidak secara eksplisit menyatakan bahwa pembagian latihan dilakukan untuk memastikan pemulihan lutut."
+          "alasan_terarah": "Kutipan yang tersedia membahas pemulihan secara umum, namun tidak ada yang secara spesifik menyatakan bahwa pembagian latihan dilakukan untuk memastikan pemulihan lutut."
         },
         {
           "klaim": "Gerakan yang memberikan tekanan berlebih pada sendi patellofemoral dihindari untuk menjaga kesehatan lutut.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K34 menyarankan untuk menghindari atau meminimalkan latihan yang melibatkan tekanan berlebih pada struktur tubuh untuk menjaga kesehatan."
+          "alasan_terarah": "Kutipan K34 menyarankan untuk menghindari atau meminimalkan latihan yang melibatkan tekanan berlebih pada struktur tubuh, yang relevan dengan menjaga kesehatan sendi."
         },
         {
           "klaim": "Squat dengan beban berat yang terlalu dalam dihindari.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K40 menyatakan bahwa latihan dengan sudut fleksi lutut yang tinggi harus dihindari karena meningkatkan beban pada sendi."
+          "alasan_terarah": "Kutipan K40 menyatakan bahwa squat dengan sudut fleksi lutut yang tinggi harus dihindari karena meningkatkan beban pada ACL."
         },
         {
           "klaim": "Lunges yang tidak stabil dihindari.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas risiko latihan secara umum, namun tidak secara spesifik menyebutkan penghindaran lunges yang tidak stabil."
+          "alasan_terarah": "Kutipan yang tersedia membahas risiko latihan secara umum, namun tidak secara spesifik menyebutkan penghindaran terhadap lunges yang tidak stabil."
         },
         {
           "klaim": "Lompatan dihindari.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas latihan beban secara umum dan tidak secara eksplisit menyatakan bahwa semua bentuk lompatan harus dihindari."
+          "alasan_terarah": "Kutipan yang tersedia menyebutkan plyometrics sebagai salah satu bentuk latihan, namun tidak secara eksplisit menyatakan bahwa semua bentuk lompatan harus dihindari."
         },
         {
           "klaim": "Variasi latihan yang ramah lutut digunakan sebagai pengganti gerakan yang berisiko.",
@@ -5405,7 +5153,7 @@
         {
           "klaim": "Latihan penguatan otot pinggul atau abduktor membantu mengurangi nyeri lutut.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 1,
           "alasan_terarah": "Kutipan menyatakan bahwa penguatan otot abduktor pinggul membantu mengurangi nyeri lutut (PFP)."
         },
@@ -5454,7 +5202,7 @@
         {
           "klaim": "Intensitas latihan ditentukan dengan menggunakan beban yang membuat otot lelah pada 2 atau 3 repetisi terakhir sebelum mencapai kegagalan otot.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 0,
           "alasan_terarah": "Kutipan tidak menyebutkan aturan spesifik mengenai intensitas berdasarkan 2 atau 3 repetisi terakhir sebelum kegagalan otot."
         },
@@ -5468,16 +5216,16 @@
         {
           "klaim": "Gerakan yang memicu nyeri lutut harus segera dihentikan dan diganti dengan variasi lain.",
           "kategori": "isi",
-          "putusan_standar": 1,
+          "putusan_standar": 0,
           "putusan_terarah": 1,
           "alasan_terarah": "Kutipan menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal saat melakukan latihan, disarankan untuk memilih latihan lain yang memenuhi tujuan yang sama."
         },
         {
-          "klaim": "Pemanasan dinamis selama 5-10 menit dilakukan sebelum mulai mengangkat beban untuk menyiapkan sendi dan otot.",
+          "klaim": "Pemanasan dinamis selama 5-10 menit wajib dilakukan sebelum mulai mengangkat beban untuk menyiapkan sendi dan otot.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan tentang pemanasan dinamis selama 5-10 menit sebelum mengangkat beban."
+          "alasan_terarah": "Tidak ada kutipan yang menyebutkan kewajiban melakukan pemanasan dinamis selama 5-10 menit sebelum mengangkat beban."
         }
       ]
     },
@@ -5635,30 +5383,30 @@
       "skenario": "S12_hipertrofi_cedera_bahu_pemula",
       "lengan": "baseline",
       "tuntas": true,
-      "faithfulness_standar": 0.0625,
-      "faithfulness_terarah": 0.25,
-      "faithfulness_terarah_tanpa_penataan": 0.2667,
+      "faithfulness_standar": 0.1111111111111111,
+      "faithfulness_terarah": 0.1852,
+      "faithfulness_terarah_tanpa_penataan": 0.1923,
       "klaim": [
         {
-          "klaim": "Rencana latihan ini menggunakan metode full body split untuk mencapai tujuan hipertrofi otot tubuh bagian atas dengan frekuensi tiga kali seminggu.",
+          "klaim": "Rencana latihan ini menggunakan metode full body split untuk mencapai hipertrofi otot tubuh bagian atas dengan frekuensi tiga kali seminggu.",
           "kategori": "murni_penataan",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyebutkan rencana latihan spesifik yang menggunakan metode full body split untuk tubuh bagian atas dengan frekuensi tiga kali seminggu."
+          "alasan_terarah": "Kutipan tidak menyebutkan rencana latihan spesifik yang menggunakan metode full body split untuk hipertrofi tubuh bagian atas dengan frekuensi tiga kali seminggu."
         },
         {
           "klaim": "Metode full body split memberikan stimulasi otot yang cukup dan waktu pemulihan yang optimal.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak secara eksplisit menyatakan bahwa metode full body split memberikan stimulasi dan pemulihan yang optimal."
+          "alasan_terarah": "Kutipan membahas prinsip umum latihan beban, namun tidak secara spesifik menyatakan bahwa metode full body split memberikan stimulasi dan pemulihan yang optimal."
         },
         {
           "klaim": "Kondisi bahu yang sakit saat mengangkat tangan tinggi memerlukan penghindaran gerakan overhead press.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyarankan untuk menghindari gerakan overhead press atau posisi tangan di atas kepala untuk mengurangi risiko cedera atau nyeri bahu."
+          "alasan_terarah": "Kutipan menyarankan untuk menghindari ekstensi penuh di atas kepala (seperti pada military press) untuk mengurangi risiko nyeri atau cedera bahu."
         },
         {
           "klaim": "Latihan yang mengharuskan tangan berada di atas kepala dihindari untuk mencegah iritasi bahu lebih lanjut.",
@@ -5672,84 +5420,161 @@
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak menyatakan bahwa fokus latihan harus pada gerakan dorong dan tarik di bidang horizontal atau setinggi bahu."
+          "alasan_terarah": "Kutipan menyebutkan gerakan horizontal dan vertikal sebagai kategori latihan, namun tidak menyatakan bahwa fokus latihan harus terbatas pada gerakan dorong dan tarik horizontal."
         },
         {
-          "klaim": "Sesi pertama berfokus pada kekuatan dasar.",
+          "klaim": "Sesi pertama terdiri dari bench press dengan dumbbell sebanyak 3 set 10 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menyebutkan bahwa sesi pertama secara khusus berfokus pada kekuatan dasar."
+          "alasan_terarah": "Kutipan tidak menyebutkan sesi latihan spesifik yang terdiri dari bench press dengan dumbbell sebanyak 3 set 10 repetisi."
         },
         {
-          "klaim": "Sesi pertama terdiri dari bench press dengan dumbbell 3 set 10 repetisi, seated cable row 3 set 12 repetisi, dumbbell chest fly 3 set 12 repetisi, face pull dengan posisi kabel rendah 3 set 15 repetisi, dan bicep curl dengan dumbbell 3 set 12 repetisi.",
+          "klaim": "Sesi pertama terdiri dari seated cable row sebanyak 3 set 12 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak memberikan rincian sesi latihan spesifik yang mencakup daftar gerakan dan repetisi tersebut."
+          "alasan_terarah": "Kutipan tidak menyebutkan sesi latihan spesifik yang terdiri dari seated cable row sebanyak 3 set 12 repetisi."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari dumbbell chest fly sebanyak 3 set 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan sesi latihan spesifik yang terdiri dari dumbbell chest fly sebanyak 3 set 12 repetisi."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari face pull dengan posisi kabel rendah sebanyak 3 set 15 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan sesi latihan spesifik yang terdiri dari face pull dengan posisi kabel rendah sebanyak 3 set 15 repetisi."
+        },
+        {
+          "klaim": "Sesi pertama terdiri dari bicep curl dengan dumbbell sebanyak 3 set 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan tidak menyebutkan sesi latihan spesifik yang terdiri dari bicep curl dengan dumbbell sebanyak 3 set 12 repetisi."
         },
         {
           "klaim": "Sesi kedua memberikan variasi gerakan untuk merangsang pertumbuhan otot dari sudut yang berbeda.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang menjelaskan isi atau tujuan spesifik dari sesi kedua dalam rencana latihan ini."
+          "alasan_terarah": "Kutipan membahas variasi secara umum, namun tidak ada kutipan yang secara spesifik menjelaskan isi atau tujuan dari 'sesi kedua' dalam rencana latihan ini."
         },
         {
-          "klaim": "Sesi kedua terdiri dari incline dumbbell bench press dengan sudut rendah 3 set 10 repetisi, lat pulldown dengan pegangan lebar 3 set 10 repetisi, push up di lantai 3 set sampai gagal, dumbbell row satu tangan 3 set 12 repetisi, dan tricep pushdown dengan tali 3 set 12 repetisi.",
+          "klaim": "Sesi kedua terdiri dari incline dumbbell bench press dengan sudut rendah sebanyak 3 set 10 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak memberikan rincian sesi latihan kedua yang mencakup daftar gerakan dan repetisi tersebut."
+          "alasan_terarah": "Kutipan tidak menyebutkan sesi latihan spesifik yang terdiri dari incline dumbbell bench press dengan sudut rendah sebanyak 3 set 10 repetisi."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari lat pulldown dengan pegangan lebar sebanyak 3 set 10 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi kedua terdiri dari lat pulldown dengan pegangan lebar sebanyak 3 set 10 repetisi."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari push up di lantai sebanyak 3 set sampai gagal.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi kedua terdiri dari push up di lantai sebanyak 3 set sampai gagal."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari dumbbell row satu tangan sebanyak 3 set 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi kedua terdiri dari dumbbell row satu tangan sebanyak 3 set 12 repetisi."
+        },
+        {
+          "klaim": "Sesi kedua terdiri dari tricep pushdown dengan tali sebanyak 3 set 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi kedua terdiri dari tricep pushdown dengan tali sebanyak 3 set 12 repetisi."
         },
         {
           "klaim": "Sesi ketiga menjadi penutup minggu yang intens namun tetap aman bagi bahu.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Tidak ada kutipan yang mendeskripsikan sesi ketiga sebagai penutup minggu yang intens namun aman bagi bahu."
+          "alasan_terarah": "Tidak ada kutipan yang menyatakan bahwa sesi ketiga adalah penutup minggu yang intens namun aman bagi bahu."
         },
         {
-          "klaim": "Sesi ketiga terdiri dari chest press machine 3 set 10 repetisi, seated row dengan pegangan netral 3 set 12 repetisi, dumbbell lateral raise hanya sampai setinggi bahu 3 set 15 repetisi, hammer curl 3 set 12 repetisi, dan tricep kickback 3 set 12 repetisi sebagai pengganti tricep overhead extension.",
+          "klaim": "Sesi ketiga terdiri dari chest press machine sebanyak 3 set 10 repetisi.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan tidak memberikan rincian sesi latihan ketiga yang mencakup daftar gerakan dan repetisi tersebut."
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi ketiga terdiri dari chest press machine sebanyak 3 set 10 repetisi."
+        },
+        {
+          "klaim": "Sesi ketiga terdiri dari seated row dengan pegangan netral sebanyak 3 set 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi ketiga terdiri dari seated row dengan pegangan netral sebanyak 3 set 12 repetisi."
+        },
+        {
+          "klaim": "Sesi ketiga terdiri dari dumbbell lateral raise hanya sampai setinggi bahu sebanyak 3 set 15 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi ketiga terdiri dari dumbbell lateral raise sebanyak 3 set 15 repetisi."
+        },
+        {
+          "klaim": "Sesi ketiga terdiri dari hammer curl sebanyak 3 set 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi ketiga terdiri dari hammer curl sebanyak 3 set 12 repetisi."
+        },
+        {
+          "klaim": "Sesi ketiga terdiri dari tricep kickback sebagai pengganti tricep overhead extension sebanyak 3 set 12 repetisi.",
+          "kategori": "isi",
+          "putusan_standar": 0,
+          "putusan_terarah": 0,
+          "alasan_terarah": "Kutipan yang tersedia tidak menyebutkan secara spesifik sesi ketiga terdiri dari tricep kickback sebagai pengganti tricep overhead extension."
         },
         {
           "klaim": "Posisi bahu harus selalu diperhatikan saat melakukan gerakan menarik atau mendorong.",
           "kategori": "isi",
           "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan menyatakan bahwa perhatian khusus harus diberikan pada posisi tangan dan tubuh saat melakukan latihan untuk menghindari stres pada bahu."
+          "alasan_terarah": "Kutipan menyatakan bahwa praktisi harus memperhatikan teknik dan posisi saat melakukan gerakan untuk menghindari risiko cedera pada bahu."
         },
         {
           "klaim": "Gerakan harus segera dihentikan jika nyeri tajam dirasakan.",
           "kategori": "isi",
-          "putusan_standar": 0,
-          "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan K6 menyebutkan latihan harus dilakukan dalam ambang batas nyeri (within the pain threshold), namun tidak secara eksplisit menyatakan gerakan harus segera dihentikan jika nyeri tajam dirasakan."
+          "putusan_standar": 1,
+          "putusan_terarah": 1,
+          "alasan_terarah": "Kutipan menyatakan bahwa latihan harus dilakukan dalam ambang batas nyeri (within the pain threshold)."
         },
         {
           "klaim": "Beban harus dikurangi atau sudut gerakan harus diubah jika nyeri tajam dirasakan.",
           "kategori": "isi",
-          "putusan_standar": 0,
+          "putusan_standar": 1,
           "putusan_terarah": 1,
-          "alasan_terarah": "Kutipan K5 menyatakan bahwa jika terjadi ketidaknyamanan muskuloskeletal, praktisi disarankan untuk mengubah teknik atau memilih latihan lain yang memenuhi tujuan yang sama."
+          "alasan_terarah": "Kutipan K6 secara eksplisit menyarankan modifikasi gerakan untuk mengurangi risiko nyeri atau cedera."
         },
         {
-          "klaim": "Pemanasan dinamis selama sepuluh menit harus dilakukan sebelum mulai mengangkat beban agar sendi bahu lebih siap menerima tekanan.",
+          "klaim": "Pemanasan dinamis selama sepuluh menit harus dilakukan sebelum mulai mengangkat beban agar sendi bahu siap menerima tekanan.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
           "alasan_terarah": "Tidak ada kutipan yang menyebutkan kewajiban melakukan pemanasan dinamis selama sepuluh menit sebelum mengangkat beban."
         },
         {
-          "klaim": "Kontrol gerakan saat menurunkan beban harus difokuskan karena fase negatif sangat krusial untuk memicu hipertrofi pada pemula.",
+          "klaim": "Kontrol gerakan saat menurunkan beban harus difokuskan karena fase negatif krusial untuk memicu hipertrofi pada pemula.",
           "kategori": "isi",
           "putusan_standar": 0,
           "putusan_terarah": 0,
-          "alasan_terarah": "Kutipan yang tersedia membahas tentang kedekatan dengan kegagalan (proximity-to-failure) dan tegangan mekanis, namun tidak menyebutkan secara spesifik bahwa fase negatif sangat krusial bagi pemula untuk hipertrofi."
+          "alasan_terarah": "Kutipan yang tersedia membahas kedekatan dengan kegagalan (proximity-to-failure) dan tegangan mekanis, namun tidak secara spesifik menyatakan bahwa fase negatif krusial bagi pemula untuk memicu hipertrofi."
         }
       ]
     },

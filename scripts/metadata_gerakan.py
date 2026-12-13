@@ -24,7 +24,7 @@ GERAKAN: list[dict] = [
         "nama": "Barbell Back Squat",
         "nama_id": "Squat dengan barbel di punggung",
         "pola_gerak": "dominan lutut",
-        "alias": ["barbell back squat", "back squat", "barbell squat", "squat barbel", "squat"],
+        "alias": ["barbell back squat", "back squat", "barbell squat", "squat barbel"],
         "langkah": [
             "Letakkan barbel di otot punggung atas, tepat di bawah tulang leher yang menonjol, lalu berdiri dengan kaki selebar bahu dan ujung kaki sedikit menghadap keluar.",
             "Tarik napas, kencangkan otot perut, lalu turun dengan menekuk pinggul dan lutut secara bersamaan seolah hendak duduk.",
@@ -114,7 +114,7 @@ GERAKAN: list[dict] = [
         "nama": "Split Squat",
         "nama_id": "Squat satu kaki dengan posisi kaki depan-belakang",
         "pola_gerak": "dominan lutut satu kaki",
-        "alias": ["split squat", "bulgarian split squat", "split squat dumbel"],
+        "alias": ["split squat", "split squat dumbel"],
         "langkah": [
             "Berdiri dengan satu kaki di depan dan satu kaki di belakang, jaraknya kira-kira satu langkah panjang.",
             "Pegang dumbel di kedua sisi badan, tegakkan badan.",
@@ -174,7 +174,7 @@ GERAKAN: list[dict] = [
         "nama": "Romanian Deadlift",
         "nama_id": "Menurunkan barbel dengan pinggul mundur",
         "pola_gerak": "dominan pinggul",
-        "alias": ["romanian deadlift", "stiff legged deadlift", "stiff leg deadlift", "rdl"],
+        "alias": ["romanian deadlift", "rdl"],
         "langkah": [
             "Berdiri tegak memegang barbel di depan paha dengan genggaman selebar bahu.",
             "Tekuk lutut sedikit saja dan pertahankan sudut itu selama gerakan.",
@@ -549,7 +549,7 @@ GERAKAN: list[dict] = [
         "nama": "Lat Pulldown",
         "nama_id": "Menarik batang katrol ke dada",
         "pola_gerak": "tarik vertikal",
-        "alias": ["lat pulldown", "lat pull down", "pulldown"],
+        "alias": ["lat pulldown", "lat pull down", "pulldown", "pull down", "pull downs"],
         "langkah": [
             "Duduk di mesin dan atur bantalan paha sampai menahan tubuh dengan mantap.",
             "Genggam batang lebih lebar dari bahu.",
@@ -594,7 +594,7 @@ GERAKAN: list[dict] = [
         "nama": "Seated Cable Row",
         "nama_id": "Menarik pegangan katrol sambil duduk",
         "pola_gerak": "tarik horizontal",
-        "alias": ["seated cable row", "seated row", "cable row"],
+        "alias": ["seated cable row", "seated row", "cable row", "seated rows"],
         "langkah": [
             "Duduk menghadap mesin, letakkan kaki pada pijakan dengan lutut sedikit ditekuk.",
             "Pegang gagang dan tegakkan badan sampai punggung lurus.",
@@ -744,7 +744,7 @@ GERAKAN: list[dict] = [
         "nama": "Hanging Leg Raise",
         "nama_id": "Mengangkat kaki sambil bergantung",
         "pola_gerak": "isolasi perut",
-        "alias": ["hanging leg raise", "hanging knee raise"],
+        "alias": ["hanging leg raise"],
         "langkah": [
             "Gantung pada palang dengan genggaman selebar bahu.",
             "Kencangkan perut dan hentikan ayunan badan.",

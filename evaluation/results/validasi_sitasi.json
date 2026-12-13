@@ -1,66 +1,65 @@
 {
-  "dijalankan_pada": "2026-12-04T19:31:01",
-  "sidik_masukan": "90cce0253738306a|2026-12-04T19:16:14",
+  "dijalankan_pada": "2026-12-05T23:34:04",
+  "sidik_masukan": "4f491e8b12351170|2026-12-05T23:19:33",
   "lengan": "rag",
   "model_penilai": "gemini-3.1-flash-lite",
   "jumlah_chunk_kosinus": 8,
   "jumlah_chunk_leksikal_maksimal": 4,
   "tuntas": true,
   "ringkasan": {
-    "jumlah_penanda": 204,
-    "jumlah_dinilai": 204,
+    "jumlah_penanda": 209,
+    "jumlah_dinilai": 209,
     "jumlah_gagal_dinilai": 0,
     "jumlah_per_putusan": {
-      "TIDAK_DIDUKUNG": 22,
-      "DIDUKUNG": 169,
+      "TIDAK_DIDUKUNG": 21,
+      "DIDUKUNG": 175,
       "SEBAGIAN": 13
     },
-    "proporsi_didukung": 0.8284,
-    "proporsi_minimal_sebagian": 0.8922,
+    "proporsi_didukung": 0.8373,
+    "proporsi_minimal_sebagian": 0.8995,
     "kosinus_vs_judge": {
       "paling_mirip": {
-        "TIDAK_DIDUKUNG": 18,
-        "DIDUKUNG": 96,
+        "TIDAK_DIDUKUNG": 17,
+        "DIDUKUNG": 98,
         "SEBAGIAN": 5
       },
       "bukan_paling_mirip": {
-        "DIDUKUNG": 73,
+        "DIDUKUNG": 77,
         "TIDAK_DIDUKUNG": 4,
         "SEBAGIAN": 8
       }
     },
     "per_metode": {
       "judge_llm": {
-        "TIDAK_DIDUKUNG": 21,
-        "DIDUKUNG": 72,
+        "TIDAK_DIDUKUNG": 20,
+        "DIDUKUNG": 68,
         "SEBAGIAN": 13
       },
       "pencocokan_nama": {
-        "DIDUKUNG": 97,
+        "DIDUKUNG": 107,
         "TIDAK_DIDUKUNG": 1
       }
     },
     "per_sumber": {
       "american_college_of_sports_medicine_position.21.pdf": {
         "TIDAK_DIDUKUNG": 13,
-        "DIDUKUNG": 29,
+        "DIDUKUNG": 27,
         "SEBAGIAN": 9
       },
       "fbioe-13-1560597.pdf": {
-        "SEBAGIAN": 1,
-        "DIDUKUNG": 5
+        "DIDUKUNG": 7
       },
       "fresc-6-1641054.pdf": {
         "DIDUKUNG": 3
       },
       "fspor-06-1429789.pdf": {
-        "DIDUKUNG": 57,
+        "DIDUKUNG": 62,
         "SEBAGIAN": 1
       },
       "ijerph-19-12710.pdf": {
-        "DIDUKUNG": 69,
-        "TIDAK_DIDUKUNG": 9,
-        "SEBAGIAN": 2
+        "DIDUKUNG": 70,
+        "TIDAK_DIDUKUNG": 8,
+        "SEBAGIAN": 3
       },
       "journal.pone.0262023.pdf": {
         "DIDUKUNG": 1
@@ -2924,13 +2923,13 @@
       "alasan": "Kutipan pada bagian kesimpulan (chunk 5 dan 62) secara eksplisit menyatakan adanya efek positif dari penggunaan strategi penguatan otot dalam pengobatan nyeri patellofemoral."
     },
     {
-      "kunci": "73ad911edee1d07d",
+      "kunci": "390c3038b836378e",
       "skenario": "S05_kekuatan_cedera_bahu",
       "penanda": "S1",
       "sumber": "american_college_of_sports_medicine_position.21.pdf",
-      "kalimat": "Untuk tujuan kekuatan, lakukan 2 sampai 3 set per gerakan.",
-      "kalimat_utuh": "Untuk tujuan kekuatan, lakukan 2 sampai 3 set per gerakan.",
-      "kemiripan_kosinus": 0.7043,
+      "kalimat": "Untuk mencapai tujuan kekuatan dengan pengalaman latihan lanjutan, lakukan 2 sampai 3 set per gerakan.",
+      "kalimat_utuh": "Untuk mencapai tujuan kekuatan dengan pengalaman latihan lanjutan, lakukan 2 sampai 3 set per gerakan.",
+      "kemiripan_kosinus": 0.7119,
       "kosinus_paling_mirip": true,
       "kutipan": [
         {
@@ -2940,18 +2939,6 @@
         {
           "chunk_index": 6,
           "teks": "s, at the beginning of training sessions, \nand ≥2 sessions/wk. Muscle hypertrophy was enhanced by higher volumes (≥10 sets/wk) and eccentric overload. Power was \nenhanced by moderate loads (30%–70% one-repetition maximum), low-to-moderate volume (≤24 repetitions⋅sets), Olympic-\nstyle weightlifting, and power RT (fast concentric phase). Power RT enhanced physical function. Training to momentary muscle \nfatigue, equipment type, exercise complexity, set structure, time under tension, blood flow restriction, and periodization did not \nconsistently impact training outcomes. Conclusions: Healthy adults should perform progressive RT, with variable prescription \nconsistent with our findings, to improve muscle function, size, and physical performance."
-        },
-        {
-          "chunk_index": 28,
-          "teks": "required to complete one repetition. Time of day When RT is performed in the day (e.g., morning)\nInter-set rest The amount of rest time between sets. Exercise \norder\nThe order of different training forms (e.g., aerobic and \nresistance) or specific RT exercises are performed within a \ntraining session. Type Blood flow restriction: Locally reducing blood flow to and from \nexercising muscles. Free-weight RT: Weights that can be moved in space freely \n(e.g., barbell). Machine RT: Machines permitting fixed movement (e.g., leg \npress). Unstable RT: RT performed on an unstable surface (e.g., \npressurized ball). Variable load: Altering load mid-repetition. Contraction type Eccentric overload: Increased load or time under tension \nduring eccentric movement."
-        },
-        {
-          "chunk_index": 29,
-          "teks": "l). Variable load: Altering load mid-repetition. Contraction type Eccentric overload: Increased load or time under tension \nduring eccentric movement. Traditional: Proportionally completing both concentric and \neccentric phases of a movement. Technique Olympic-style weightlifting: Snatch and clean-and-jerk \nmovements. Partial range of motion: Performing RT through an incomplete \nrange of motion, compared with RT as typically performed \nthrough the complete range of motion for the joint(s) involved \nin a movement. Power RT: Intentionally performing the concentric phase of \neach lift at maximal volitional speed. Volume (sets) The number of sets (a group of repetitions without resting) \ncompleted per exercise."
-        },
-        {
-          "chunk_index": 30,
-          "teks": "ic phase of \neach lift at maximal volitional speed. Volume (sets) The number of sets (a group of repetitions without resting) \ncompleted per exercise. Set structure Drop sets: Performing sets to failure then reducing load and \nminimal inter-set rest. Cluster: Traditional inter-set rest with preplanned intraset rest \nperiods. Complex: Sets with heavy loads followed by sets with lighter \nloads. Contrast: Alternating heavy and light loads set-to-set. Rest redistribution: Short rest periods between each repetition. Traditional: Performing a set without rest until all repetitions \nare completed. Periodization Periodized: Manipulating RTx during a program to maximize \nadaptations. Block: Dividing program into multiweek blocks with distinct \ntraining goals."
         },
         {
           "chunk_index": 75,
@@ -2964,6 +2951,14 @@
         {
           "chunk_index": 105,
           "teks": "on \nStand (11), which aimed to provide evidence-based RTx \nguidelines for healthy adults wishing to progress beyond \nthe first 3–4 months of training. Previous guidelines \nhave recommended healthy adults use free weights and \nmachines to complete two to three RT sessions per week, \nwith eight to ten exercises involving major muscle groups \nper session, one to four sets per exercise, eight to twenty \nrepetitions per set, 2–3 min rest between sets, loads 40%–\n70% 1RM, and follow the principles of progressive over-\nload, specificity, and variation (10,11). Current estimates \n(from self-report) are that only ~30% of American adults \ncomplete some muscle-strengthening activities at least 2 d/\nwk, and nearly 60% complete no muscle-strengthening  \nexercise (169–173)."
+        },
+        {
+          "chunk_index": 110,
+          "teks": "l muscular strength, function, and hypertrophy. Advances enable a more comprehensive understanding \nof how RTx variable manipulation affects outcomes. For example, the previous Position Stand recommended \nnovice lifters complete two to three full-body sessions per \nweek for muscle hypertrophy, and this recommendation \nwas graded as the highest possible quality of evidence \n(11). However, this recommendation was informed by \nonly three studies (178–180) (n = 59 total participants), \nand two of the studies did not investigate frequency \n(178,179). In contrast, we present guidelines suitable for \nmany healthy adults, supported by ample primary evi-\ndence, that were formulated with leading evidence syn-\nthesis methodologies."
+        },
+        {
+          "chunk_index": 115,
+          "teks": "ied; however, not all \nFIGURE 2—Schematic representation of the modes of RT and the outcomes that are positively influenced by engaging in regular RT. RESISTANCE TRAINING PRESCRIPTION Medicine & Science in Sports & Exercise® 865\nSPECIAL COMMUNICATIONS\nadaptations are enhanced by fatiguing efforts (e.g., power \nand strength). Practitioners should consider the princi-\nple of specificity when designing RT programs to achieve \nspecific outcomes. Increasing the number of sets (volume) per exercise \npositively impacted strength (88–93) and hypertrophy \n(24,128,131–133), which aligns with a recent analysis \nby Swinton et al. (184)."
         },
         {
           "chunk_index": 116,
@@ -2983,16 +2978,16 @@
         }
       ],
       "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada chunk 5 dan chunk 75 secara eksplisit menyatakan bahwa kekuatan (strength) ditingkatkan dengan melakukan 2-3 set per sesi latihan."
+      "alasan": "Kutipan pada chunk 5 menyatakan bahwa kekuatan sukarela ditingkatkan dengan melakukan 2-3 set per gerakan."
     },
     {
-      "kunci": "9b7bff5c81046905",
+      "kunci": "e9177b1c5d0b2210",
       "skenario": "S05_kekuatan_cedera_bahu",
       "penanda": "S1",
       "sumber": "american_college_of_sports_medicine_position.21.pdf",
-      "kalimat": "Gunakan intensitas beban lebih dari atau sama dengan 80 persen dari satu repetisi maksimal.",
-      "kalimat_utuh": "Gunakan intensitas beban lebih dari atau sama dengan 80 persen dari satu repetisi maksimal.",
-      "kemiripan_kosinus": 0.6518,
+      "kalimat": "Gunakan intensitas beban minimal 80 persen dari satu repetisi maksimal untuk meningkatkan kekuatan.",
+      "kalimat_utuh": "Gunakan intensitas beban minimal 80 persen dari satu repetisi maksimal untuk meningkatkan kekuatan.",
+      "kemiripan_kosinus": 0.6717,
       "kosinus_paling_mirip": true,
       "kutipan": [
         {
@@ -3037,79 +3032,21 @@
         }
       ],
       "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada chunk 5 dan chunk 75 secara eksplisit menyatakan bahwa kekuatan sukarela ditingkatkan dengan mengangkat beban yang lebih berat (≥80% satu repetisi maksimal)."
+      "alasan": "Kutipan pada chunk 5 dan chunk 75 secara eksplisit menyatakan bahwa kekuatan otot ditingkatkan dengan mengangkat beban yang lebih berat, yaitu minimal 80 persen dari satu repetisi maksimal (≥80% 1RM)."
     },
     {
-      "kunci": "87519cd54d4eb76e",
+      "kunci": "ce26f03a109b36f7",
       "skenario": "S05_kekuatan_cedera_bahu",
       "penanda": "S4",
       "sumber": "ijerph-19-12710.pdf",
-      "kalimat": "Mengingat riwayat cedera bahu, hindari gerakan yang menempatkan bahu pada posisi berisiko tinggi seperti behind-the-neck press",
-      "kalimat_utuh": "Mengingat riwayat cedera bahu, hindari gerakan yang menempatkan bahu pada posisi berisiko tinggi seperti behind-the-neck press atau posisi high-five yang melibatkan abduksi 90 derajat dan rotasi eksternal terminal.",
-      "kemiripan_kosinus": 0.6851,
+      "kalimat": "Mengingat riwayat cedera bahu, hindari posisi high-five atau abduksi bahu 90 derajat dengan rotasi eksternal terminal",
+      "kalimat_utuh": "Mengingat riwayat cedera bahu, hindari posisi high-five atau abduksi bahu 90 derajat dengan rotasi eksternal terminal, serta hindari gerakan di belakang leher.",
+      "kemiripan_kosinus": 0.7238,
       "kosinus_paling_mirip": true,
       "kutipan": [
-        {
-          "chunk_index": 48,
-          "teks": "s:\nstrength-training injuries,\nresistance-training injuries,\nsports injuries in the elderly,\nshoulder complex, shoulder\ninjury, and shoulder disorder. The combination of unfavorable\npositions, fatigue, and unproper\ntechnique during exercises, such as\nbench press, behind-the-neck\npull-downs, military presses, and chest\nﬂies may lead to AI and rotator cuff\ninjuries (especially in older population). Preventive exercise based on the lower\ntrapezius and external rotators is\nadvised to mitigate strength imbalances. Sousa et al., 2013 [40] Int. J. Environ. Res. Public Health 2022, 19, 12710 9 of 31\nTable 1. Cont."
-        },
-        {
-          "chunk_index": 53,
-          "teks": "trition, and\nmedical therapy\nThe squat and bench press exercises\nmost frequently generate pain in lower\nand upper limbs during workouts,\nrespectively. The highest injury rates\nwere found in the shoulder, elbow,\nlumbar spine, and knee (>40 years-old\nathletes exhibiting higher injury rates). The injury rate in elite and competitive\nbodybuilders (0.24 injuries per 1000 h of\nbodybuilding) is lower compared to\nother weightlifting (e.g., powerlifting,\nstrongman, or Olympic lifting). Siewe et al., 2014 [43] Int. J. Environ. Res. Public Health 2022, 19, 12710 10 of 31\nTable 1. Cont."
-        },
-        {
-          "chunk_index": 78,
-          "teks": "questions required a\ndichotomous answer\n(yes/no), while the other\nquestions offered several\ncategorical answers or called\nfor an open-ended response. The lumbopelvic region, shoulder, and hip\npresent more injuries in both sexes (70%\nreported a current injury, and 87% reported\nbeing injured during the past 12 months). Women more frequently experienced\ninjuries in the neck and thoracic region than\nmen. Incorporating rehabilitation exercises,\nemphasis on technique, warm-up, and\nﬂexibility are associated with\nsigniﬁcant improvements. Strömbäck et al.,\n2018 [57]\nNarrative\nReview/Qualitative\nAnalysis\n62 references (includes\narticles from year of\npublication to 2016). To review the National\nStrength and Conditioning\nAssociation’s 2016 Position\nStatement on Long-Term\nAthletic Development."
-        },
         {
           "chunk_index": 84,
           "teks": "jured were\nknees and back, particularly with\nnon-ballistic weightlifting (free\nweights), plyometrics, and\ncalisthenics, as well as burpees\nand squats. Batterson et al., 2020 [60]\nNarrative Review/\nQualitative Analysis\n55 references (includes\narticles from year of\npublication to 2020). To overview injuries and\noverload damage in\nweight RT. Literature search with clinical\nand practical aspects. A\nretrospective, citation-based\nmethodology was applied. The shoulder, knee, and lower back\nare the most common locations for\ninjuries. Exercises such as\nbehind-the-neck presses,\nbehind-the-neck lat pulls, biceps\ncurls with the straight bar, triceps\npresses with the straight bar, good\nmornings, and exercises in maximum\nstretch should generally be avoided. Ritsch 2020 [61] Int. J. Environ. Res."
-        },
-        {
-          "chunk_index": 124,
-          "teks": "chii. Inadequate use of\nthe pulleys leads to a high level of stress on the lumbar spine when the trunk is brought\nforward and the ﬂexed neck position. This generates a postural imbalance due to excessive\ntension of the myofascial and posteromedial muscle chains (Figure 4). In ball-and-socket joints such as the shoulder complex, which was found to be one\nof the most common RT-related injury sites, the mechanical impact will depend on the\nmovement of the humerus over other bone surfaces [100,101]. In fact, common weight RT\nexercises may place the shoulder in unfavorable positions that require the arm to extend\nhorizontally behind the neck or may require the “high-ﬁve” position of being abducted\nand externally rotated (Figure 5)."
-        },
-        {
-          "chunk_index": 125,
-          "teks": "hat require the arm to extend\nhorizontally behind the neck or may require the “high-ﬁve” position of being abducted\nand externally rotated (Figure 5). Likewise, behind-the-neck presses lead to a dangerous position where the scapulo-\nhumeral portion reaches horizontal abduction along with forced external rotation. This\ngreatly affects the scapulothoracic friction with an important rotational compromise of the\nscapula (depending on mobility) and a reduction in the existing space of the subdeltoid\nregion impacting the supraspinatus tendon and the subacromial bursa, among others [41]. Thus, the combination of a high load, several repetitions, and fatigue in maintaining an\nunfavorable position can generate undue stress on the shoulder complex and higher injury\nrisk."
-        },
-        {
-          "chunk_index": 133,
-          "teks": "Source: Taken from\nGym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr Makat-\nserchyk. Accessed on 14 January 2022.\n\nInt. J. Environ. Res. Public Health 2022, 19, 12710 24 of 31\nInt. J. Environ. Res. Public Health 2022, 19, 12710 50 of 36\n\n50\nIn ball-and-socket joints such as the shoulder complex, which was found to be one of \nthe most common RT-related injury sites, the mechanical impact will depend on the move-\nment of the humerus over other bone surfaces [100,101]. In fact, common weight RT exer-\ncises may place the shoulder in unfavorable positions that require the arm to extend hor-\nizontally behind the neck or may require th e “high-five” position of being abducted and \nexternally rotated (Figure 5). Figure 5."
-        },
-        {
-          "chunk_index": 134,
-          "teks": "arm to extend hor-\nizontally behind the neck or may require th e “high-five” position of being abducted and \nexternally rotated (Figure 5). Figure 5. Representation of the “high-five” position: ( A) traditional technique requiring a “high-\nfive” end-position range (upper arm in 90° abductio n, elbow in 90° flexion,  and terminal external \nrotation of the shoulder), where the risk of injury increases with the anterior instability; (B) modifi-\ncation to avoid the “high-five” end-position. Raisin g the arms slightly in front of the head without \nextending completely in military press is advisable to decrease injury or pain risk. Source: taken \nfrom Gym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr \nMakatserchyk. Accessed on 14 January 2022."
-        },
-        {
-          "chunk_index": 135,
-          "teks": "Source: taken \nfrom Gym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr \nMakatserchyk. Accessed on 14 January 2022. Likewise, behind-the-neck presses lead to a dangerous position where the scapulo-\nhumeral portion reaches horizontal abduction along with forced external rotation. This \ngreatly affects the scapulothoracic friction with an important rotational compromise of the \nscapula (depending on mobility) and a reductio n in the existing space of the subdeltoid \nregion impacting the supraspinatus tendon and the subacromial bursa, among others [41]. Thus, the combination of a high load, several repetitions, and fatigue in maintaining an \nunfavorable position can generate undue stre ss on the shoulder complex and higher in-\njury risk."
-        },
-        {
-          "chunk_index": 139,
-          "teks": "nal rotation\nof the shoulder), where the risk of injury increases with the anterior instability; (B) modiﬁcation to\navoid the “high-ﬁve” end-position. Raising the arms slightly in front of the head without extending\ncompletely in military press is advisable to decrease injury or pain risk. Source: taken from Gym\nVisual available at https://gymvisual.com/ under copyright and owned by Aliaksandr Makatserchyk. Accessed on 14 January 2022. It is important to consider that the ﬁbrous connective tissues, which inform about the\npositional state and joint kinesthesia to the CNS by means of mechanoreceptors, might\npresent neurophysiological changes after an injury."
-        },
-        {
-          "chunk_index": 143,
-          "teks": "nge “high-ﬁve” position\n(upper arm in 90 ◦ abduction, elbow in 90 ◦ ﬂexion, and terminal external rotation\nof the shoulder) should be avoided [33,41]. Therefore, practitioners are encouraged\nto select exercises that require bringing the bar to the front of the torso (latissimus\npull-downs or barbell presses to the front) instead of behind the neck. 13. In case of musculoskeletal discomfort when performing one of the exercises, opt for\nanother exercise that meets the same objective (i.e., changing the prescription and\ntechnique of the exercises). The injury risk in some exercises is easily “mitigated” by a\nvariation in execution."
-        }
-      ],
-      "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada chunk 84 secara eksplisit menyatakan bahwa behind-the-neck presses harus dihindari karena risiko cedera bahu."
-    },
-    {
-      "kunci": "38ab6e9d628876a4",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S4",
-      "sumber": "ijerph-19-12710.pdf",
-      "kalimat": "atau posisi high-five yang melibatkan abduksi 90 derajat dan rotasi eksternal terminal",
-      "kalimat_utuh": "Mengingat riwayat cedera bahu, hindari gerakan yang menempatkan bahu pada posisi berisiko tinggi seperti behind-the-neck press atau posisi high-five yang melibatkan abduksi 90 derajat dan rotasi eksternal terminal.",
-      "kemiripan_kosinus": 0.6907,
-      "kosinus_paling_mirip": true,
-      "kutipan": [
-        {
-          "chunk_index": 98,
-          "teks": "g maneuver by\nreducing the knee valgus and hip\nadduction angles and increasing the\nvastus medialis/lateralis and\nhamstring/quadricep activation ratio. Jeong et al., 2021 [68]\nAAS: anabolic androgenic steroids; ACL: anterior cruciate ligament; AI: anterior instability; BMC: bone mineral content; CK: creatine kinase; CSA: cross-sectional area; DXA: dual-energy\nX-ray absorptiometry; EMG: electromyography; F: females; Free T: free testosterone; HIFT: high-intensity functional training; IOC: International Olympic Committee; M: males; MTJ:\nmyotendinous junction; PFC: physical ﬁtness centers; PIEDs: performance- and image-enhancing drugs; POMS: proﬁle of mood states; PRT: long-term progressive training; OVR:\noverreaching; OVT: overtraining; NMR: nuclear magnetic resonance; RCT: randomized"
         },
         {
           "chunk_index": 103,
@@ -3128,50 +3065,8 @@
           "teks": "hat require the arm to extend\nhorizontally behind the neck or may require the “high-ﬁve” position of being abducted\nand externally rotated (Figure 5). Likewise, behind-the-neck presses lead to a dangerous position where the scapulo-\nhumeral portion reaches horizontal abduction along with forced external rotation. This\ngreatly affects the scapulothoracic friction with an important rotational compromise of the\nscapula (depending on mobility) and a reduction in the existing space of the subdeltoid\nregion impacting the supraspinatus tendon and the subacromial bursa, among others [41]. Thus, the combination of a high load, several repetitions, and fatigue in maintaining an\nunfavorable position can generate undue stress on the shoulder complex and higher injury\nrisk."
         },
         {
-          "chunk_index": 127,
-          "teks": "ifferent angles (incline, ﬂat, or decline) might be better for\nmuscle development or activation [104–106]; however, the wide grip should be modiﬁed to\n\nInt. J. Environ. Res. Public Health 2022, 19, 12710 23 of 31\navoid excessive horizontal abduction and the externally rotated position [107]. Considering\nthe abovementioned examples, the professional in charge of prescribing and selecting the\nstrength exercises must analyze each one of them, evaluate the possible risk of injury (bene-\nﬁt/cost ratio), make the necessary adjustments during progressions, and follow training\nguidelines [49,50].\nInt. J. Environ. Res. Public Health 2022, 19, 12710 49 of 36\n\n49 Figure 3."
-        },
-        {
           "chunk_index": 133,
           "teks": "Source: Taken from\nGym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr Makat-\nserchyk. Accessed on 14 January 2022.\n\nInt. J. Environ. Res. Public Health 2022, 19, 12710 24 of 31\nInt. J. Environ. Res. Public Health 2022, 19, 12710 50 of 36\n\n50\nIn ball-and-socket joints such as the shoulder complex, which was found to be one of \nthe most common RT-related injury sites, the mechanical impact will depend on the move-\nment of the humerus over other bone surfaces [100,101]. In fact, common weight RT exer-\ncises may place the shoulder in unfavorable positions that require the arm to extend hor-\nizontally behind the neck or may require th e “high-five” position of being abducted and \nexternally rotated (Figure 5). Figure 5."
-        },
-        {
-          "chunk_index": 134,
-          "teks": "arm to extend hor-\nizontally behind the neck or may require th e “high-five” position of being abducted and \nexternally rotated (Figure 5). Figure 5. Representation of the “high-five” position: ( A) traditional technique requiring a “high-\nfive” end-position range (upper arm in 90° abductio n, elbow in 90° flexion,  and terminal external \nrotation of the shoulder), where the risk of injury increases with the anterior instability; (B) modifi-\ncation to avoid the “high-five” end-position. Raisin g the arms slightly in front of the head without \nextending completely in military press is advisable to decrease injury or pain risk. Source: taken \nfrom Gym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr \nMakatserchyk. Accessed on 14 January 2022."
-        },
-        {
-          "chunk_index": 138,
-          "teks": "about the \npositional state and joint kinesthesia to the CNS by means of mechanoreceptors, might \npresent neurophysiological changes after an injury. Afferent activity induced by periph-\neral injury has been shown to trigger a long-las ting increase in the excitability of spinal \ncord neurons, profoundly changing the gain (or receptive capacity) of the somatosensory \nFigure 5. Representation of the “high-ﬁve” position: ( A) traditional technique requiring a “high-ﬁve”\nend-position range (upper arm in 90◦ abduction, elbow in 90◦ ﬂexion, and terminal external rotation\nof the shoulder), where the risk of injury increases with the anterior instability; (B) modiﬁcation to\navoid the “high-ﬁve” end-position."
-        },
-        {
-          "chunk_index": 143,
-          "teks": "nge “high-ﬁve” position\n(upper arm in 90 ◦ abduction, elbow in 90 ◦ ﬂexion, and terminal external rotation\nof the shoulder) should be avoided [33,41]. Therefore, practitioners are encouraged\nto select exercises that require bringing the bar to the front of the torso (latissimus\npull-downs or barbell presses to the front) instead of behind the neck. 13. In case of musculoskeletal discomfort when performing one of the exercises, opt for\nanother exercise that meets the same objective (i.e., changing the prescription and\ntechnique of the exercises). The injury risk in some exercises is easily “mitigated” by a\nvariation in execution."
-        }
-      ],
-      "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada [chunk 104], [chunk 134], dan [chunk 143] secara eksplisit menyatakan bahwa posisi 'high-five' melibatkan abduksi 90 derajat dan rotasi eksternal terminal."
-    },
-    {
-      "kunci": "56bf407ea9f3866e",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S4",
-      "sumber": "ijerph-19-12710.pdf",
-      "kalimat": "Sebagai gantinya, pilih gerakan yang membawa beban ke depan tubuh",
-      "kalimat_utuh": "Sebagai gantinya, pilih gerakan yang membawa beban ke depan tubuh dan fokus pada gerakan seperti shoulder mobilization.",
-      "kemiripan_kosinus": 0.6609,
-      "kosinus_paling_mirip": true,
-      "kutipan": [
-        {
-          "chunk_index": 121,
-          "teks": "during certain RT movements requires greater activation of the stabilizing muscles of the\ntrunk, which inﬂuences the rate of force development [ 93]. Therefore, performing any\nupper limb RT exercise unilaterally with free weights, a pulley cable, or an elastic band\n(standing, seated, or kneeling) will cause the increased resistance on one side of the body\nto signiﬁcantly impact the stabilization demands at the central level, providing additional\ncore muscle activation and stress [94]. Interestingly, two randomized controlled trials have\nshown that core strength training would not only reduce the ACL injury risk but also\nimprove athletic performance [66,68]."
-        },
-        {
-          "chunk_index": 124,
-          "teks": "chii. Inadequate use of\nthe pulleys leads to a high level of stress on the lumbar spine when the trunk is brought\nforward and the ﬂexed neck position. This generates a postural imbalance due to excessive\ntension of the myofascial and posteromedial muscle chains (Figure 4). In ball-and-socket joints such as the shoulder complex, which was found to be one\nof the most common RT-related injury sites, the mechanical impact will depend on the\nmovement of the humerus over other bone surfaces [100,101]. In fact, common weight RT\nexercises may place the shoulder in unfavorable positions that require the arm to extend\nhorizontally behind the neck or may require the “high-ﬁve” position of being abducted\nand externally rotated (Figure 5)."
-        },
-        {
-          "chunk_index": 127,
-          "teks": "ifferent angles (incline, ﬂat, or decline) might be better for\nmuscle development or activation [104–106]; however, the wide grip should be modiﬁed to\n\nInt. J. Environ. Res. Public Health 2022, 19, 12710 23 of 31\navoid excessive horizontal abduction and the externally rotated position [107]. Considering\nthe abovementioned examples, the professional in charge of prescribing and selecting the\nstrength exercises must analyze each one of them, evaluate the possible risk of injury (bene-\nﬁt/cost ratio), make the necessary adjustments during progressions, and follow training\nguidelines [49,50].\nInt. J. Environ. Res. Public Health 2022, 19, 12710 49 of 36\n\n49 Figure 3."
         },
         {
           "chunk_index": 134,
@@ -3182,12 +3077,12 @@
           "teks": "Source: taken \nfrom Gym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr \nMakatserchyk. Accessed on 14 January 2022. Likewise, behind-the-neck presses lead to a dangerous position where the scapulo-\nhumeral portion reaches horizontal abduction along with forced external rotation. This \ngreatly affects the scapulothoracic friction with an important rotational compromise of the \nscapula (depending on mobility) and a reductio n in the existing space of the subdeltoid \nregion impacting the supraspinatus tendon and the subacromial bursa, among others [41]. Thus, the combination of a high load, several repetitions, and fatigue in maintaining an \nunfavorable position can generate undue stre ss on the shoulder complex and higher in-\njury risk."
         },
         {
-          "chunk_index": 136,
-          "teks": "several repetitions, and fatigue in maintaining an \nunfavorable position can generate undue stre ss on the shoulder complex and higher in-\njury risk. Similarly, special attention should be paid when altering the positions of the \nhands and feet for higher muscle hypertrophy in the deltoid muscles or the gastrocnemius \nand soleus muscles, respectively [102,103]. In the case of the pectoralis major, the evidence \nis inconclusive as to whether different angles (incline, flat, or decline) might be better for \nmuscle development or activation [104–106]; however, the wide grip should be modified \nto avoid excessive horizontal abduction and the externally rotated position [107]."
+          "chunk_index": 138,
+          "teks": "about the \npositional state and joint kinesthesia to the CNS by means of mechanoreceptors, might \npresent neurophysiological changes after an injury. Afferent activity induced by periph-\neral injury has been shown to trigger a long-las ting increase in the excitability of spinal \ncord neurons, profoundly changing the gain (or receptive capacity) of the somatosensory \nFigure 5. Representation of the “high-ﬁve” position: ( A) traditional technique requiring a “high-ﬁve”\nend-position range (upper arm in 90◦ abduction, elbow in 90◦ ﬂexion, and terminal external rotation\nof the shoulder), where the risk of injury increases with the anterior instability; (B) modiﬁcation to\navoid the “high-ﬁve” end-position."
         },
         {
-          "chunk_index": 140,
-          "teks": "nﬂuences brain maps\nassociated with fear or beliefs about exercise as a painful activity, which may diminish\nmenaces and strengthen safety [113]. 4.3. Practical Recommendations\n1. Establish the objectives prior to the start of the weight RT program and opt for a non-\nlinear (undulating) periodization model ordering the exercises to be implemented. Undulating periodization of RT has been shown to be more effective than a linear\napproach to increase strength and body composition in several populations [114–117]. 2. Consider all training variables that directly impact the targeted phenotype, regardless\nof the work demand by large or small muscle groups. Refer to Rosa et al. (2022) for a Int. J. Environ. Res."
+          "chunk_index": 139,
+          "teks": "nal rotation\nof the shoulder), where the risk of injury increases with the anterior instability; (B) modiﬁcation to\navoid the “high-ﬁve” end-position. Raising the arms slightly in front of the head without extending\ncompletely in military press is advisable to decrease injury or pain risk. Source: taken from Gym\nVisual available at https://gymvisual.com/ under copyright and owned by Aliaksandr Makatserchyk. Accessed on 14 January 2022. It is important to consider that the ﬁbrous connective tissues, which inform about the\npositional state and joint kinesthesia to the CNS by means of mechanoreceptors, might\npresent neurophysiological changes after an injury."
         },
         {
           "chunk_index": 143,
@@ -3195,16 +3090,62 @@
         }
       ],
       "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada [chunk 143] secara eksplisit menganjurkan praktisi untuk memilih latihan yang membawa beban ke depan tubuh (bar to the front of the torso) sebagai alternatif dari gerakan di belakang leher."
+      "alasan": "Kutipan pada [chunk 104], [chunk 134], dan [chunk 143] secara eksplisit menyatakan bahwa posisi 'high-five' yang melibatkan abduksi bahu 90 derajat dan rotasi eksternal terminal memiliki risiko cedera tinggi dan harus dihindari."
     },
     {
-      "kunci": "50ef848e6a7a3eba",
+      "kunci": "02f1d7873e0e4056",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S4",
+      "sumber": "ijerph-19-12710.pdf",
+      "kalimat": "serta hindari gerakan di belakang leher",
+      "kalimat_utuh": "Mengingat riwayat cedera bahu, hindari posisi high-five atau abduksi bahu 90 derajat dengan rotasi eksternal terminal, serta hindari gerakan di belakang leher.",
+      "kemiripan_kosinus": 0.6072,
+      "kosinus_paling_mirip": true,
+      "kutipan": [
+        {
+          "chunk_index": 34,
+          "teks": "scus, and OVID\ndatabases using key words\nincluding resistance training,\nshoulder, bodybuilding,\nweightlifting, shoulder injury,\nand shoulder disorder. Up to 36% of documented RT-related\ninjuries and disorders occur at the shoulder\ncomplex. Deltoid to external rotators and\nupper to lower trapezius muscles should be\nstrengthened to mitigate strength\nimbalances associated with RT. Train\nﬂexibility to increase internal rotation and\navoid the end-range “high-ﬁve” position\nmay prevent the development of anterior\nshoulder instability and pain. Kolber\net al., 2010 [33] Int. J. Environ. Res. Public Health 2022, 19, 12710 6 of 31\nTable 1. Cont."
+        },
+        {
+          "chunk_index": 64,
+          "teks": "ulty\ntechniques, or lack of qualiﬁed supervision. Avoid or minimize exercises that involve\nexcessive load or compression or shear stress\nto the spine. Qualiﬁed adult instruction, low\ncoach/athlete ratio, frequent and quality\nfeedback, and execution of new exercises\nwithout fatigue are recommended. Peña et al., 2016 [49] Int. J. Environ. Res. Public Health 2022, 19, 12710 12 of 31\nTable 1. Cont."
+        },
+        {
+          "chunk_index": 84,
+          "teks": "jured were\nknees and back, particularly with\nnon-ballistic weightlifting (free\nweights), plyometrics, and\ncalisthenics, as well as burpees\nand squats. Batterson et al., 2020 [60]\nNarrative Review/\nQualitative Analysis\n55 references (includes\narticles from year of\npublication to 2020). To overview injuries and\noverload damage in\nweight RT. Literature search with clinical\nand practical aspects. A\nretrospective, citation-based\nmethodology was applied. The shoulder, knee, and lower back\nare the most common locations for\ninjuries. Exercises such as\nbehind-the-neck presses,\nbehind-the-neck lat pulls, biceps\ncurls with the straight bar, triceps\npresses with the straight bar, good\nmornings, and exercises in maximum\nstretch should generally be avoided. Ritsch 2020 [61] Int. J. Environ. Res."
+        },
+        {
+          "chunk_index": 103,
+          "teks": "gement injuries are possible when the subacromial space is at its smallest, at 120 ◦\nhumeral elevation, 90◦ abduction, and 45◦ external rotation [65]. This position is reached\nduring the pull-up motion (when supraspinatus is most active), especially with a narrow\ngrip such as during front and reverse pull-ups (since it increases the required abduction\nmoment). Nevertheless, wide pull-ups reduce the high stresses in both the deltoid and\nsupraspinatus by emphasizing the back muscles (i.e., latissimus dorsi, trapezius, and\nrhomboid major) [ 65]. It is noteworthy that the injury risk might be higher when the\nfatigue level rises due to the increased eccentric loading on the supraspinatus."
+        },
+        {
+          "chunk_index": 125,
+          "teks": "hat require the arm to extend\nhorizontally behind the neck or may require the “high-ﬁve” position of being abducted\nand externally rotated (Figure 5). Likewise, behind-the-neck presses lead to a dangerous position where the scapulo-\nhumeral portion reaches horizontal abduction along with forced external rotation. This\ngreatly affects the scapulothoracic friction with an important rotational compromise of the\nscapula (depending on mobility) and a reduction in the existing space of the subdeltoid\nregion impacting the supraspinatus tendon and the subacromial bursa, among others [41]. Thus, the combination of a high load, several repetitions, and fatigue in maintaining an\nunfavorable position can generate undue stress on the shoulder complex and higher injury\nrisk."
+        },
+        {
+          "chunk_index": 135,
+          "teks": "Source: taken \nfrom Gym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr \nMakatserchyk. Accessed on 14 January 2022. Likewise, behind-the-neck presses lead to a dangerous position where the scapulo-\nhumeral portion reaches horizontal abduction along with forced external rotation. This \ngreatly affects the scapulothoracic friction with an important rotational compromise of the \nscapula (depending on mobility) and a reductio n in the existing space of the subdeltoid \nregion impacting the supraspinatus tendon and the subacromial bursa, among others [41]. Thus, the combination of a high load, several repetitions, and fatigue in maintaining an \nunfavorable position can generate undue stre ss on the shoulder complex and higher in-\njury risk."
+        },
+        {
+          "chunk_index": 139,
+          "teks": "nal rotation\nof the shoulder), where the risk of injury increases with the anterior instability; (B) modiﬁcation to\navoid the “high-ﬁve” end-position. Raising the arms slightly in front of the head without extending\ncompletely in military press is advisable to decrease injury or pain risk. Source: taken from Gym\nVisual available at https://gymvisual.com/ under copyright and owned by Aliaksandr Makatserchyk. Accessed on 14 January 2022. It is important to consider that the ﬁbrous connective tissues, which inform about the\npositional state and joint kinesthesia to the CNS by means of mechanoreceptors, might\npresent neurophysiological changes after an injury."
+        },
+        {
+          "chunk_index": 143,
+          "teks": "nge “high-ﬁve” position\n(upper arm in 90 ◦ abduction, elbow in 90 ◦ ﬂexion, and terminal external rotation\nof the shoulder) should be avoided [33,41]. Therefore, practitioners are encouraged\nto select exercises that require bringing the bar to the front of the torso (latissimus\npull-downs or barbell presses to the front) instead of behind the neck. 13. In case of musculoskeletal discomfort when performing one of the exercises, opt for\nanother exercise that meets the same objective (i.e., changing the prescription and\ntechnique of the exercises). The injury risk in some exercises is easily “mitigated” by a\nvariation in execution."
+        }
+      ],
+      "putusan": "DIDUKUNG",
+      "alasan": "Kutipan pada chunk 84 dan 143 secara eksplisit menyatakan bahwa gerakan di belakang leher (behind-the-neck) harus dihindari."
+    },
+    {
+      "kunci": "fdf0299ffccd1102",
       "skenario": "S05_kekuatan_cedera_bahu",
       "penanda": "S5",
       "sumber": "fbioe-13-1560597.pdf",
-      "kalimat": "dan fokus pada gerakan seperti shoulder mobilization",
-      "kalimat_utuh": "Sebagai gantinya, pilih gerakan yang membawa beban ke depan tubuh dan fokus pada gerakan seperti shoulder mobilization.",
-      "kemiripan_kosinus": 0.6275,
+      "kalimat": "Kamu dapat menggunakan latihan scapular stabilization untuk membantu fungsi bahu.",
+      "kalimat_utuh": "Kamu dapat menggunakan latihan scapular stabilization untuk membantu fungsi bahu.",
+      "kemiripan_kosinus": 0.6587,
       "kosinus_paling_mirip": true,
       "kutipan": [
         {
@@ -3212,20 +3153,12 @@
           "teks": ".47 to 0.96, P < 0.00001),\nand DASH (SMD = −0.71, 95% CI: 0.99 to −0.43, P < 0.00001). (3) Subgroup\nanalyses revealed that handgrip strength exercises enhanced shoulder pain relief,\nshoulder mobilization/stretching improved both function and pain levels over\n2 months, scapular stabilization exercise improved pain and DASH performance\nover 2 months, eccentric exercises boosted CMS and DASH performance over\n2 months, while proprioceptive exercises showed no signi ﬁcant improvement in\npain or CMS performance. Conclusion: Compared to non-speci ﬁc exercises, speci ﬁc exercise programs\nmoderately alleviate RCRSP symptoms, with shorter interventions ( <2 months)\ndemonstrating marginally superior outcomes. Ef ﬁcacy varies by exercise type,\nemphasizing the need for individualized prescriptions."
         },
         {
-          "chunk_index": 7,
-          "teks": "(s) and\nthe copyright owner(s) are credited and that the\noriginal publication in this journal is cited, in\naccordance with accepted academic practice. No use, distribution or reproduction is\npermitted which does not comply with these\nterms. Frontiers in Bioengineering and Biotechnology frontiersin.org01\nTYPE Systematic Review\nPUBLISHED 08 April 2025\nDOI 10.3389/fbioe.2025.1560597 Systematic Review Registration: PROSPERO (CRD42024550602). KEYWORDS\nexercise therapy, speci ﬁc exercise, chronic sports injuries, rotator cuff-related shoulder\npain, meta-analysis\n1 Introduction\nThe shoulder joint, characterized by its complex interplay of\nbones, muscles, ligaments, and nerves, is highly mobile."
-        },
-        {
           "chunk_index": 12,
           "teks": "ed by\nprogressive resistance exercise, with the patient following a self-\nmanagement program at home ( Greenberg, 2014 ; McInnis and\nMorehead, 2020 ). The ef ﬁcacy of exercise therapy is well-established, yet a\nconsensus on the optimal modalities and exercise types remains\nelusive. Shoulder-speci ﬁc exercise therapy is distinguished by its\ntargeted, biomechanically-driven approach that simultaneously\nactivates scapulothoracic musculature and glenohumeral\nstabilizers. This approach encompasses various components,\nincluding scapular stabilization, positioning, proprioception,\nneuromuscular control, strength and extension, all integral to\nenhancing shoulder joint function ( Hanratty et al., 2012 ;\nHolmgren et al., 2014 ; Hanratty et al., 2016 )."
         },
         {
-          "chunk_index": 41,
-          "teks": "ntrol in both time subgroups (short-term (SMD = −0.71, 95% CI:\n0.99 to −0.43, P < 0.00001), mid-term (SMD = −0.47, 95% CI:\n0.76 to −0.18, P = 0.001)). The short-term effect ( <2 months) was\nsimilarly superior to the mid-term effect ( ≥2 months)\n3.5 Subgroup analysis of the result\n3.5.1 Effects of different types of exercise on pain\nAs shown in Figures 3 , 7 speciﬁc modes of exercise mildly\nimproved short-term shoulder pain compared with general exercise/\nconventional physical therapy (handgrip strength exercises\n(SMD = −1.02, 95% CI: 1.75 to −0.30, P = 0.005), scapular\nstability training (SMD = −0.36, 95% CI: 0.70 to −0.02, P =\n0.04), shoulder mobilization/stretching (SMD = −0.41, 95% CI:\n0.77 to −0.04), P = 0.03)), whereas eccentric exercise\n(SMD = −0.09, 95% CI: 0.59 to −0.42), P ="
-        },
-        {
-          "chunk_index": 43,
-          "teks": "−1.11, 95% CI: 1.84 to −0.38, P = 0.003). 3.5.2 Effects of different types of exercise\non function\nCMS score subgroup analyses are shown in Figure 8. During the\n<2-month follow-up period, shoulder mobilization/stretching\n(SMD = 0.84, 95% CI: 0.54 to 1.13, P < 0.00001) improved CMS\nscores, whereas eccentric exercise (SMD = 0.35, 95% CI: 0.16 to 0.87,\nP = 0.17) and proprioceptive training (SMD = 0.69, 95%CI: 0.07 to\n1.44, P = 0.07) did not show any improvement compared to the\ncontrol group."
+          "chunk_index": 26,
+          "teks": "oudreau et al.,\n2019) and partial rotator cuff tear (1, n = 26) ( Macías-Hernández\net al., 2021 ), with a mean age of 49.1 years (range 39 –59 years). In\nterms of interventions, one study used handgrip strength exercises\n(AlAnazi et al., 2022 ), ﬁve used scapular stabilization exercises\n(including dynamic humeral centering, glenohumeral adductor\nactivation) ( Başkurt et al., 2011 ; Beaudreuil et al., 2011 ; Struyf\net al., 2013 ; Boudreau et al., 2019 ; Gutiérrez Espinoza et al.,\n2023), three used eccentric exercise ( Hallgren et al., 2014 ; Dejaco\net al., 2017 ; Macías-Hernández et al., 2021 ), ﬁve used joint\nmobilization/stretching ( Gutiérrez-Espinoza et al., 2019 ; Tahran\nand Ye şilyaprak, 2020 ; Eliason et al., 2021 ; İğrek and Çolak,\n2022) and one utilized proprioceptive"
         },
         {
           "chunk_index": 44,
@@ -3244,6 +3177,10 @@
           "teks": ". This difference could be attributed to patient\ncharacteristics, variations in treatments, and differences in\nassessment methods between the studies. Scapular stabilization\ntraining and shoulder mobilization/stretching showed mild\nimprovement in short-term shoulder pain, whereas an eccentric\nexercise program did not have a signi ﬁcant effect on short-term\npain, and none of the three speciﬁc exercise types improved the pain\nlevel of the reduced shoulder after 2 months."
         },
         {
+          "chunk_index": 51,
+          "teks": "a signi ﬁcant effect on short-term\npain, and none of the three speciﬁc exercise types improved the pain\nlevel of the reduced shoulder after 2 months. Shoulder mobility/\nstretching had a positive effect on both CMS and DASH scores in the\nshort to middle term, and eccentric exercise had an effect on the\nmedium-term effect but not the short-term, and more evidence is\nstill needed to demonstrate the effect of scapular stabilization\nexercises on shoulder function in the short to medium term. Research has shown that the position of the humeral head and\nscapula affects the width of the subacromial space. As a result,\nstrengthening the depressor muscles, such as the subscapularis,\ninfraspinatus, and teres minor, is crucial ( Faber et al., 2006 ;\nCamargo et al., 2009 )."
+        },
+        {
           "chunk_index": 52,
           "teks": "engthening the depressor muscles, such as the subscapularis,\ninfraspinatus, and teres minor, is crucial ( Faber et al., 2006 ;\nCamargo et al., 2009 ). Therefore, shoulder rehabilitation should\nincorporate scapular stabilization training as well as shoulder\nmobilization and stretching exercises. One review supports our\nview, indicating that eccentric exercise offers a slightly better\nreduction in pain compared to other exercises, though it does\nnot signi ﬁcantly improve function, especially during middle to\nlong-term follow-up ( Larsson et al., 2019 ). On the other hand,\nincorporating eccentric loads, which are not limited by concentric\nstrength, seem to be more effective than traditional resistance\ntraining for enhancing strength, power, and speed performance\n(Douglas et al., 2017 )."
         },
@@ -3254,370 +3191,6 @@
         {
           "chunk_index": 57,
           "teks": "as the activation and\ncoordination of the shoulder-thoracic musculature or movements\ninvolving the dynamic humeral stabilizers of the shoulder joint. These exercises include scapular stabilization, postural adjustments,\nproprioception, neuromuscular control, strength training, and\nstretching, and the exercises must involve some form of\nresistance such as one ’s own body weight, elastic resistance,\nweight-bearing equipment, dumbbells, and/or strength\ntraining machines. Aside from the speci\nﬁc exercise modalities, the role of the\nphysiotherapist is often overlooked. However, the physiotherapist\ncan unintentionally in ﬂuence patients ’ perceptions of their\ntreatment and even their decisions regarding surgery."
-        }
-      ],
-      "putusan": "SEBAGIAN",
-      "alasan": "Dokumen sumber menyebutkan 'shoulder mobilization' sebagai bagian dari latihan yang efektif, namun tidak ada pernyataan yang menganjurkan untuk memilih gerakan yang membawa beban ke depan tubuh."
-    },
-    {
-      "kunci": "8cfa48a620a5ff61",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S4",
-      "sumber": "ijerph-19-12710.pdf",
-      "kalimat": "Jika terjadi ketidaknyamanan muskuloskeletal saat melakukan gerakan, kamu dapat memilih gerakan lain yang memenuhi tujuan yang sama dengan melakukan penyesuaian pada teknik atau variasi gerakan.",
-      "kalimat_utuh": "Jika terjadi ketidaknyamanan muskuloskeletal saat melakukan gerakan, kamu dapat memilih gerakan lain yang memenuhi tujuan yang sama dengan melakukan penyesuaian pada teknik atau variasi gerakan.",
-      "kemiripan_kosinus": 0.6268,
-      "kosinus_paling_mirip": true,
-      "kutipan": [
-        {
-          "chunk_index": 7,
-          "teks": "ugs. Practical recommendations addressed to clinical exercise physiologists, exercise professionals,\nand health professionals are given in this paper. The exercise selection in RT programs requires\nprofessional supervision and adhering to proper lifting techniques and training habits that consider\nthe anatomical and biomechanical patterns of the musculoskeletal structures, as well as genetic,\npedagogical, and methodological aspects directly related to the stimulus–response process to mitigate\nthe occurrence of RT-related injuries in PFC. Keywords: resistance training; musculoskeletal pain; exercise movement techniques; muscle strength;\nsports injury\nInt. J. Environ. Res. Public Health 2022, 19, 12710. https://doi.org/10.3390/ijerph191912710 https://www.mdpi.com/journal/ijerph Int. J."
-        },
-        {
-          "chunk_index": 13,
-          "teks": "with musculoskeletal dysfunctions or physical\ninjuries that in some cases have not been adequately treated by the health care institu-\ntions [23,24]. Hence, some concerns and questions that need to be answered with scientiﬁc\nargumentation beyond expertise and pragmatism arise regarding the exercise selection\nand the potential injury risk within physical ﬁtness centers (PFC): When to include a given\nexercise? Does the exercise order matter? How do movement patterns impact on exercise\noutcomes? Is there a higher risk of injury when doing certain exercises? This represents a\nchallenge for the exercise professionals and personal trainers at the moment of adequately\nselecting the exercises that will be prescribed in the training program."
-        },
-        {
-          "chunk_index": 101,
-          "teks": "RT program variables\nshould be set according to the level of experience and learning capacity from the easiest to\nthe most complex techniques [32,48]. Several articles have aimed to examine the impact of\nstrength training (including weight RT) on reducing injuries in different anatomical loca-\ntions while improving different parameters of physical ﬁtness and body composition. The\nevidence shows injury-preventing structural and neural adaptations in the musculoskeletal\ntissue (e.g., increase in the tensile properties of hamstring muscles, augmented length in\nthe long head of the biceps femoris, protective effects of eccentric actions on knee ﬂexors)\nafter weight RT provided the selected exercises obey the biomechanical pattern of the joints\nand muscles involved [54]."
-        },
-        {
-          "chunk_index": 108,
-          "teks": "a new level that is different from the normal (homeostatic) operating\nrange in a process that is called allostasis or “stability through change” [79]. Importantly,\nexercisers need to fulﬁll not only their energy, macronutrient, and micronutrient require-\nments but also their post-exercise recovery time requirements for adequate functioning in\ncases of exercise-induced physiological stress and subsequent adaptation [11]. For example,\na relative energy deﬁciency in sports and suboptimal sleep may place athletes or exercisers\nat greater risk of musculoskeletal injury and bone stress fractures [ 80,81]."
-        },
-        {
-          "chunk_index": 109,
-          "teks": "eﬁciency in sports and suboptimal sleep may place athletes or exercisers\nat greater risk of musculoskeletal injury and bone stress fractures [ 80,81]. In agreement\nwith Jagodzinski et al. [30], a similar discussion on this allostatic basis highlights a plethora\nof injury causes ranging from genetics to the individual’s medical history, training load,\npsychological factors (e.g., fear), and adaptive response."
-        },
-        {
-          "chunk_index": 121,
-          "teks": "during certain RT movements requires greater activation of the stabilizing muscles of the\ntrunk, which inﬂuences the rate of force development [ 93]. Therefore, performing any\nupper limb RT exercise unilaterally with free weights, a pulley cable, or an elastic band\n(standing, seated, or kneeling) will cause the increased resistance on one side of the body\nto signiﬁcantly impact the stabilization demands at the central level, providing additional\ncore muscle activation and stress [94]. Interestingly, two randomized controlled trials have\nshown that core strength training would not only reduce the ACL injury risk but also\nimprove athletic performance [66,68]."
-        },
-        {
-          "chunk_index": 124,
-          "teks": "chii. Inadequate use of\nthe pulleys leads to a high level of stress on the lumbar spine when the trunk is brought\nforward and the ﬂexed neck position. This generates a postural imbalance due to excessive\ntension of the myofascial and posteromedial muscle chains (Figure 4). In ball-and-socket joints such as the shoulder complex, which was found to be one\nof the most common RT-related injury sites, the mechanical impact will depend on the\nmovement of the humerus over other bone surfaces [100,101]. In fact, common weight RT\nexercises may place the shoulder in unfavorable positions that require the arm to extend\nhorizontally behind the neck or may require the “high-ﬁve” position of being abducted\nand externally rotated (Figure 5)."
-        },
-        {
-          "chunk_index": 141,
-          "teks": "impact the targeted phenotype, regardless\nof the work demand by large or small muscle groups. Refer to Rosa et al. (2022) for a Int. J. Environ. Res. Public Health 2022, 19, 12710 25 of 31\nrecent meta-analysis on the comparison of the effectiveness of single versus multijoint\nresistance exercises on muscle hypertrophy [118]. 3. Dedicate familiarization training sessions for teaching, observing, or correcting exercise\ntechniques. This needs to be done independently of the experience level of the athletes\nor exercisers and the resistance to be used (machines, free weights, suspension). 4. The principle of safety in RT indicates that the exercises selected must preserve the\nintegrity and health of the subjects."
-        }
-      ],
-      "putusan": "TIDAK_DIDUKUNG",
-      "alasan": "Kutipan tidak menyebutkan anjuran untuk memilih gerakan lain sebagai solusi jika terjadi ketidaknyamanan muskuloskeletal saat melakukan gerakan."
-    },
-    {
-      "kunci": "dfb76b188f43c0d7",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S2",
-      "sumber": "fspor-06-1429789.pdf",
-      "kalimat": "back squat, leg press",
-      "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press",
-      "kemiripan_kosinus": 0.5979,
-      "kosinus_paling_mirip": true,
-      "kutipan": [
-        {
-          "chunk_index": 14,
-          "teks": "eporting Items for Systematic Reviews and Meta-\nAnalyses” (PRISMA). The study was preregistered on the Open\nScience Framework ( https://osf.io/ywevc). Literature search strategy\nTo identify relevant studies for the topic, we conducted a\ncomprehensive search of the PubMed/MEDLINE, Scopus, and\nWeb of Science databases using the following Boolean search\nsyntax: ( “rest interval ” OR “inter-set rest ” OR “interset rest ” OR\n“rest period* ” OR “rest between sets ” OR “resting interval ” OR\n“resting period ” OR “recovery interval ”) AND ( “resistance\ntraining” OR “resistance exercise ” OR “weight lifting ” OR\n“weightlifting” OR “strength exercise ” OR “strength training ” OR\n“strengthening” OR “resistive exercise ” OR “resistive training ”)\nAND ( “muscle hypertrophy ” OR “muscular hypertrophy"
-        },
-        {
-          "chunk_index": 45,
-          "teks": "al inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies. Study Sample Design Exercises RT protocol Hypertrophy\nmeasure\nDuration\nBuresh et al.\n(33)\n12 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 150 s RI\nSquat, leg curl, leg extensions,\nstanding heel raise, seated dumbbell\npress, dumbbell lateral raises, rear\ndelts on pec-deck, abdominal\ncrunches, lying leg raises, pull-\ndowns, machine rows, machine\nbench press, pec ﬂies, incline\ndumbbell curls, machine biceps\ncurls, dumbbell kickbacks\nTB protocol\nperformed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net"
-        },
-        {
-          "chunk_index": 46,
-          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
-        },
-        {
-          "chunk_index": 47,
-          "teks": "CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s RI\nBarbell curl, preacher curl, hammer\ncurl, close grip bench press, French\npress, dumbbell extension\n4 sets of squats and\nbench performed 2 d/\nwk at 40% 1RM\n- MRI: CSA of triceps\nbrachii and thigh\n8 wks\nHill-Haas\net al. ( 36)\n18 young,\nuntrained\nwomen\nParallel group random assignment\nto 1 of 2 groups: (1) 20 s RI;\n(2) 80 s RI\nParallel squats, bench step-ups with\ndumbbells, leg press (seated),\ndumbbell lunge, knee extensions,\nleg curls, bench press, seated rows,\nlat pull downs, dumbbell shoulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et"
-        },
-        {
-          "chunk_index": 48,
-          "teks": "oulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et al.\n(35)\n28 young,\nuntrained\nmen and\nwomen\nWithin-participant random\nassignment of legs to 1 of 4\nconditions: (1) 60 s RI; (2) 180 s\nRI; (3) 60 s RI with VL equated to\nlong RI; (4) 180 s RI with VL\nequated to short RI\nUnilateral inclined leg press 3 sets of leg press\nperformed 2 d/wk at\n80% 1RM\n- MRI: CSA of quadriceps\nfemoris\n10 wks\nPiirainen\net al. ( 32)\n21 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 55 s RI;\n(2) 120 s RI\nLeg press, plantar ﬂexion, bench\npress, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB"
-        },
-        {
-          "chunk_index": 49,
-          "teks": "press, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n10– 20 repetitions per\nexercise\n- BIA: FFM 7 wks\nSchoenfeld\net al. ( 39)\n21 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 180 s RI\nBarbell back squat, plate-loaded leg\npress, plate-loaded leg extension,\nﬂat barbell press, seated barbell\nmilitary press, wide-grip plate-\nloaded lateral pulldown, plate-\nloaded seated cable row\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n8– 12 repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained"
-        },
-        {
-          "chunk_index": 50,
-          "teks": "repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s to\n30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, machine\nseated row, back squat, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls,\nalternating biceps curl with\ndumbbells, triceps pushdown,\nbarbell lying triceps extension,\nabdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of upper arm\nand thigh\n8 wks\nVillanueva\net al. ( 40)\n22 older,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2"
-        },
-        {
-          "chunk_index": 51,
-          "teks": "itions per\nexercise\n- MRI: CSA of upper arm\nand thigh\n8 wks\nVillanueva\net al. ( 40)\n22 older,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 240 s RI\n45° bilateral leg press, ﬂat bench\nmachine chest press, lat pulldown,\nseated row, dumbbell step-ups,\ndumbbell Romanian deadlifts,\nbilateral knee extension/ ﬂexion\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 3 sets\nof 4 – 6 repetitions per\nexercise\n- DXA: FFM 8 wksRI, rest interval; TB, total body; VL, volume load; FFM, fat-free mass; MT, muscle thickness; CIR, circumference; US, ultrasound; VM, vastus mediali s; DXA, dual-energy x-ray absorptiometry;\nMRI, magnetic resonance imaging; BIA, bioelectrical impedance analysis. Singer et al."
-        }
-      ],
-      "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada chunk 49 secara eksplisit menyebutkan 'Barbell back squat' dan 'plate-loaded leg press' sebagai bagian dari protokol latihan dalam studi yang dirujuk."
-    },
-    {
-      "kunci": "f6e1859a0a156ddf",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S2",
-      "sumber": "fspor-06-1429789.pdf",
-      "kalimat": "lat pulldown",
-      "kalimat_utuh": "Hari 2, tubuh bagian atas: lat pulldown",
-      "kemiripan_kosinus": 0.5043,
-      "kosinus_paling_mirip": false,
-      "putusan": "DIDUKUNG",
-      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
-      "metode": "pencocokan_nama",
-      "kutipan": [
-        {
-          "chunk_index": 46,
-          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
-        },
-        {
-          "chunk_index": 47,
-          "teks": "CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s RI\nBarbell curl, preacher curl, hammer\ncurl, close grip bench press, French\npress, dumbbell extension\n4 sets of squats and\nbench performed 2 d/\nwk at 40% 1RM\n- MRI: CSA of triceps\nbrachii and thigh\n8 wks\nHill-Haas\net al. ( 36)\n18 young,\nuntrained\nwomen\nParallel group random assignment\nto 1 of 2 groups: (1) 20 s RI;\n(2) 80 s RI\nParallel squats, bench step-ups with\ndumbbells, leg press (seated),\ndumbbell lunge, knee extensions,\nleg curls, bench press, seated rows,\nlat pull downs, dumbbell shoulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et"
-        }
-      ]
-    },
-    {
-      "kunci": "59ebd98febebe921",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S2",
-      "sumber": "fspor-06-1429789.pdf",
-      "kalimat": "leg extension, leg curl",
-      "kalimat_utuh": "Hari 4, tubuh bagian bawah: leg extension, leg curl",
-      "kemiripan_kosinus": 0.5183,
-      "kosinus_paling_mirip": false,
-      "kutipan": [
-        {
-          "chunk_index": 44,
-          "teks": "ersuslonger rest periods) for\nmuscular hypertrophy measured at the arms (upper), thighs\nFIGURE 1\nPRISMA ﬂow chart of the search process. Singer et al. 10.3389/fspor.2024.1429789\nFrontiers in Sports and Active Living 05 frontiersin.org (lower) and whole body. Data points are clustered around the\ncentral pooled estimate (vertical line) and its 95% credible\ninterval (rectangular shaded region). Plot illustrates no concern\nwith small-study effects. Analyses of small study bias\nVisual inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies."
-        },
-        {
-          "chunk_index": 45,
-          "teks": "al inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies. Study Sample Design Exercises RT protocol Hypertrophy\nmeasure\nDuration\nBuresh et al.\n(33)\n12 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 150 s RI\nSquat, leg curl, leg extensions,\nstanding heel raise, seated dumbbell\npress, dumbbell lateral raises, rear\ndelts on pec-deck, abdominal\ncrunches, lying leg raises, pull-\ndowns, machine rows, machine\nbench press, pec ﬂies, incline\ndumbbell curls, machine biceps\ncurls, dumbbell kickbacks\nTB protocol\nperformed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net"
-        },
-        {
-          "chunk_index": 46,
-          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
-        },
-        {
-          "chunk_index": 47,
-          "teks": "CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s RI\nBarbell curl, preacher curl, hammer\ncurl, close grip bench press, French\npress, dumbbell extension\n4 sets of squats and\nbench performed 2 d/\nwk at 40% 1RM\n- MRI: CSA of triceps\nbrachii and thigh\n8 wks\nHill-Haas\net al. ( 36)\n18 young,\nuntrained\nwomen\nParallel group random assignment\nto 1 of 2 groups: (1) 20 s RI;\n(2) 80 s RI\nParallel squats, bench step-ups with\ndumbbells, leg press (seated),\ndumbbell lunge, knee extensions,\nleg curls, bench press, seated rows,\nlat pull downs, dumbbell shoulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et"
-        },
-        {
-          "chunk_index": 48,
-          "teks": "oulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et al.\n(35)\n28 young,\nuntrained\nmen and\nwomen\nWithin-participant random\nassignment of legs to 1 of 4\nconditions: (1) 60 s RI; (2) 180 s\nRI; (3) 60 s RI with VL equated to\nlong RI; (4) 180 s RI with VL\nequated to short RI\nUnilateral inclined leg press 3 sets of leg press\nperformed 2 d/wk at\n80% 1RM\n- MRI: CSA of quadriceps\nfemoris\n10 wks\nPiirainen\net al. ( 32)\n21 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 55 s RI;\n(2) 120 s RI\nLeg press, plantar ﬂexion, bench\npress, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB"
-        },
-        {
-          "chunk_index": 49,
-          "teks": "press, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n10– 20 repetitions per\nexercise\n- BIA: FFM 7 wks\nSchoenfeld\net al. ( 39)\n21 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 180 s RI\nBarbell back squat, plate-loaded leg\npress, plate-loaded leg extension,\nﬂat barbell press, seated barbell\nmilitary press, wide-grip plate-\nloaded lateral pulldown, plate-\nloaded seated cable row\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n8– 12 repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained"
-        },
-        {
-          "chunk_index": 50,
-          "teks": "repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s to\n30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, machine\nseated row, back squat, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls,\nalternating biceps curl with\ndumbbells, triceps pushdown,\nbarbell lying triceps extension,\nabdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of upper arm\nand thigh\n8 wks\nVillanueva\net al. ( 40)\n22 older,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2"
-        },
-        {
-          "chunk_index": 62,
-          "teks": "s is supported by Longo et al.\n(35), who reported appreciably gr eater increases in quadriceps\nfemoris cross-sectional area when training with 180 vs. 60 inter-set\nrest periods over a 10-week intervention (13.1% vs. 6.8%,\nFIGURE 3\nMeta-analysis of non-controlled effect sizes separated by short ( ≤60 s), intermediate (61 s –119 s), long (120 –179 s), and very long ( ≥180 s)\ncategorization of inter-set rest period. Plots illustrate shrunken posterior distribution of effect sizes following application of meta-analyti c model. Circle: median, error bars represent 75 and 95% credible intervals. Small, medium, and large effect size thresholds are presented according to\nprevious research in strength and conditioning ( 22). Singer et al."
-        }
-      ],
-      "putusan": "DIDUKUNG",
-      "alasan": "Kutipan dalam dokumen sumber (seperti pada chunk 45, 46, 49, dan 50) secara eksplisit mencantumkan latihan 'leg extension' dan 'leg curl' sebagai bagian dari protokol latihan yang diteliti."
-    },
-    {
-      "kunci": "b4f43b381b3408cb",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S2",
-      "sumber": "fspor-06-1429789.pdf",
-      "kalimat": "barbell curl",
-      "kalimat_utuh": "Hari 5, tubuh bagian atas: barbell curl",
-      "kemiripan_kosinus": 0.57,
-      "kosinus_paling_mirip": false,
-      "putusan": "DIDUKUNG",
-      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
-      "metode": "pencocokan_nama",
-      "kutipan": [
-        {
-          "chunk_index": 46,
-          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
-        },
-        {
-          "chunk_index": 47,
-          "teks": "CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s RI\nBarbell curl, preacher curl, hammer\ncurl, close grip bench press, French\npress, dumbbell extension\n4 sets of squats and\nbench performed 2 d/\nwk at 40% 1RM\n- MRI: CSA of triceps\nbrachii and thigh\n8 wks\nHill-Haas\net al. ( 36)\n18 young,\nuntrained\nwomen\nParallel group random assignment\nto 1 of 2 groups: (1) 20 s RI;\n(2) 80 s RI\nParallel squats, bench step-ups with\ndumbbells, leg press (seated),\ndumbbell lunge, knee extensions,\nleg curls, bench press, seated rows,\nlat pull downs, dumbbell shoulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et"
-        }
-      ]
-    },
-    {
-      "kunci": "1fcde8e370f7dc50",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S2",
-      "sumber": "fspor-06-1429789.pdf",
-      "kalimat": "triceps pushdown, triceps extension",
-      "kalimat_utuh": "Hari 6, tubuh bagian atas: triceps pushdown, triceps extension",
-      "kemiripan_kosinus": 0.5829,
-      "kosinus_paling_mirip": false,
-      "kutipan": [
-        {
-          "chunk_index": 15,
-          "teks": "e ” OR “strength training ” OR\n“strengthening” OR “resistive exercise ” OR “resistive training ”)\nAND ( “muscle hypertrophy ” OR “muscular hypertrophy ” OR\n“muscle mass ” OR “lean body mass ” OR “fat-free mass ” OR “fat\nfree mass ” OR “muscle ﬁber” OR “muscle size ” OR “muscle\nﬁbre” OR “muscle thickness ” OR “cross-sectional area ” OR\n“computed tomography ” OR “magnetic resonance imaging ” OR\n“ultrasound” OR “DXA” OR “DEXA” OR “bioelectrical\nimpedance analysis ”). As previously described ( 16), we also\nscreened the reference lists of articles retrieved and applicable\nreview papers, as well as tapped into the authors ’ personal\nknowledge of the topic, to uncover any additional studies that\nmight meet inclusion criteria ( 17)."
-        },
-        {
-          "chunk_index": 45,
-          "teks": "al inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies. Study Sample Design Exercises RT protocol Hypertrophy\nmeasure\nDuration\nBuresh et al.\n(33)\n12 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 150 s RI\nSquat, leg curl, leg extensions,\nstanding heel raise, seated dumbbell\npress, dumbbell lateral raises, rear\ndelts on pec-deck, abdominal\ncrunches, lying leg raises, pull-\ndowns, machine rows, machine\nbench press, pec ﬂies, incline\ndumbbell curls, machine biceps\ncurls, dumbbell kickbacks\nTB protocol\nperformed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net"
-        },
-        {
-          "chunk_index": 46,
-          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
-        },
-        {
-          "chunk_index": 47,
-          "teks": "CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s RI\nBarbell curl, preacher curl, hammer\ncurl, close grip bench press, French\npress, dumbbell extension\n4 sets of squats and\nbench performed 2 d/\nwk at 40% 1RM\n- MRI: CSA of triceps\nbrachii and thigh\n8 wks\nHill-Haas\net al. ( 36)\n18 young,\nuntrained\nwomen\nParallel group random assignment\nto 1 of 2 groups: (1) 20 s RI;\n(2) 80 s RI\nParallel squats, bench step-ups with\ndumbbells, leg press (seated),\ndumbbell lunge, knee extensions,\nleg curls, bench press, seated rows,\nlat pull downs, dumbbell shoulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et"
-        },
-        {
-          "chunk_index": 48,
-          "teks": "oulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et al.\n(35)\n28 young,\nuntrained\nmen and\nwomen\nWithin-participant random\nassignment of legs to 1 of 4\nconditions: (1) 60 s RI; (2) 180 s\nRI; (3) 60 s RI with VL equated to\nlong RI; (4) 180 s RI with VL\nequated to short RI\nUnilateral inclined leg press 3 sets of leg press\nperformed 2 d/wk at\n80% 1RM\n- MRI: CSA of quadriceps\nfemoris\n10 wks\nPiirainen\net al. ( 32)\n21 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 55 s RI;\n(2) 120 s RI\nLeg press, plantar ﬂexion, bench\npress, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB"
-        },
-        {
-          "chunk_index": 49,
-          "teks": "press, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n10– 20 repetitions per\nexercise\n- BIA: FFM 7 wks\nSchoenfeld\net al. ( 39)\n21 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 180 s RI\nBarbell back squat, plate-loaded leg\npress, plate-loaded leg extension,\nﬂat barbell press, seated barbell\nmilitary press, wide-grip plate-\nloaded lateral pulldown, plate-\nloaded seated cable row\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n8– 12 repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained"
-        },
-        {
-          "chunk_index": 50,
-          "teks": "repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s to\n30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, machine\nseated row, back squat, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls,\nalternating biceps curl with\ndumbbells, triceps pushdown,\nbarbell lying triceps extension,\nabdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of upper arm\nand thigh\n8 wks\nVillanueva\net al. ( 40)\n22 older,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2"
-        },
-        {
-          "chunk_index": 51,
-          "teks": "itions per\nexercise\n- MRI: CSA of upper arm\nand thigh\n8 wks\nVillanueva\net al. ( 40)\n22 older,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 240 s RI\n45° bilateral leg press, ﬂat bench\nmachine chest press, lat pulldown,\nseated row, dumbbell step-ups,\ndumbbell Romanian deadlifts,\nbilateral knee extension/ ﬂexion\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 3 sets\nof 4 – 6 repetitions per\nexercise\n- DXA: FFM 8 wksRI, rest interval; TB, total body; VL, volume load; FFM, fat-free mass; MT, muscle thickness; CIR, circumference; US, ultrasound; VM, vastus mediali s; DXA, dual-energy x-ray absorptiometry;\nMRI, magnetic resonance imaging; BIA, bioelectrical impedance analysis. Singer et al."
-        }
-      ],
-      "putusan": "DIDUKUNG",
-      "alasan": "Istilah triceps pushdown dan barbell lying triceps extension (triceps extension) tercantum dalam daftar latihan pada studi de Souza et al. dan Souza-Junior et al. di dalam dokumen sumber."
-    },
-    {
-      "kunci": "9ab0f3dfd619d393",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S1",
-      "sumber": "american_college_of_sports_medicine_position.21.pdf",
-      "kalimat": "Susunan ini menjaga tiap kelompok otot terlatih minimal dua kali seminggu.",
-      "kalimat_utuh": "Susunan ini menjaga tiap kelompok otot terlatih minimal dua kali seminggu.",
-      "kemiripan_kosinus": 0.6391,
-      "kosinus_paling_mirip": true,
-      "kutipan": [
-        {
-          "chunk_index": 6,
-          "teks": "s, at the beginning of training sessions, \nand ≥2 sessions/wk. Muscle hypertrophy was enhanced by higher volumes (≥10 sets/wk) and eccentric overload. Power was \nenhanced by moderate loads (30%–70% one-repetition maximum), low-to-moderate volume (≤24 repetitions⋅sets), Olympic-\nstyle weightlifting, and power RT (fast concentric phase). Power RT enhanced physical function. Training to momentary muscle \nfatigue, equipment type, exercise complexity, set structure, time under tension, blood flow restriction, and periodization did not \nconsistently impact training outcomes. Conclusions: Healthy adults should perform progressive RT, with variable prescription \nconsistent with our findings, to improve muscle function, size, and physical performance."
-        },
-        {
-          "chunk_index": 12,
-          "teks": "ality and risk for and management of cardiovascu-\nlar disease, cancer, and diabetes (4–6), reduced depres-\nsion (7,8), and improved sleep quality (9). Most guidelines call for healthy adults to complete \n“muscle-strengthening activities at moderate or greater \nintensity that involve all major muscle groups on two or \nmore days a week” (2). Exercise programs are generally \nconstructed by manipulating six factors comprising the \nframework FITT-VP: Frequency, Intensity, Time, Type, \nVolume, Pattern, and Progression (10). Prescription of \nvariably RT variable (RTx), however, involves several \nvariables within each category that are inherent to any \npractice of RT. However, a barrier to engaging in RT is \nthat people and practitioners often lack understanding \nof how to prescribe RT (5)."
-        },
-        {
-          "chunk_index": 27,
-          "teks": ", meta-regression)\nTABLE 2. Resistance training prescription variables. RTx Variable Definition\nFrequency The number of days per week RT is performed. Load The amount of weight lifted per repetition and often prescribed \nas a proportion of maximal strength (e.g., %1RM) or maximal \nnumber of repetitions possible with a given load (RM)\nFailure Completing repetitions until volitional failure occurs when \nconcentric movement is no longer possible. Time under \ntension\nThe amount of time supporting weight. Time under tension per \nrepetition is the total time required to complete one repetition. Time of day When RT is performed in the day (e.g., morning)\nInter-set rest The amount of rest time between sets."
-        },
-        {
-          "chunk_index": 94,
-          "teks": "these results, it is apparent that many forms of \nRT work to promote the primary hallmark outcomes of \nRT: increased strength, hypertrophy, and power. Our pri-\nmary recommendation is that healthy adults perform RT \nwith high effort (effort can be measured through various \nscales, but can be achieved with various loads and sets \nper the FITT-VP principle) at least twice weekly, with all \nmajor muscle groups being engaged. Between distinct RT programs, only some RTx vari-\nables can be altered to optimize increases in muscle \nfunction and hypertrophy (Tables 4 and 6). Significant \nand optimal improvements are two different goals; \nhowever, participants and facilitators of RT must dis-\ntinguish between them."
-        },
-        {
-          "chunk_index": 105,
-          "teks": "on \nStand (11), which aimed to provide evidence-based RTx \nguidelines for healthy adults wishing to progress beyond \nthe first 3–4 months of training. Previous guidelines \nhave recommended healthy adults use free weights and \nmachines to complete two to three RT sessions per week, \nwith eight to ten exercises involving major muscle groups \nper session, one to four sets per exercise, eight to twenty \nrepetitions per set, 2–3 min rest between sets, loads 40%–\n70% 1RM, and follow the principles of progressive over-\nload, specificity, and variation (10,11). Current estimates \n(from self-report) are that only ~30% of American adults \ncomplete some muscle-strengthening activities at least 2 d/\nwk, and nearly 60% complete no muscle-strengthening  \nexercise (169–173)."
-        },
-        {
-          "chunk_index": 110,
-          "teks": "l muscular strength, function, and hypertrophy. Advances enable a more comprehensive understanding \nof how RTx variable manipulation affects outcomes. For example, the previous Position Stand recommended \nnovice lifters complete two to three full-body sessions per \nweek for muscle hypertrophy, and this recommendation \nwas graded as the highest possible quality of evidence \n(11). However, this recommendation was informed by \nonly three studies (178–180) (n = 59 total participants), \nand two of the studies did not investigate frequency \n(178,179). In contrast, we present guidelines suitable for \nmany healthy adults, supported by ample primary evi-\ndence, that were formulated with leading evidence syn-\nthesis methodologies."
-        },
-        {
-          "chunk_index": 116,
-          "teks": "e) per exercise \npositively impacted strength (88–93) and hypertrophy \n(24,128,131–133), which aligns with a recent analysis \nby Swinton et al. (184). Clearly, one set is superior to \nzero sets (CTRL), and two sets are superior to one set \n(17,24,88–93,128,131–133), but the exact number of sets \nrequired to optimize adaptations cannot be ascertained. A meta-regression (187) of the effect of volume (weekly) \nsets showed progression, but as expected, a dose-response \nthat plateaued and showed diminishing returns beyond \n~2–3 sets/exercise for strength and ~18–20 weekly sets \nfor hypertrophy with varying loads; thus, healthy adults \nare advised to complete at least two sets per exercise."
-        },
-        {
-          "chunk_index": 117,
-          "teks": "for strength and ~18–20 weekly sets \nfor hypertrophy with varying loads; thus, healthy adults \nare advised to complete at least two sets per exercise. Completing more than two sets per exercise may provide \nadditional benefits, but we hypothesize that these bene-\nfits diminish with each subsequent set. Weekly volume \nload—the total amount of load lifted in each week of \ntraining, defined by load/rep • reps/set • sets/exercise • \nexercises/session • sessions/week—which would presum-\nably represent the complete representation of “dose” of \nRT—was rarely considered in included reviews. Completing sets to fatigue (momentary muscular fail-\nure) does not enhance gains in strength, hypertrophy, and \npower, and so is not necessary for benefits to occur."
-        }
-      ],
-      "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada chunk 12 dan 94 menyatakan bahwa pedoman bagi orang dewasa sehat adalah melakukan aktivitas penguatan otot yang melibatkan semua kelompok otot utama setidaknya dua kali seminggu."
-    },
-    {
-      "kunci": "199536157ada3433",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S1",
-      "sumber": "american_college_of_sports_medicine_position.21.pdf",
-      "kalimat": "Kamu tidak perlu melakukan repetisi sampai gagal sesaat untuk mendapatkan peningkatan kekuatan, hipertrofi, dan daya tahan.",
-      "kalimat_utuh": "Kamu tidak perlu melakukan repetisi sampai gagal sesaat untuk mendapatkan peningkatan kekuatan, hipertrofi, dan daya tahan.",
-      "kemiripan_kosinus": 0.6344,
-      "kosinus_paling_mirip": true,
-      "kutipan": [
-        {
-          "chunk_index": 5,
-          "teks": "ared with a group that completed no exercise or an alternative \nRT program, and reported the change in muscle function, size, or physical performance. Results: We synthesized data from 137 \nsystematic reviews (>30,000 participants). Compared with no exercise (control), RT significantly improved muscle strength, \nsize (hypertrophy), power, endurance, contraction velocity, gait speed, balance, and multiple physical function outcomes. Few \nRT prescription (RTx) variables affected primary adaptations. However, voluntary strength was enhanced by lifting heavier \nloads (≥80% one-repetition maximum), through a complete range of motion, for 2–3 sets, at the beginning of training sessions, \nand ≥2 sessions/wk. Muscle hypertrophy was enhanced by higher volumes (≥10 sets/wk) and eccentric overload."
-        },
-        {
-          "chunk_index": 6,
-          "teks": "s, at the beginning of training sessions, \nand ≥2 sessions/wk. Muscle hypertrophy was enhanced by higher volumes (≥10 sets/wk) and eccentric overload. Power was \nenhanced by moderate loads (30%–70% one-repetition maximum), low-to-moderate volume (≤24 repetitions⋅sets), Olympic-\nstyle weightlifting, and power RT (fast concentric phase). Power RT enhanced physical function. Training to momentary muscle \nfatigue, equipment type, exercise complexity, set structure, time under tension, blood flow restriction, and periodization did not \nconsistently impact training outcomes. Conclusions: Healthy adults should perform progressive RT, with variable prescription \nconsistent with our findings, to improve muscle function, size, and physical performance."
-        },
-        {
-          "chunk_index": 7,
-          "teks": "s should perform progressive RT, with variable prescription \nconsistent with our findings, to improve muscle function, size, and physical performance. Muscle strength, hypertrophy, power, \nand certain components of physical function can be enhanced by manipulating the RT variables highlighted. Key Words: \nHYPERTROPHY, PHYSICAL FUNCTION, RESISTANCE TRAINING, SKELETAL MUSCLE, STRENGTH Address for correspondence: Stuart M. Phillips, PhD, Department of \nKinesiology, McMaster University, 1280 Main Street West, Hamilton, \nON L8S 4K1, Canada; E-mail: phillis@mcmaster.ca. Submitted for publication February 2025\nAccepted for publication September 2025\nSupplemental digital content is available for this article."
-        },
-        {
-          "chunk_index": 94,
-          "teks": "these results, it is apparent that many forms of \nRT work to promote the primary hallmark outcomes of \nRT: increased strength, hypertrophy, and power. Our pri-\nmary recommendation is that healthy adults perform RT \nwith high effort (effort can be measured through various \nscales, but can be achieved with various loads and sets \nper the FITT-VP principle) at least twice weekly, with all \nmajor muscle groups being engaged. Between distinct RT programs, only some RTx vari-\nables can be altered to optimize increases in muscle \nfunction and hypertrophy (Tables 4 and 6). Significant \nand optimal improvements are two different goals; \nhowever, participants and facilitators of RT must dis-\ntinguish between them."
-        },
-        {
-          "chunk_index": 97,
-          "teks": "raining \nfrequency, exercise selection, or duration (even if only \nslightly), as the muscle continues to adapt to produce fur-\nther adaptations (164). Modifying an RTx (e.g., increas-\ning relative load [percentage of one-repetition maximum, \n%1RM]) can support progressive overload. Still, the same \nrelative load can also be sustained when regular strength \ntesting is performed or perceived exertion scales are used RESISTANCE TRAINING PRESCRIPTION Medicine & Science in Sports & Exercise® 863\nSPECIAL COMMUNICATIONS\nto increase absolute load commensurate with strength \ngains (113,165)."
-        },
-        {
-          "chunk_index": 102,
-          "teks": "found that periodized \nprograms were slightly favored over nonperiodized pro-\ngrams to maximize strength gains under volume-equated \nconditions (117). With appropriate progressive overload, \nperiodization is not significantly superior to nonperi-\nodized programs; thus, periodization is less important \nthan previously hypothesized (11,12) for healthy adults \nto improve muscle function and hypertrophy. We note, \nhowever, that definitions of periodization vary (166,167), \nbut broadly involve the systematic manipulation of RTx \nvariables with the goal of optimizing performance adap-\ntations, managing fatigue, preventing overtraining/injury, \nand peaking for specific goals."
-        },
-        {
-          "chunk_index": 117,
-          "teks": "for strength and ~18–20 weekly sets \nfor hypertrophy with varying loads; thus, healthy adults \nare advised to complete at least two sets per exercise. Completing more than two sets per exercise may provide \nadditional benefits, but we hypothesize that these bene-\nfits diminish with each subsequent set. Weekly volume \nload—the total amount of load lifted in each week of \ntraining, defined by load/rep • reps/set • sets/exercise • \nexercises/session • sessions/week—which would presum-\nably represent the complete representation of “dose” of \nRT—was rarely considered in included reviews. Completing sets to fatigue (momentary muscular fail-\nure) does not enhance gains in strength, hypertrophy, and \npower, and so is not necessary for benefits to occur."
-        },
-        {
-          "chunk_index": 118,
-          "teks": "to fatigue (momentary muscular fail-\nure) does not enhance gains in strength, hypertrophy, and \npower, and so is not necessary for benefits to occur. It \nmay also be that lifting to fatigue is inadvisable for cer -\ntain populations (e.g., older individuals) due to risks to \nvascular health and an increased risk of injury resulting \nfrom poor form (24,97–99). We propose that an adequate \nstimulus (the effort to meet the minimum stressor) is \nrequired to induce adaptations. Sufficient effort (assessed \nusing various scales) can be accomplished by complet-\ning sets with various RTx and completion of “near- \nfailure” or a target of 2–3 repetitions in reserve (RIR) \n(24,97–99,128,137,188–190)."
-        }
-      ],
-      "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada chunk 117 dan 118 secara eksplisit menyatakan bahwa melakukan repetisi sampai gagal sesaat (momentary muscular failure) tidak meningkatkan hasil latihan dan tidak diperlukan untuk mendapatkan peningkatan kekuatan, hipertrofi, dan daya tahan."
-    },
-    {
-      "kunci": "c1cf40f51d91a371",
-      "skenario": "S05_kekuatan_cedera_bahu",
-      "penanda": "S5",
-      "sumber": "fbioe-13-1560597.pdf",
-      "kalimat": "Latihan spesifik untuk bahu dapat membantu mengurangi nyeri dan meningkatkan fungsi.",
-      "kalimat_utuh": "Latihan spesifik untuk bahu dapat membantu mengurangi nyeri dan meningkatkan fungsi.",
-      "kemiripan_kosinus": 0.6613,
-      "kosinus_paling_mirip": true,
-      "kutipan": [
-        {
-          "chunk_index": 12,
-          "teks": "ed by\nprogressive resistance exercise, with the patient following a self-\nmanagement program at home ( Greenberg, 2014 ; McInnis and\nMorehead, 2020 ). The ef ﬁcacy of exercise therapy is well-established, yet a\nconsensus on the optimal modalities and exercise types remains\nelusive. Shoulder-speci ﬁc exercise therapy is distinguished by its\ntargeted, biomechanically-driven approach that simultaneously\nactivates scapulothoracic musculature and glenohumeral\nstabilizers. This approach encompasses various components,\nincluding scapular stabilization, positioning, proprioception,\nneuromuscular control, strength and extension, all integral to\nenhancing shoulder joint function ( Hanratty et al., 2012 ;\nHolmgren et al., 2014 ; Hanratty et al., 2016 )."
-        },
-        {
-          "chunk_index": 45,
-          "teks": "shoulder\nFIGURE 6\nEffect of speci ﬁc exercise intervention, compared with general exercise or routine physical therapy on shoulder function over DASH. Frontiers in Bioengineering and Biotechnology frontiersin.org07\nWu et al. 10.3389/fbioe.2025.1560597 mobilization/stretching (SMD = −0.91, 95% CI: 1.35 to −0.48, P <\n0.0001) improved function in the short term in the DASH score. Shoulder mobilization/stretching (SMD = −0.83, 95% CI:\n1.60 to −0.07, P = 0.03) and eccentric exercise (SMD = −0.47,\n95% CI: 0.88 to −0.07, P = 0.02) improved functional performance in\nthe mid-term period, whereas other types of exercise did not."
-        },
-        {
-          "chunk_index": 46,
-          "teks": "ercise (SMD = −0.47,\n95% CI: 0.88 to −0.07, P = 0.02) improved functional performance in\nthe mid-term period, whereas other types of exercise did not. 4 Discussion\nThis review identi ﬁed 13 randomized controlled trials\n(690 participants) comparing speci ﬁc exercise therapy — deﬁned\nas exercises targeting the activation and coordination of the\nscapular pectoralis muscles and/or the dynamic stabilizers of the\nhumerus, including scapular stabilization, positioning,\nproprioception, neuromuscular control, strengthening, and\nstretching ( Hanratty et al., 2012 ; Holmgren et al., 2014 ; Hanratty\net al., 2016)— with conventional physical therapy or general exercise\nfor rotator cuff-related shoulder pain. Speci ﬁc exercise types and\ndosages were developed by clinicians and physical therapists."
-        },
-        {
-          "chunk_index": 47,
-          "teks": "or general exercise\nfor rotator cuff-related shoulder pain. Speci ﬁc exercise types and\ndosages were developed by clinicians and physical therapists. Our\npooled analysis indicated that speci ﬁc exercises improved shoulder\npain (VAS) and function (CMS, DASH), though the effects were not\npronounced and were slightly better within 2 months. Subgroup analyses showed that handgrip strength exercises were\neffective in improving shoulder pain, but did not signi ﬁcantly\nimprove function. Previous studies have revealed that the\nconnection between handgrip strength and rotator cuff function\nis signi ﬁcant. A stronger handgrip boosts neural signals from the\nhand to the shoulder."
-        },
-        {
-          "chunk_index": 52,
-          "teks": "engthening the depressor muscles, such as the subscapularis,\ninfraspinatus, and teres minor, is crucial ( Faber et al., 2006 ;\nCamargo et al., 2009 ). Therefore, shoulder rehabilitation should\nincorporate scapular stabilization training as well as shoulder\nmobilization and stretching exercises. One review supports our\nview, indicating that eccentric exercise offers a slightly better\nreduction in pain compared to other exercises, though it does\nnot signi ﬁcantly improve function, especially during middle to\nlong-term follow-up ( Larsson et al., 2019 ). On the other hand,\nincorporating eccentric loads, which are not limited by concentric\nstrength, seem to be more effective than traditional resistance\ntraining for enhancing strength, power, and speed performance\n(Douglas et al., 2017 )."
-        },
-        {
-          "chunk_index": 56,
-          "teks": "lar synergism that can reduce pain and improve\nfunction in patients with RCRSP ( Diercks et al., 2014 ; Holmgren\net al., 2014 ; Powell et al., 2022 ). Based on the latest scienti ﬁc\nliterature and clinical experience, exercise is best performed at\nlow intensity and high frequency, within the pain threshold, with\na focus on eccentric exercise to strengthen the rotator cuff and\neccentric exercise to strengthen the scapular stabilizers, with speci ﬁc\nexercise strategies that can be de ﬁned as the activation and\ncoordination of the shoulder-thoracic musculature or movements\ninvolving the dynamic humeral stabilizers of the shoulder joint."
-        },
-        {
-          "chunk_index": 59,
-          "teks": "ise interventions on shoulder function over DASH. Frontiers in Bioengineering and Biotechnology frontiersin.org09\nWu et al. 10.3389/fbioe.2025.1560597 serves as a vehicle for exercise therapy and can specify parameters\nsuch as the patient’s exercise modality and dosage, greatly increasing\nthe ef ﬁcacy of exercise interventions."
         },
         {
           "chunk_index": 63,
@@ -3625,7 +3198,367 @@
         }
       ],
       "putusan": "DIDUKUNG",
-      "alasan": "Kutipan pada chunk 47 secara eksplisit menyatakan bahwa analisis gabungan menunjukkan latihan spesifik meningkatkan nyeri bahu (VAS) dan fungsi (CMS, DASH)."
+      "alasan": "Dokumen sumber secara eksplisit menyatakan bahwa scapular stabilization adalah komponen yang integral untuk meningkatkan fungsi sendi bahu."
+    },
+    {
+      "kunci": "d5351e7759e5abed",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "back squat",
+      "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5185,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 49,
+          "teks": "press, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n10– 20 repetitions per\nexercise\n- BIA: FFM 7 wks\nSchoenfeld\net al. ( 39)\n21 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 180 s RI\nBarbell back squat, plate-loaded leg\npress, plate-loaded leg extension,\nﬂat barbell press, seated barbell\nmilitary press, wide-grip plate-\nloaded lateral pulldown, plate-\nloaded seated cable row\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n8– 12 repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained"
+        },
+        {
+          "chunk_index": 50,
+          "teks": "repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s to\n30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, machine\nseated row, back squat, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls,\nalternating biceps curl with\ndumbbells, triceps pushdown,\nbarbell lying triceps extension,\nabdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of upper arm\nand thigh\n8 wks\nVillanueva\net al. ( 40)\n22 older,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2"
+        }
+      ]
+    },
+    {
+      "kunci": "25187472887beafb",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "leg press",
+      "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5985,
+      "kosinus_paling_mirip": true,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 47,
+          "teks": "CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s RI\nBarbell curl, preacher curl, hammer\ncurl, close grip bench press, French\npress, dumbbell extension\n4 sets of squats and\nbench performed 2 d/\nwk at 40% 1RM\n- MRI: CSA of triceps\nbrachii and thigh\n8 wks\nHill-Haas\net al. ( 36)\n18 young,\nuntrained\nwomen\nParallel group random assignment\nto 1 of 2 groups: (1) 20 s RI;\n(2) 80 s RI\nParallel squats, bench step-ups with\ndumbbells, leg press (seated),\ndumbbell lunge, knee extensions,\nleg curls, bench press, seated rows,\nlat pull downs, dumbbell shoulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et"
+        },
+        {
+          "chunk_index": 48,
+          "teks": "oulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et al.\n(35)\n28 young,\nuntrained\nmen and\nwomen\nWithin-participant random\nassignment of legs to 1 of 4\nconditions: (1) 60 s RI; (2) 180 s\nRI; (3) 60 s RI with VL equated to\nlong RI; (4) 180 s RI with VL\nequated to short RI\nUnilateral inclined leg press 3 sets of leg press\nperformed 2 d/wk at\n80% 1RM\n- MRI: CSA of quadriceps\nfemoris\n10 wks\nPiirainen\net al. ( 32)\n21 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 55 s RI;\n(2) 120 s RI\nLeg press, plantar ﬂexion, bench\npress, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB"
+        }
+      ]
+    },
+    {
+      "kunci": "6fa318be304aadec",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "leg extension",
+      "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5253,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 45,
+          "teks": "al inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies. Study Sample Design Exercises RT protocol Hypertrophy\nmeasure\nDuration\nBuresh et al.\n(33)\n12 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 150 s RI\nSquat, leg curl, leg extensions,\nstanding heel raise, seated dumbbell\npress, dumbbell lateral raises, rear\ndelts on pec-deck, abdominal\ncrunches, lying leg raises, pull-\ndowns, machine rows, machine\nbench press, pec ﬂies, incline\ndumbbell curls, machine biceps\ncurls, dumbbell kickbacks\nTB protocol\nperformed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net"
+        },
+        {
+          "chunk_index": 46,
+          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
+        }
+      ]
+    },
+    {
+      "kunci": "2be92585d3b6ed93",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "leg curl",
+      "kalimat_utuh": "Hari 1, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5095,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 45,
+          "teks": "al inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies. Study Sample Design Exercises RT protocol Hypertrophy\nmeasure\nDuration\nBuresh et al.\n(33)\n12 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 150 s RI\nSquat, leg curl, leg extensions,\nstanding heel raise, seated dumbbell\npress, dumbbell lateral raises, rear\ndelts on pec-deck, abdominal\ncrunches, lying leg raises, pull-\ndowns, machine rows, machine\nbench press, pec ﬂies, incline\ndumbbell curls, machine biceps\ncurls, dumbbell kickbacks\nTB protocol\nperformed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net"
+        },
+        {
+          "chunk_index": 46,
+          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
+        }
+      ]
+    },
+    {
+      "kunci": "74021548f8111a4d",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S5",
+      "sumber": "fbioe-13-1560597.pdf",
+      "kalimat": "scapular stabilization exercise",
+      "kalimat_utuh": "Hari 2, tubuh bagian atas: scapular stabilization exercise, seated cable row.",
+      "kemiripan_kosinus": 0.6665,
+      "kosinus_paling_mirip": true,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 4,
+          "teks": ".47 to 0.96, P < 0.00001),\nand DASH (SMD = −0.71, 95% CI: 0.99 to −0.43, P < 0.00001). (3) Subgroup\nanalyses revealed that handgrip strength exercises enhanced shoulder pain relief,\nshoulder mobilization/stretching improved both function and pain levels over\n2 months, scapular stabilization exercise improved pain and DASH performance\nover 2 months, eccentric exercises boosted CMS and DASH performance over\n2 months, while proprioceptive exercises showed no signi ﬁcant improvement in\npain or CMS performance. Conclusion: Compared to non-speci ﬁc exercises, speci ﬁc exercise programs\nmoderately alleviate RCRSP symptoms, with shorter interventions ( <2 months)\ndemonstrating marginally superior outcomes. Ef ﬁcacy varies by exercise type,\nemphasizing the need for individualized prescriptions."
+        },
+        {
+          "chunk_index": 26,
+          "teks": "oudreau et al.,\n2019) and partial rotator cuff tear (1, n = 26) ( Macías-Hernández\net al., 2021 ), with a mean age of 49.1 years (range 39 –59 years). In\nterms of interventions, one study used handgrip strength exercises\n(AlAnazi et al., 2022 ), ﬁve used scapular stabilization exercises\n(including dynamic humeral centering, glenohumeral adductor\nactivation) ( Başkurt et al., 2011 ; Beaudreuil et al., 2011 ; Struyf\net al., 2013 ; Boudreau et al., 2019 ; Gutiérrez Espinoza et al.,\n2023), three used eccentric exercise ( Hallgren et al., 2014 ; Dejaco\net al., 2017 ; Macías-Hernández et al., 2021 ), ﬁve used joint\nmobilization/stretching ( Gutiérrez-Espinoza et al., 2019 ; Tahran\nand Ye şilyaprak, 2020 ; Eliason et al., 2021 ; İğrek and Çolak,\n2022) and one utilized proprioceptive"
+        }
+      ]
+    },
+    {
+      "kunci": "facf62653edd6b95",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "seated cable row",
+      "kalimat_utuh": "Hari 2, tubuh bagian atas: scapular stabilization exercise, seated cable row.",
+      "kemiripan_kosinus": 0.4849,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 49,
+          "teks": "press, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n10– 20 repetitions per\nexercise\n- BIA: FFM 7 wks\nSchoenfeld\net al. ( 39)\n21 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 180 s RI\nBarbell back squat, plate-loaded leg\npress, plate-loaded leg extension,\nﬂat barbell press, seated barbell\nmilitary press, wide-grip plate-\nloaded lateral pulldown, plate-\nloaded seated cable row\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n8– 12 repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained"
+        }
+      ]
+    },
+    {
+      "kunci": "d5351e7759e5abed",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "back squat",
+      "kalimat_utuh": "Hari 4, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5185,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 49,
+          "teks": "press, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n10– 20 repetitions per\nexercise\n- BIA: FFM 7 wks\nSchoenfeld\net al. ( 39)\n21 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 180 s RI\nBarbell back squat, plate-loaded leg\npress, plate-loaded leg extension,\nﬂat barbell press, seated barbell\nmilitary press, wide-grip plate-\nloaded lateral pulldown, plate-\nloaded seated cable row\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n8– 12 repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained"
+        },
+        {
+          "chunk_index": 50,
+          "teks": "repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s to\n30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, machine\nseated row, back squat, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls,\nalternating biceps curl with\ndumbbells, triceps pushdown,\nbarbell lying triceps extension,\nabdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of upper arm\nand thigh\n8 wks\nVillanueva\net al. ( 40)\n22 older,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2"
+        }
+      ]
+    },
+    {
+      "kunci": "25187472887beafb",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "leg press",
+      "kalimat_utuh": "Hari 4, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5985,
+      "kosinus_paling_mirip": true,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 47,
+          "teks": "CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s RI\nBarbell curl, preacher curl, hammer\ncurl, close grip bench press, French\npress, dumbbell extension\n4 sets of squats and\nbench performed 2 d/\nwk at 40% 1RM\n- MRI: CSA of triceps\nbrachii and thigh\n8 wks\nHill-Haas\net al. ( 36)\n18 young,\nuntrained\nwomen\nParallel group random assignment\nto 1 of 2 groups: (1) 20 s RI;\n(2) 80 s RI\nParallel squats, bench step-ups with\ndumbbells, leg press (seated),\ndumbbell lunge, knee extensions,\nleg curls, bench press, seated rows,\nlat pull downs, dumbbell shoulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et"
+        },
+        {
+          "chunk_index": 48,
+          "teks": "oulder\npress. abdominal crunches\nTB protocol\nperformed 3 d/wk\nconsisting of 2 – 5 sets\nof 15 –\n20 repetitions\nper exercise\n- CIR: thigh 5 wks\nLongo et al.\n(35)\n28 young,\nuntrained\nmen and\nwomen\nWithin-participant random\nassignment of legs to 1 of 4\nconditions: (1) 60 s RI; (2) 180 s\nRI; (3) 60 s RI with VL equated to\nlong RI; (4) 180 s RI with VL\nequated to short RI\nUnilateral inclined leg press 3 sets of leg press\nperformed 2 d/wk at\n80% 1RM\n- MRI: CSA of quadriceps\nfemoris\n10 wks\nPiirainen\net al. ( 32)\n21 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 55 s RI;\n(2) 120 s RI\nLeg press, plantar ﬂexion, bench\npress, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB"
+        }
+      ]
+    },
+    {
+      "kunci": "6fa318be304aadec",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "leg extension",
+      "kalimat_utuh": "Hari 4, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5253,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 45,
+          "teks": "al inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies. Study Sample Design Exercises RT protocol Hypertrophy\nmeasure\nDuration\nBuresh et al.\n(33)\n12 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 150 s RI\nSquat, leg curl, leg extensions,\nstanding heel raise, seated dumbbell\npress, dumbbell lateral raises, rear\ndelts on pec-deck, abdominal\ncrunches, lying leg raises, pull-\ndowns, machine rows, machine\nbench press, pec ﬂies, incline\ndumbbell curls, machine biceps\ncurls, dumbbell kickbacks\nTB protocol\nperformed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net"
+        },
+        {
+          "chunk_index": 46,
+          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
+        }
+      ]
+    },
+    {
+      "kunci": "2be92585d3b6ed93",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "leg curl",
+      "kalimat_utuh": "Hari 4, tubuh bagian bawah: back squat, leg press, leg extension, leg curl.",
+      "kemiripan_kosinus": 0.5095,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 45,
+          "teks": "al inspection of the funnel plot indicates no evidence of\nsmall study bias (see supplemental ﬁle). TABLE 1 Summary of the methods of included studies. Study Sample Design Exercises RT protocol Hypertrophy\nmeasure\nDuration\nBuresh et al.\n(33)\n12 young,\nuntrained\nmen\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 150 s RI\nSquat, leg curl, leg extensions,\nstanding heel raise, seated dumbbell\npress, dumbbell lateral raises, rear\ndelts on pec-deck, abdominal\ncrunches, lying leg raises, pull-\ndowns, machine rows, machine\nbench press, pec ﬂies, incline\ndumbbell curls, machine biceps\ncurls, dumbbell kickbacks\nTB protocol\nperformed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net"
+        },
+        {
+          "chunk_index": 46,
+          "teks": "ed 2 d/wk\nconsisting of 2 – 3 sets\nof 10 repetitions per\nexercise\n- Hydrodensitometry:\nFFM\n- Skinfold and CIR: CSA\nof arm and thigh\n10 wks\nde Souza\net al. ( 37)\n20 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 120 s RI;\n(2) RI decreasing from 120 s\nto 30 s (mean RI = ∼80 s)\nBench press, incline bench press,\nwide grip lat pulldown, leg\nextension, leg curl machine, front\nmilitary press, dumbbell shoulder\nlateral raises, barbell curls, triceps\npushdown, barbell lying triceps\nextension, abdominal crunches\nTB protocol\nperformed 6 d/wk\nconsisting of 3 – 4 sets\nof 8– 12 repetitions per\nexercise\n- MRI: CSA of arm and\nthigh\n8 wks\nFink et al.\n(31)\n21 young,\nuntrained\nindividuals\nParallel group random assignment\nto 1 of 2 groups: (1) 30 s RI;\n(2) 150 s"
+        }
+      ]
+    },
+    {
+      "kunci": "74021548f8111a4d",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S5",
+      "sumber": "fbioe-13-1560597.pdf",
+      "kalimat": "scapular stabilization exercise",
+      "kalimat_utuh": "Hari 5, tubuh bagian atas: scapular stabilization exercise, seated cable row.",
+      "kemiripan_kosinus": 0.6665,
+      "kosinus_paling_mirip": true,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 4,
+          "teks": ".47 to 0.96, P < 0.00001),\nand DASH (SMD = −0.71, 95% CI: 0.99 to −0.43, P < 0.00001). (3) Subgroup\nanalyses revealed that handgrip strength exercises enhanced shoulder pain relief,\nshoulder mobilization/stretching improved both function and pain levels over\n2 months, scapular stabilization exercise improved pain and DASH performance\nover 2 months, eccentric exercises boosted CMS and DASH performance over\n2 months, while proprioceptive exercises showed no signi ﬁcant improvement in\npain or CMS performance. Conclusion: Compared to non-speci ﬁc exercises, speci ﬁc exercise programs\nmoderately alleviate RCRSP symptoms, with shorter interventions ( <2 months)\ndemonstrating marginally superior outcomes. Ef ﬁcacy varies by exercise type,\nemphasizing the need for individualized prescriptions."
+        },
+        {
+          "chunk_index": 26,
+          "teks": "oudreau et al.,\n2019) and partial rotator cuff tear (1, n = 26) ( Macías-Hernández\net al., 2021 ), with a mean age of 49.1 years (range 39 –59 years). In\nterms of interventions, one study used handgrip strength exercises\n(AlAnazi et al., 2022 ), ﬁve used scapular stabilization exercises\n(including dynamic humeral centering, glenohumeral adductor\nactivation) ( Başkurt et al., 2011 ; Beaudreuil et al., 2011 ; Struyf\net al., 2013 ; Boudreau et al., 2019 ; Gutiérrez Espinoza et al.,\n2023), three used eccentric exercise ( Hallgren et al., 2014 ; Dejaco\net al., 2017 ; Macías-Hernández et al., 2021 ), ﬁve used joint\nmobilization/stretching ( Gutiérrez-Espinoza et al., 2019 ; Tahran\nand Ye şilyaprak, 2020 ; Eliason et al., 2021 ; İğrek and Çolak,\n2022) and one utilized proprioceptive"
+        }
+      ]
+    },
+    {
+      "kunci": "facf62653edd6b95",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S2",
+      "sumber": "fspor-06-1429789.pdf",
+      "kalimat": "seated cable row",
+      "kalimat_utuh": "Hari 5, tubuh bagian atas: scapular stabilization exercise, seated cable row.",
+      "kemiripan_kosinus": 0.4849,
+      "kosinus_paling_mirip": false,
+      "putusan": "DIDUKUNG",
+      "alasan": "Nama gerakan tercantum pada dokumen yang dirujuk.",
+      "metode": "pencocokan_nama",
+      "kutipan": [
+        {
+          "chunk_index": 49,
+          "teks": "press, elbow extension, shoulder\npress, low back, abdominal, knee\nextension, knee ﬂexion, rowing,\ncable pulldown, upright row, back,\ntrunk rotation\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n10– 20 repetitions per\nexercise\n- BIA: FFM 7 wks\nSchoenfeld\net al. ( 39)\n21 young,\nresistance-\ntrained men\nParallel group random assignment\nto 1 of 2 groups: (1) 60 s RI;\n(2) 180 s RI\nBarbell back squat, plate-loaded leg\npress, plate-loaded leg extension,\nﬂat barbell press, seated barbell\nmilitary press, wide-grip plate-\nloaded lateral pulldown, plate-\nloaded seated cable row\nTB protocol\nperformed 3 d/wk\nconsisting of 3 sets of\n8– 12 repetitions per\nexercise\n- US: MT of biceps brachii,\ntriceps brachii,\nquadriceps femoris\n8 wks\nSouza-Junior\net al. ( 38)\n22 young,\nresistance-\ntrained"
+        }
+      ]
+    },
+    {
+      "kunci": "bd94b294b4ef26b5",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S4",
+      "sumber": "ijerph-19-12710.pdf",
+      "kalimat": "Pastikan untuk melakukan familiarisasi teknik sebelum menggunakan beban yang lebih berat.",
+      "kalimat_utuh": "Pastikan untuk melakukan familiarisasi teknik sebelum menggunakan beban yang lebih berat.",
+      "kemiripan_kosinus": 0.5876,
+      "kosinus_paling_mirip": true,
+      "kutipan": [
+        {
+          "chunk_index": 64,
+          "teks": "ulty\ntechniques, or lack of qualiﬁed supervision. Avoid or minimize exercises that involve\nexcessive load or compression or shear stress\nto the spine. Qualiﬁed adult instruction, low\ncoach/athlete ratio, frequent and quality\nfeedback, and execution of new exercises\nwithout fatigue are recommended. Peña et al., 2016 [49] Int. J. Environ. Res. Public Health 2022, 19, 12710 12 of 31\nTable 1. Cont."
+        },
+        {
+          "chunk_index": 95,
+          "teks": "e\nbetween 1.0 and 4.4 per 1000 h of training\n(lower than other strength sports). Most\ninjuries were found in shoulders, lower\nback, elbows, and knees. Experienced lifters\nwere more prone to overuse or chronic\ninjuries, whereas novice lifters were more\nlikely to experience acute injuries. Dudagoitia et al.,\n2021 [67] Int. J. Environ. Res. Public Health 2022, 19, 12710 18 of 31\nTable 1. Cont. Type of Study Participants Aim Instruments or Procedure Main Findings/Conclusions Reference\nRCT/Qualitative Analysis\nn = 48 recreationally active\nmen (22.4 ± 2.6 years) were\nrandomly assigned to\nexperimental (n = 32) or\ncontrol (n = 16)."
+        },
+        {
+          "chunk_index": 137,
+          "teks": "or activation [104–106]; however, the wide grip should be modified \nto avoid excessive horizontal abduction and the externally rotated position [107]. Consid-\nering the abovementioned examples, the professional in charge of prescribing and select-\ning the strength exercises must  analyze each one of them, ev aluate the possible risk of \ninjury (benefit/cost ratio), make the necessary adjustments during progressions, and fol-\nlow training guidelines [49,50]. It is important to consider that the fibrous connective tissues, which inform about the \npositional state and joint kinesthesia to the CNS by means of mechanoreceptors, might \npresent neurophysiological changes after an injury."
+        },
+        {
+          "chunk_index": 140,
+          "teks": "nﬂuences brain maps\nassociated with fear or beliefs about exercise as a painful activity, which may diminish\nmenaces and strengthen safety [113]. 4.3. Practical Recommendations\n1. Establish the objectives prior to the start of the weight RT program and opt for a non-\nlinear (undulating) periodization model ordering the exercises to be implemented. Undulating periodization of RT has been shown to be more effective than a linear\napproach to increase strength and body composition in several populations [114–117]. 2. Consider all training variables that directly impact the targeted phenotype, regardless\nof the work demand by large or small muscle groups. Refer to Rosa et al. (2022) for a Int. J. Environ. Res."
+        },
+        {
+          "chunk_index": 141,
+          "teks": "impact the targeted phenotype, regardless\nof the work demand by large or small muscle groups. Refer to Rosa et al. (2022) for a Int. J. Environ. Res. Public Health 2022, 19, 12710 25 of 31\nrecent meta-analysis on the comparison of the effectiveness of single versus multijoint\nresistance exercises on muscle hypertrophy [118]. 3. Dedicate familiarization training sessions for teaching, observing, or correcting exercise\ntechniques. This needs to be done independently of the experience level of the athletes\nor exercisers and the resistance to be used (machines, free weights, suspension). 4. The principle of safety in RT indicates that the exercises selected must preserve the\nintegrity and health of the subjects."
+        },
+        {
+          "chunk_index": 142,
+          "teks": "e weights, suspension). 4. The principle of safety in RT indicates that the exercises selected must preserve the\nintegrity and health of the subjects. Start from easy to more complex exercises (from\nmachines to free weights with low load) or those that require greater control (free\nweights with moderate-to-high loads or suspension RT). 5. To reduce the risk of injuries, ask for any pre-existing injuries or medical conditions,\nmonitor for fatigue, and modify or eliminate suboptimal movement patterns or\nexercises entirely in persons not capable of performing them [60]. 6."
+        },
+        {
+          "chunk_index": 147,
+          "teks": "essionals, and athletic or personal trainers in order to\nimprove the selection of exercises and mitigate the occurrence of RT-related injuries in\nPFC. Nevertheless, it should be emphasized that the prevention of injuries during strength-\nbased RT programs has been clinically addressed at length in the sports ﬁeld and less\nfrom the perspective of ﬁtness in PFC, which warrants further research. In any case, “no\npain, no gain” should not be a training maxim, as highlighted by Ritsch (2020) [61]. The\nkey to the prevention of injuries in recreational weightlifters and bodybuilders is having\nprofessional supervision and adhering to proper lifting techniques and training habits that\nmight positively impact the allostatic load and exercise-induced adaptations."
+        },
+        {
+          "chunk_index": 148,
+          "teks": "ision and adhering to proper lifting techniques and training habits that\nmight positively impact the allostatic load and exercise-induced adaptations. Author Contributions: Conceptualization, D.A.B., J.M.V .-G. and A.A.-R.; methodology, D.A.B.;\nsearch and data collection; D.A.B., L.A.C. and J.L.P .; writing—original draft preparation, D.A.B.,\nJ.M.V .-G., A.A.-R., L.A.C. and J.L.P .; writing—review and editing, S.V .-M., J.R.S. and R.B.K.; project\nadministration, D.A.B. All authors have read and agreed to the published version of the manuscript. Funding: This research received no external funding. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: Not applicable."
+        }
+      ],
+      "putusan": "DIDUKUNG",
+      "alasan": "Kutipan pada [chunk 141] secara eksplisit menyatakan perlunya sesi latihan familiarisasi untuk mengajarkan teknik, terlepas dari tingkat pengalaman atau beban yang digunakan."
+    },
+    {
+      "kunci": "20b0240de1e42255",
+      "skenario": "S05_kekuatan_cedera_bahu",
+      "penanda": "S4",
+      "sumber": "ijerph-19-12710.pdf",
+      "kalimat": "Lakukan latihan dengan pengawasan profesional untuk memastikan teknik yang tepat dan mengurangi risiko cedera.",
+      "kalimat_utuh": "Lakukan latihan dengan pengawasan profesional untuk memastikan teknik yang tepat dan mengurangi risiko cedera.",
+      "kemiripan_kosinus": 0.6458,
+      "kosinus_paling_mirip": true,
+      "kutipan": [
+        {
+          "chunk_index": 7,
+          "teks": "ugs. Practical recommendations addressed to clinical exercise physiologists, exercise professionals,\nand health professionals are given in this paper. The exercise selection in RT programs requires\nprofessional supervision and adhering to proper lifting techniques and training habits that consider\nthe anatomical and biomechanical patterns of the musculoskeletal structures, as well as genetic,\npedagogical, and methodological aspects directly related to the stimulus–response process to mitigate\nthe occurrence of RT-related injuries in PFC. Keywords: resistance training; musculoskeletal pain; exercise movement techniques; muscle strength;\nsports injury\nInt. J. Environ. Res. Public Health 2022, 19, 12710. https://doi.org/10.3390/ijerph191912710 https://www.mdpi.com/journal/ijerph Int. J."
+        },
+        {
+          "chunk_index": 64,
+          "teks": "ulty\ntechniques, or lack of qualiﬁed supervision. Avoid or minimize exercises that involve\nexcessive load or compression or shear stress\nto the spine. Qualiﬁed adult instruction, low\ncoach/athlete ratio, frequent and quality\nfeedback, and execution of new exercises\nwithout fatigue are recommended. Peña et al., 2016 [49] Int. J. Environ. Res. Public Health 2022, 19, 12710 12 of 31\nTable 1. Cont."
+        },
+        {
+          "chunk_index": 80,
+          "teks": "quate recovery time, it is recommended\nthat children and adolescents train strength\ntwo to three days per week (between 60 and\n80% 1RM, 8 to 15 reps). Exercises that\nincrease the genu varu/valgus, joint\nhypermobility, leg length discrepances,\npelvic rotation, height, muscle tightness,\nlarge Q angle, and ratio of explosive-to-static\nstrength might increase the risk of injuries. Walters et al.,\n2018 [58] Int. J. Environ. Res. Public Health 2022, 19, 12710 15 of 31\nTable 1. Cont."
+        },
+        {
+          "chunk_index": 93,
+          "teks": "20 [65]\nRCT/\nQualitative Analysis\nn = 29 female soccer players\n(16.4 ± 1.6 years) were\nrandomly assigned to\nexperimental (n = 18) or\ncontrol (n = 11). To evaluate the changes in\nbiomechanical risk factors for\nan ACL injury after\nparticipation in a pelvic and\ncore strength training\nprogram in female\nteam players. All measures were collected\nduring bilateral and\nunilateral drop jumps. Knee\nfrontal plane projection angle\n+ hip, knee, and ankle peak\nﬂexion angles + jump height\nAn in-season 8-weeks pelvic and core\nstrength training program (twice per week)\nresulted in improvements on ACL injury\nrisk factors and vertical drop jump\nperformance. Strengthening this body part\nmight support injury prevention while\nincreasing jumping performance."
+        },
+        {
+          "chunk_index": 102,
+          "teks": "ocess and adaptations for injury prevention by increasing the endomysium content of\ncollagen XIV , macrophages, and tenascin-C in the MTJ region [47]. However, there is a wide variety of injuries caused by strength training within the\nPFC or training programs, most of the time caused when ﬁtness practitioners do not have\nadequate professional supervision. In this regard, when a qualiﬁed professional advises\nand follows-up the RT program, the predisposing factors and risk of injury decrease [31,32]. Thus, the injuries that can be caused by inadequate strength training, depending on the type\nof exercise practiced or the type of strength sport practiced [34]."
+        },
+        {
+          "chunk_index": 142,
+          "teks": "e weights, suspension). 4. The principle of safety in RT indicates that the exercises selected must preserve the\nintegrity and health of the subjects. Start from easy to more complex exercises (from\nmachines to free weights with low load) or those that require greater control (free\nweights with moderate-to-high loads or suspension RT). 5. To reduce the risk of injuries, ask for any pre-existing injuries or medical conditions,\nmonitor for fatigue, and modify or eliminate suboptimal movement patterns or\nexercises entirely in persons not capable of performing them [60]. 6."
+        },
+        {
+          "chunk_index": 146,
+          "teks": "roper technique, poor conditioning in these body regions, and the frequent use of high\nloads. Special care should be taken when monitoring PIED users. Besides summarizing\nthe individual characteristics of the selected studies and discussing them as a whole to\ncontribute to the design and development of future research, this paper provides theoretical\naspects based on a ‘bio-logic’ approach and practical recommendations addressed to clinical\nexercise physiologists, exercise professionals, and athletic or personal trainers in order to\nimprove the selection of exercises and mitigate the occurrence of RT-related injuries in\nPFC."
+        },
+        {
+          "chunk_index": 147,
+          "teks": "essionals, and athletic or personal trainers in order to\nimprove the selection of exercises and mitigate the occurrence of RT-related injuries in\nPFC. Nevertheless, it should be emphasized that the prevention of injuries during strength-\nbased RT programs has been clinically addressed at length in the sports ﬁeld and less\nfrom the perspective of ﬁtness in PFC, which warrants further research. In any case, “no\npain, no gain” should not be a training maxim, as highlighted by Ritsch (2020) [61]. The\nkey to the prevention of injuries in recreational weightlifters and bodybuilders is having\nprofessional supervision and adhering to proper lifting techniques and training habits that\nmight positively impact the allostatic load and exercise-induced adaptations."
+        }
+      ],
+      "putusan": "DIDUKUNG",
+      "alasan": "Kutipan pada chunk 7 dan 147 secara eksplisit menyatakan bahwa pengawasan profesional dan teknik yang tepat diperlukan untuk memitigasi risiko cedera dalam latihan beban."
     },
     {
       "kunci": "eb6118d4b0f2681b",
@@ -5192,6 +5125,60 @@
       ],
       "putusan": "SEBAGIAN",
       "alasan": "Kutipan pada [chunk 60] menyebutkan leg press sebagai latihan quadriceps, namun tidak ada kutipan yang secara eksplisit menyatakan bahwa lunges digunakan untuk melatih tubuh bagian bawah, melainkan hanya menyebutkan lunges dalam konteks beban pada ACL pada [chunk 41] dan [chunk 105]."
+    },
+    {
+      "kunci": "67e0ecaeb939d29d",
+      "skenario": "S08_kekuatan_multi_cedera",
+      "penanda": "S4",
+      "sumber": "ijerph-19-12710.pdf",
+      "kalimat": "Pull-downs dan seated cable row dapat digunakan untuk melatih tubuh bagian atas.",
+      "kalimat_utuh": "Pull-downs dan seated cable row dapat digunakan untuk melatih tubuh bagian atas.",
+      "kemiripan_kosinus": 0.6493,
+      "kosinus_paling_mirip": true,
+      "kutipan": [
+        {
+          "chunk_index": 48,
+          "teks": "s:\nstrength-training injuries,\nresistance-training injuries,\nsports injuries in the elderly,\nshoulder complex, shoulder\ninjury, and shoulder disorder. The combination of unfavorable\npositions, fatigue, and unproper\ntechnique during exercises, such as\nbench press, behind-the-neck\npull-downs, military presses, and chest\nﬂies may lead to AI and rotator cuff\ninjuries (especially in older population). Preventive exercise based on the lower\ntrapezius and external rotators is\nadvised to mitigate strength imbalances. Sousa et al., 2013 [40] Int. J. Environ. Res. Public Health 2022, 19, 12710 9 of 31\nTable 1. Cont."
+        },
+        {
+          "chunk_index": 92,
+          "teks": "entric\nloading of vulnerable structures, speciﬁcally\nthe rotator cuff muscles, under complex and\nstrenuous movement patterns involving\nhigh upper limb elevation. Given their\nheavy load and multiplanar complexity,\npull-ups should be implemented as a\nlate-stage component in shoulder\nrehabilitation and conditioning programs. All three pull-up variants (front, wide, and\nreverse grips) should be incorporated into\nthe exercise program with systematic\nprogression to provide greater global\nstrengthening of the torso and upper\nlimb musculature. Urbanczyk et al.,\n2020 [65]\nRCT/\nQualitative Analysis\nn = 29 female soccer players\n(16.4 ± 1.6 years) were\nrandomly assigned to\nexperimental (n = 18) or\ncontrol (n = 11)."
+        },
+        {
+          "chunk_index": 96,
+          "teks": "ence\nRCT/Qualitative Analysis\nn = 48 recreationally active\nmen (22.4 ± 2.6 years) were\nrandomly assigned to\nexperimental (n = 32) or\ncontrol (n = 16). To examine the effects of core\nmuscle strengthening on\nlower extremity joint\nkinematics and muscle\nactivation of selected trunk\nand lower extremity muscles\nduring side-step cutting."
+        },
+        {
+          "chunk_index": 97,
+          "teks": "muscle strengthening on\nlower extremity joint\nkinematics and muscle\nactivation of selected trunk\nand lower extremity muscles\nduring side-step cutting. Kinematic data of the trunk,\nhip, knee, and ankle joints\nusing a 3-dimensional motion\ncapture system (Motion\nAnalysis Corp) +\nelectromyography analysis\n(LXM5308) + core stability\ntest using prone and\nsideplank endurance tests\nA 10-week core strength training\nprogram alters the motor control\nstrategy and at-risk biomechanical\nparameters associated with an ACL\ninjury during the cutting maneuver by\nreducing the knee valgus and hip\nadduction angles and increasing the\nvastus medialis/lateralis and\nhamstring/quadricep activation ratio."
+        },
+        {
+          "chunk_index": 121,
+          "teks": "during certain RT movements requires greater activation of the stabilizing muscles of the\ntrunk, which inﬂuences the rate of force development [ 93]. Therefore, performing any\nupper limb RT exercise unilaterally with free weights, a pulley cable, or an elastic band\n(standing, seated, or kneeling) will cause the increased resistance on one side of the body\nto signiﬁcantly impact the stabilization demands at the central level, providing additional\ncore muscle activation and stress [94]. Interestingly, two randomized controlled trials have\nshown that core strength training would not only reduce the ACL injury risk but also\nimprove athletic performance [66,68]."
+        },
+        {
+          "chunk_index": 128,
+          "teks": "ry adjustments during progressions, and follow training\nguidelines [49,50].\nInt. J. Environ. Res. Public Health 2022, 19, 12710 49 of 36\n\n49 Figure 3. Seated bicep curls:  (A) one-arm dumbbell concentration cu rl increases thoracic–lumbar \nkyphosis; (B) EZ bar Scott (preacher) curl  provides proper positioning of the cervical and thoracic \nvertebrae. Source: Taken from Gym Visual available at https://gymvisual.com/ under copyright and \nowned by Aliaksandr Makatserchyk. Accessed on 14 January 2022. Another example of an exercise frequently used in the RT programs is the standing \ncable overhead triceps extension during the work of the triceps brachii."
+        },
+        {
+          "chunk_index": 129,
+          "teks": "er example of an exercise frequently used in the RT programs is the standing \ncable overhead triceps extension during the work of the triceps brachii. Inadequate use of \nthe pulleys leads to a high level of stress on  the lumbar spine when the trunk is brought \nforward and the flexed neck position. This generates a postural imbalance due to excessive \ntension of the myofascial and posteromedial muscle chains (Figure 4). Figure 4. Standing cable overhead triceps extensions: (A) this posture generates tension in the my-\nofascial and muscular chains in different ways; (B) recommended posture. Source: Taken from Gym \nVisual available at https://gymvisual.com/ unde r copyright and owned by Aliaksandr Makatser-\nchyk. Accessed on 14 January 2022. Figure 3."
+        },
+        {
+          "chunk_index": 131,
+          "teks": "tion cu rl increases thoracic–lumbar \nkyphosis; (B) EZ bar Scott (preacher) curl  provides proper positioning of the cervical and thoracic \nvertebrae. Source: Taken from Gym Visual available at https://gymvisual.com/ under copyright and \nowned by Aliaksandr Makatserchyk. Accessed on 14 January 2022. Another example of an exercise frequently used in the RT programs is the standing \ncable overhead triceps extension during the work of the triceps brachii. Inadequate use of \nthe pulleys leads to a high level of stress on  the lumbar spine when the trunk is brought \nforward and the flexed neck position. This generates a postural imbalance due to excessive \ntension of the myofascial and posteromedial muscle chains (Figure 4). Figure 4."
+        },
+        {
+          "chunk_index": 132,
+          "teks": "d neck position. This generates a postural imbalance due to excessive \ntension of the myofascial and posteromedial muscle chains (Figure 4). Figure 4. Standing cable overhead triceps extensions: (A) this posture generates tension in the my-\nofascial and muscular chains in different ways; (B) recommended posture. Source: Taken from Gym \nVisual available at https://gymvisual.com/ unde r copyright and owned by Aliaksandr Makatser-\nchyk. Accessed on 14 January 2022. Figure 4. Standing cable overhead triceps extensions: ( A) this posture generates tension in the\nmyofascial and muscular chains in different ways; (B) recommended posture. Source: Taken from\nGym Visual available at https://gymvisual.com/ under copyright and owned by Aliaksandr Makat-\nserchyk. Accessed on 14 January 2022."
+        },
+        {
+          "chunk_index": 143,
+          "teks": "nge “high-ﬁve” position\n(upper arm in 90 ◦ abduction, elbow in 90 ◦ ﬂexion, and terminal external rotation\nof the shoulder) should be avoided [33,41]. Therefore, practitioners are encouraged\nto select exercises that require bringing the bar to the front of the torso (latissimus\npull-downs or barbell presses to the front) instead of behind the neck. 13. In case of musculoskeletal discomfort when performing one of the exercises, opt for\nanother exercise that meets the same objective (i.e., changing the prescription and\ntechnique of the exercises). The injury risk in some exercises is easily “mitigated” by a\nvariation in execution."
+        }
+      ],
+      "putusan": "SEBAGIAN",
+      "alasan": "Kutipan menyebutkan 'latissimus pull-downs' sebagai latihan untuk tubuh bagian atas, namun tidak ada penyebutan mengenai 'seated cable row' dalam dokumen sumber tersebut."
     },
     {
       "kunci": "652a1be358e9c1c8",

@@ -35,7 +35,17 @@ _PEMISAH = re.compile(r"[-\u2010\u2011\u2012\u2013\u2014_/]+")
 _SPASI = re.compile(r"\s+")
 
 
-_VARIAN_RAPAT = {"pushup": "push up", "pullup": "pull up", "chinup": "chin up"}
+_VARIAN_RAPAT = {
+    "pushup": "push up", "pullup": "pull up", "chinup": "chin up",
+    "pushups": "push ups", "pullups": "pull ups", "chinups": "chin ups",
+}
+
+# Variasi ini memerlukan entri dan ilustrasi tersendiri. Jangan mencocokkan
+# sebagian namanya ke gerakan lain (mis. Nordic -> machine leg curl).
+_VARIASI_BERBEDA = re.compile(
+    r"(?<![a-z0-9])(?:nordic(?: hamstring)? curls?|bulgarian split squats?|"
+    r"stiff leg(?:ged)? deadlifts?|hanging knee raises?)(?![a-z0-9])"
+)
 
 
 @dataclass
@@ -54,6 +64,7 @@ class ExerciseMedia:
     gambar: list[dict] = field(default_factory=list)
     sumber_media: dict = field(default_factory=dict)
     disebut_sebagai: str = ""
+    alias: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -69,6 +80,7 @@ class ExerciseMedia:
             "gambar": self.gambar,
             "sumber_media": self.sumber_media,
             "disebut_sebagai": self.disebut_sebagai,
+            "alias": self.alias,
         }
 
 
@@ -108,6 +120,7 @@ def kumpulkan_media(
                 ],
                 sumber_media=entri.get("sumber_media", {}),
                 disebut_sebagai=alias,
+                alias=entri.get("alias", []),
             )
         )
         if batas and len(hasil) >= batas:
@@ -123,7 +136,10 @@ def deteksi_gerakan(teks: str, path: str | None = None) -> list[tuple[str, str]]
 
     ditemukan: list[tuple[str, str]] = []
     sudah: set[str] = set()
-    for cocok in pola.finditer(normalisasi(teks)):
+    normalized = normalisasi(teks)
+    # Pertahankan panjang teks agar posisi nama dan urutannya tidak berubah.
+    normalized = _VARIASI_BERBEDA.sub(lambda m: " " * len(m.group()), normalized)
+    for cocok in pola.finditer(normalized):
         alias = cocok.group(0)
         gerakan_id = pemilik[alias]
         if gerakan_id in sudah:
